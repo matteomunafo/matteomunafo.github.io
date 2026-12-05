@@ -12,7 +12,7 @@ url: "/cv/"
   </div>
   <p class="entry-meta">Università degli Studi di Milano &amp; Universität Regensburg · double degree</p>
   <p class="entry-body">Final grade: <strong>110 cum laude</strong></p>
-  <p class="entry-body">Thesis: <a href="/publications/thesis.pdf"><em>Strict univalent universes of an ∞-topos are model independent</em></a><br>
+  <p class="entry-body">Thesis: <a href="/publications/Thesis.pdf"><em>Strict univalent universes of an ∞-topos are model independent</em></a><br>
   Supervisor: Prof. Denis-Charles Cisinski</p>
 
   <p class="sub-label">Selected courses</p>
@@ -110,8 +110,8 @@ See [Seminars](/seminars/) for notes and the full list.
 
 <ul class="tags">
   <li>LaTeX</li>
-  <li>English · B2</li>
-  <li>German · A1.1</li>
+  <li>English (B2)</li>
+  <li>German (A1.1)</li>
 </ul>
 
 ## Contact

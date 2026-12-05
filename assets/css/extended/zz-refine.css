@@ -1,0 +1,166 @@
+/* =========================================================
+   Refinements: a quieter, more typographic look.
+   To undo all of them, delete this file.
+   ========================================================= */
+
+/* Old-style figures and proper ligatures in running text */
+body { font-feature-settings: "onum" 1, "liga" 1, "kern" 1; }
+.entry-date, .courses .grade { font-feature-settings: "lnum" 1, "tnum" 1; }
+
+/* Section labels as serif small caps instead of the system sans */
+.post-content h2.label,
+.post-content .sub-label {
+  font-family: var(--font-head);
+  font-variant: all-small-caps;
+  text-transform: none;
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+/* Name: a touch lighter and tighter */
+.intro h1 { font-weight: 500; letter-spacing: -0.015em; }
+.logo a { font-weight: 500; }
+
+/* Quick links: plain outlined buttons, no underline inside them */
+.post-content .quick-links a,
+.post-content .quick-links a:first-child {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--primary);
+  box-shadow: none;
+  text-decoration: none;
+  transition: border-color .15s, color .15s;
+}
+.post-content .quick-links a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Interest tags: hairline outline instead of grey blobs */
+.post-content ul.tags li {
+  background: transparent;
+  border: 1px solid var(--border);
+  font-size: 0.88rem;
+}
+
+/* Links: thin underline in the accent colour */
+.post-content a {
+  box-shadow: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: var(--accent-soft);
+}
+.post-content a:hover { text-decoration-color: var(--accent); }
+.post-content .featured-links a { font-variant: all-small-caps; letter-spacing: 0.06em; font-size: 1.05rem; }
+
+/* Featured thesis: a single rule on the left rather than a boxed card */
+.featured {
+  border: 0;
+  border-inline-start: 2px solid var(--accent);
+  border-radius: 0;
+  background: transparent;
+  padding: 0.2rem 0 0.2rem 1.3rem;
+}
+
+/* CV: keep the lines of one entry together */
+.post-content p.entry-body { margin: 0 0 0.3rem; }
+.post-content p.entry-meta { margin: 0.1rem 0 0.5rem; font-style: italic; }
+.post-content p.sub-label { margin: 1.1rem 0 0.6rem; }
+.entry { margin-bottom: 1.9rem; }
+
+/* Your name in a classic display serif (home heading and header) */
+.intro h1,
+.logo a {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+.intro h1 { font-size: 2.9rem; line-height: 1.02; }
+.logo a { font-size: 1.35rem; }
+@media (max-width: 600px) {
+  .intro h1 { font-size: 1.8rem; }
+  .logo a { font-size: 1.2rem; }
+}
+
+/* Buttons under the intro: an arrow draws in on hover (mouse only) */
+@media (hover: hover) {
+  .post-content .quick-links a::after {
+    content: "→";
+    display: inline-block;
+    width: 0;
+    margin-left: 0;
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transition: width .25s ease, margin-left .25s ease, clip-path .3s ease .05s, opacity .2s ease;
+  }
+  .post-content .quick-links a:hover::after {
+    width: 1em;
+    margin-left: .35em;
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* =========================================================
+   No ovals: tags, buttons and the status badge as plain type
+   ========================================================= */
+
+/* Tag lists (research interests, skills): a line of words separated by middots */
+.post-content ul.tags { display: block; line-height: 1.65; }
+.post-content ul.tags li {
+  display: inline-block;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  font-size: 1rem;
+  font-style: italic;
+}
+.post-content ul.tags li:not(:last-child)::after {
+  content: "\00a0\00a0·";
+  font-style: normal;
+  color: var(--secondary);
+  margin-right: 0.55em;
+}
+
+/* Buttons under the intro: small-caps text links */
+.quick-links { gap: 0.4rem 1.6rem; }
+.post-content .quick-links a,
+.post-content .quick-links a:first-child {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: none;
+  color: var(--accent);
+  font-variant: all-small-caps;
+  letter-spacing: 0.08em;
+  font-size: 1.08rem;
+}
+.post-content .quick-links a:hover { color: var(--accent); }
+
+/* "Looking for a PhD position": plain italic line with the green dot */
+.post-content .intro-status {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.95rem;
+  font-style: italic;
+}
+@media (max-width: 600px) {
+  .post-content .intro-status { font-size: 0.85rem; padding: 0; }
+  .post-content .quick-links a { padding: 0; font-size: 1rem; }
+  .post-content ul.tags li { font-size: 0.95rem; }
+}
+
+/* Portrait frame: a thin burgundy ring set slightly apart from the photo,
+   echoing the "M" monogram */
+.post-content .intro-photo {
+  box-shadow: 0 0 0 6px var(--theme), 0 0 0 7px var(--accent);
+  margin: 7px;
+}
+@media (max-width: 600px) {
+  .post-content .intro-photo { box-shadow: 0 0 0 4px var(--theme), 0 0 0 5px var(--accent); margin: 5px; }
+}

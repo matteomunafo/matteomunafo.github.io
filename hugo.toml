@@ -48,7 +48,7 @@ enableEmoji = true
   [params.assets]
     disableHLJS = true
     favicon = "/favicon.ico"
-    theme_color = "#FAF8F4"
+    theme_color = "#F7F3EB"
 
   [[params.socialIcons]]
     name = "email"
