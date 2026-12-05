@@ -42,16 +42,17 @@
 </section>
 
 <section class="block featured">
-  <h2 class="label">Master's thesis · 2026</h2>
-  <p class="featured-title">Strict univalent universes of an ∞-topos are model independent</p>
+  <h2 class="label">Current work · 2026</h2>
+  <p class="featured-title">Tribes with universes presenting an ∞-topos form a contractible space</p>
   <p>
-    For any ∞-topos, the choice of a strict univalent universe of a fixed size,
-    coming from a Cisinski model category that presents it, is essentially unique:
-    the groupoid of such universes is a contractible space. The thesis also gives a
-    proof of Shulman's construction that avoids simplicial structures.
+    For a fixed Grothendieck ∞-topos, I consider the Π-tribes that present it and carry
+    strict univalent universes, and show that the groupoid completion of the category of
+    such presentations is contractible. Along the way I construct explicit strict univalent
+    universes for semisimplicial frames and for the path tribe. This extends my master's
+    thesis from Cisinski model categories to Π-tribes.
   </p>
   <p class="featured-links">
-    <a href="/publications/Thesis.pdf">PDF</a>
-    <a href="/research/thesis-slides.pdf">Slides</a>
+    <a href="/publications/tribes-universes-contractible.pdf">PDF</a>
+    <a href="/publications/">Publications</a>
   </p>
 </section>
