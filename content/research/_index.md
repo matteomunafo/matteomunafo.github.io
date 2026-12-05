@@ -23,7 +23,9 @@ model category) the strict univalent universes of a fixed size form a **contract
 space of choices**. I also give an alternative construction of Shulman's universe that
 avoids simplicial structures.
 
-I recently extended the main result to π-tribes. I'm now working to prove that all π-tribes that localize to the a fixed topos and model HoTT form a contractible space.
+I recently extended the main result to Π-tribes: in a new
+[manuscript](/publications/tribes-universes-contractible.pdf) I show that the Π-tribes
+with strict univalent universes presenting a fixed ∞-topos form a contractible space.
 
 [Thesis (PDF)](/publications/Thesis.pdf) · [Slides](/research/thesis-slides.pdf) ·
 [Publications](/publications/)
