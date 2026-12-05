@@ -1,0 +1,45 @@
+<script>
+/* Header hairline on scroll, and gentle reveal of content as it comes into view */
+(function () {
+  var header = document.querySelector('.header');
+  if (header) {
+    var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 4); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var targets = Array.prototype.slice.call(
+    document.querySelectorAll('.page-header, .post-header, .post-content > *')
+  );
+  var items = targets.filter(function (el) {
+    return !el.matches('.post-content > script, .post-content > style');
+  });
+  if (!items.length) return;
+
+  document.documentElement.classList.add('js-reveal');
+  var first = 0;
+  items.forEach(function (el) {
+    el.classList.add('reveal');
+    var r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight) {           /* visible on load: a short cascade */
+      el.style.transitionDelay = Math.min(first++ * 70, 560) + 'ms';
+    }
+  });
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-in');
+      io.unobserve(e.target);
+      setTimeout(function () { e.target.style.transitionDelay = ''; }, 1400);
+    });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
+
+  requestAnimationFrame(function () {
+    items.forEach(function (el) { io.observe(el); });
+  });
+})();
+</script>
