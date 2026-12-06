@@ -501,3 +501,6 @@ body,
   #menu { justify-content: flex-start; margin-bottom: .4rem; }
   #menu a, #menu a span { line-height: 1.5; height: auto; padding: 6px 0; }
 }
+
+/* No "#" link mark when hovering over a heading */
+.post-content .anchor { display: none !important; }
