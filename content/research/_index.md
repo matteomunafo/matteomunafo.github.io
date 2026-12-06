@@ -45,6 +45,7 @@ universes of a fixed size form a **contractible space of choices**. The thesis a
 an alternative construction of Shulman's universe that avoids simplicial structures.
 
 [Manuscript (PDF)](/publications/tribes-universes-contractible.pdf) ·
+[Manuscript with cover](/publications/tribes-universes-contractible-cover.pdf) ·
 [Thesis (PDF)](/publications/Thesis.pdf) · [Slides](/research/thesis-slides.pdf) ·
 [Publications](/publications/)
 

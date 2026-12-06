@@ -25,7 +25,7 @@
   <h2 class="label">News</h2>
   <ul class="news-list">
     <li><span class="news-date">2026</span>
-      <span class="news-text">New manuscript: <a href="/publications/tribes-universes-contractible.pdf"><em>Tribes with universes presenting an ∞-topos form a contractible space</em></a>.</span></li>
+      <span class="news-text">New manuscript: <a href="/publications/tribes-universes-contractible.pdf"><em>Tribes with universes presenting an ∞-topos form a contractible space</em></a> (<a href="/publications/tribes-universes-contractible-cover.pdf">with cover</a>).</span></li>
     <li><span class="news-date">Oct 2026</span>
       <span class="news-text">Presented my thesis and further developments at the Windberg Retreat of the Regensburg higher category theory group.</span></li>
     <li><span class="news-date">Sep 2026</span>
@@ -66,6 +66,7 @@
   </p>
   <p class="featured-links">
     <a href="/publications/tribes-universes-contractible.pdf">PDF</a>
+    <a href="/publications/tribes-universes-contractible-cover.pdf">PDF with cover</a>
     <a href="/publications/">Publications</a>
   </p>
 </section>

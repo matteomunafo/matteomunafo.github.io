@@ -15,7 +15,7 @@ with the Π-tribe morphisms that strictly preserve these universes. For any such
 semisimplicial frames and for its path tribe, and we use them to prove that the
 groupoid completion of this category of presentations is contractible.
 
-[PDF](/publications/tribes-universes-contractible.pdf)
+[PDF](/publications/tribes-universes-contractible.pdf) · [PDF with cover](/publications/tribes-universes-contractible-cover.pdf)
 
 ## Strict univalent universes of an ∞-topos are model independent
 
