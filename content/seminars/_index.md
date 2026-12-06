@@ -1,6 +1,7 @@
 ---
-title: "Seminars"
-description: "Notes from seminar talks and supervised written work."
+title: "Talks & Seminars"
+description: "Notes from seminar talks, and the full list of my talks."
+aliases: ["/talks/"]
 ---
 
 Notes written for seminar talks and supervised projects. They are working notes, not
@@ -39,15 +40,92 @@ Written under the guidance of Prof. Fabrizio Andreatta.
 
 [Notes (PDF)](/seminars/finite-group-schemes.pdf)
 
-## Other talks
+## All talks
 
-- *Grothendieck–Neeman duality as a consequence of Brown representability* — course
-  "Higher Geometry 2", from Balmer, Dell'Ambrogio and Sanders.
-- *Condensed cohomology for constant condensed profinite groups* — course "Homological
-  Algebra", from Scholze's *Lectures on Condensed Mathematics*.
-- *The pro-étale site of affinoid perfectoid spaces* — course "Higher Algebra", from
-  Scholze's *Étale cohomology of diamonds*.
-- *Introduction to ∞-categories* — with Prof. Paul Arne Østvær, from the beginning of
-  Lurie's *Higher Topos Theory*.
-- *Stable ∞-categories* — course "Goodwillie Calculus", from Cnossen's lecture notes.
-- *Stone duality* — for first-year students, initiative "Fuori Orario", Milan.
+<ol class="talks">
+
+<li class="talk">
+  <span class="talk-date">Oct 2026</span>
+  <div class="talk-body">
+    <p class="talk-title">Strict univalent universes of an ∞-topos are model independent, and further developments</p>
+    <p class="talk-meta">Windberg Retreat 2026 · Regensburg higher category theory group</p>
+    <p class="talk-links"><a href="/publications/Thesis.pdf">Thesis</a> <a href="/publications/tribes-universes-contractible.pdf">Manuscript</a></p>
+  </div>
+</li>
+
+<li class="talk">
+  <span class="talk-date">Summer 2026</span>
+  <div class="talk-body">
+    <p class="talk-title">Stable and symmetric monoidal categories for derived algebraic geometry</p>
+    <p class="talk-meta">Oberseminar “Higher Zariski Geometry” · Universität Regensburg</p>
+    <p class="talk-links"><a href="/seminars/higher-zariski-geometry.pdf">Notes</a></p>
+  </div>
+</li>
+
+<li class="talk">
+  <span class="talk-date">Winter 2025</span>
+  <div class="talk-body">
+    <p class="talk-title">Stable ∞-categories</p>
+    <p class="talk-meta">Seminar course “Goodwillie Calculus” (Prof. Marc Hoyois) · Universität Regensburg</p>
+  </div>
+</li>
+
+<li class="talk">
+  <span class="talk-date">Winter 2025</span>
+  <div class="talk-body">
+    <p class="talk-title">Grothendieck–Neeman duality as a consequence of Brown representability</p>
+    <p class="talk-meta">Course “Higher Geometry 2” (Prof. Amnon Neeman) · Università degli Studi di Milano</p>
+  </div>
+</li>
+
+<li class="talk">
+  <span class="talk-date">2025</span>
+  <div class="talk-body">
+    <p class="talk-title">Applications of the triangulation theorem for o-minimal structures</p>
+    <p class="talk-meta">Course “O-minimal structures”</p>
+    <p class="talk-links"><a href="/seminars/o-minimal-triangulation.pdf">Notes</a></p>
+  </div>
+</li>
+
+<li class="talk">
+  <span class="talk-date">Summer 2025</span>
+  <div class="talk-body">
+    <p class="talk-title">Condensed cohomology for constant condensed profinite groups</p>
+    <p class="talk-meta">Course “Homological Algebra” · Università degli Studi di Milano</p>
+  </div>
+</li>
+
+<li class="talk">
+  <span class="talk-date">Summer 2025</span>
+  <div class="talk-body">
+    <p class="talk-title">The pro-étale site of affinoid perfectoid spaces</p>
+    <p class="talk-meta">Course “Higher Algebra” · Università degli Studi di Milano</p>
+  </div>
+</li>
+
+<li class="talk">
+  <span class="talk-date">Summer 2025</span>
+  <div class="talk-body">
+    <p class="talk-title">Introduction to ∞-categories</p>
+    <p class="talk-meta">With Prof. Paul Arne Østvær · Università degli Studi di Milano</p>
+  </div>
+</li>
+
+<li class="talk">
+  <span class="talk-date">Summer 2024</span>
+  <div class="talk-body">
+    <p class="talk-title">Finite group schemes <em>(in Italian)</em></p>
+    <p class="talk-meta">Written work with Prof. Fabrizio Andreatta · Università degli Studi di Milano</p>
+    <p class="talk-links"><a href="/seminars/finite-group-schemes.pdf">Notes</a></p>
+  </div>
+</li>
+
+<li class="talk">
+  <span class="talk-date">Summer 2023</span>
+  <div class="talk-body">
+    <p class="talk-title">Stone duality</p>
+    <p class="talk-meta">“Fuori Orario”, for first-year students · Università degli Studi di Milano</p>
+  </div>
+</li>
+
+</ol>

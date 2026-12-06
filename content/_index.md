@@ -17,8 +17,23 @@
   <a href="/research/">Research</a>
   <a href="/publications/">Publications</a>
   <a href="/cv/">CV</a>
+  <a href="/seminars/#all-talks">Talks</a>
   <a href="mailto:matteo.munafo02@gmail.com">Email</a>
 </nav>
+
+<section class="block news">
+  <h2 class="label">News</h2>
+  <ul class="news-list">
+    <li><span class="news-date">2026</span>
+      <span class="news-text">New manuscript: <a href="/publications/tribes-universes-contractible.pdf"><em>Tribes with universes presenting an ∞-topos form a contractible space</em></a>.</span></li>
+    <li><span class="news-date">Oct 2026</span>
+      <span class="news-text">Presented my thesis and further developments at the Windberg Retreat of the Regensburg higher category theory group.</span></li>
+    <li><span class="news-date">Sep 2026</span>
+      <span class="news-text">Graduated from the ALGANT Master (Milan · Regensburg) with 110 cum laude; thesis supervised by Prof. Denis-Charles Cisinski.</span></li>
+    <li><span class="news-date">Oct 2025</span>
+      <span class="news-text">Attended the conference <a href="https://sfb-higher-invariants.app.uni-regensburg.de/index.php?title=Conference_Higher_Invariants:_interactions_between_arithmetic_geometry_and_global_analysis"><em>Higher Invariants</em></a>, Universität Regensburg.</span></li>
+  </ul>
+</section>
 
 <section class="block">
   <h2 class="label">Research interests</h2>

@@ -3,6 +3,8 @@ title: "CV"
 url: "/cv/"
 ---
 
+<p class="cv-download"><a href="/cv.pdf">Download as PDF</a></p>
+
 ## Education
 
 <div class="entry">
@@ -93,7 +95,7 @@ url: "/cv/"
 
 ## Seminar talks
 
-See [Seminars](/seminars/) for notes and the full list.
+<p class="cv-talks-link">See <a href="/seminars/">Talks &amp; Seminars</a> for the full list and the notes.</p>
 
 ## Service
 

@@ -12,7 +12,7 @@
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   var targets = Array.prototype.slice.call(
-    document.querySelectorAll('.page-header, .post-header, .post-content > *')
+    document.querySelectorAll('.page-header, .post-header, .post-content > *:not(.talks):not(.areas), .talks > li, .areas > .area')
   );
   var items = targets.filter(function (el) {
     return !el.matches('.post-content > script, .post-content > style');

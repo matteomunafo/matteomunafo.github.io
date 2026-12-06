@@ -321,7 +321,6 @@ body,
 /* Motion: the header settles in on load; content rises gently into
    place, first on load and then as each part scrolls into view */
 @media (prefers-reduced-motion: no-preference) {
-  .header-nav { animation: settle-down .6s cubic-bezier(.22, 1, .36, 1) both; }
   html.js-reveal .reveal {
     opacity: 0;
     transform: translateY(14px);
@@ -347,3 +346,158 @@ body,
   transition: border-color .2s ease, background .2s ease;
 }
 .top-link:hover { border-color: var(--accent); }
+
+/* =========================================================
+   News (home), Talks, Areas of work (research)
+   ========================================================= */
+
+/* News: a date column and a line of text, separated by hairlines */
+.post-content ul.news-list { list-style: none; padding: 0; margin: 0; }
+.post-content ul.news-list li {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--border);
+  line-height: 1.5;
+}
+.post-content ul.news-list li:first-child { padding-top: 0.1rem; }
+.news-date {
+  color: var(--accent);
+  font-variant: all-small-caps;
+  letter-spacing: 0.08em;
+  font-size: 1.05rem;
+  font-feature-settings: "lnum" 1;
+  padding-top: 0.05rem;
+}
+
+/* Talks: a timeline with the date in the margin and a burgundy rule */
+.post-content ol.talks { list-style: none; padding: 0; margin: 0.4rem 0 0; }
+.post-content ol.talks > li.talk {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 1.2rem;
+  margin: 0;
+  padding: 0 0 1.5rem;
+}
+.talk-date {
+  text-align: right;
+  color: var(--accent);
+  font-variant: all-small-caps;
+  letter-spacing: 0.08em;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  font-feature-settings: "lnum" 1;
+}
+.talk-body {
+  position: relative;
+  padding-left: 1.2rem;
+  border-inline-start: 1px solid var(--border);
+}
+.talk-body::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 0.55rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--theme);
+  border: 1px solid var(--accent);
+  transition: background .25s ease;
+}
+.talk:hover .talk-body::before { background: var(--accent); }
+.post-content .talk-title {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-head);
+  font-weight: var(--head-weight);
+  font-size: 1.08rem;
+  line-height: 1.4;
+  transition: color .2s ease;
+}
+.talk:hover .talk-title { color: var(--accent); }
+.post-content .talk-meta {
+  margin: 0 0 0.3rem;
+  color: var(--secondary);
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.post-content .talk-links { margin: 0; display: flex; gap: 1.1rem; }
+.post-content .talk-links a { font-variant: all-small-caps; letter-spacing: 0.06em; font-size: 1.02rem; }
+.post-content ol.talks > li.talk:last-child .talk-body { border-inline-start-color: transparent; }
+
+/* Areas of work: three short columns with a burgundy top rule */
+.areas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+  margin: 1.8rem 0 0.6rem;
+}
+.area {
+  border-top: 2px solid var(--accent);
+  padding-top: 0.7rem;
+}
+.post-content .area p { margin: 0; font-size: 0.97rem; line-height: 1.55; }
+.post-content .area p.area-title {
+  margin-bottom: 0.4rem;
+  font-family: var(--font-head);
+  font-weight: var(--head-weight);
+  font-size: 1.02rem;
+  line-height: 1.35;
+}
+
+/* CV: download link under the title */
+.post-content p.cv-download { margin: -0.4rem 0 1.6rem; }
+.post-content p.cv-download a { font-variant: all-small-caps; letter-spacing: 0.06em; font-size: 1.05rem; }
+
+@media (max-width: 600px) {
+  .post-content ul.news-list li { grid-template-columns: 1fr; gap: 0.1rem; }
+  .post-content ol.talks > li.talk { grid-template-columns: 1fr; gap: 0.2rem; }
+  .talk-date { text-align: left; padding-left: 1.2rem; }
+  .areas { grid-template-columns: 1fr; gap: 1.1rem; }
+}
+
+/* =========================================================
+   Page transitions: pages cross-fade, the header stays put
+   (browsers that support view transitions; others just load)
+   ========================================================= */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .header { view-transition-name: site-header; }
+  ::view-transition-old(root) { animation: page-out .22s ease both; }
+  ::view-transition-new(root) { animation: page-in .38s cubic-bezier(.22, 1, .36, 1) both; }
+}
+@keyframes page-out { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes page-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* =========================================================
+   Print (also used for the CV as PDF)
+   ========================================================= */
+@media print {
+  .header, .footer, .top-link, .cv-download, .post-header::after { display: none !important; }
+  body, .list { background: #fff !important; }
+  html.js-reveal .reveal { opacity: 1 !important; transform: none !important; }
+  .post-content h2, .post-content .sub-label, .entry-head { break-after: avoid; page-break-after: avoid; }
+  .post-content a { color: inherit !important; text-decoration: none !important; box-shadow: none !important; }
+  #seminar-talks, .cv-talks-link { display: none !important; }
+  .entry, .post-content ul.courses li { break-inside: avoid; }
+  .main { padding-top: 0; }
+  .post-title::before { content: "Matteo Francesco Munafò · "; }
+  .post-title { display: block !important; font-size: 1.7rem; }
+}
+
+/* Talks: keep title, venue and links close together */
+.post-content .talks .talk-body p { margin: 0; }
+.post-content .talks .talk-body .talk-meta { margin-top: .2rem; }
+.post-content .talks .talk-body .talk-links { margin-top: .35rem; }
+
+/* Phone: let the six menu items wrap instead of scrolling off-screen */
+@media (max-width: 600px) {
+  #menu { flex-wrap: wrap; overflow: visible; white-space: normal; row-gap: 0; }
+  #menu li + li { margin-inline-start: 0; }
+  #menu li { margin-inline-end: 1.1rem; }
+  #menu { justify-content: flex-start; margin-bottom: .4rem; }
+  #menu a, #menu a span { line-height: 1.5; height: auto; padding: 6px 0; }
+}

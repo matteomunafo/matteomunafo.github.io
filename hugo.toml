@@ -80,7 +80,7 @@ enableEmoji = true
 
 [[menu.main]]
   identifier = "seminars"
-  name = "Seminars"
+  name = "Talks & Seminars"
   url = "/seminars/"
   weight = 20
 
