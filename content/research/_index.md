@@ -8,6 +8,21 @@ At the moment I am interested in the **internal semantics of higher topoi** and 
 **homotopy type theory** as a language for reasoning inside them. I approach most
 topics from a heavily categorical point of view.
 
+<div class="areas">
+  <div class="area">
+    <p class="area-title">∞-topoi and their internal logic</p>
+    <p>How a higher topos can be presented by a strict model, and what logic that model carries.</p>
+  </div>
+  <div class="area">
+    <p class="area-title">Homotopy type theory and univalent universes</p>
+    <p>Strict univalent universes, and why their choice does not depend on the model.</p>
+  </div>
+  <div class="area">
+    <p class="area-title">Higher algebra and derived algebraic geometry</p>
+    <p>Stable ∞-categories and tensor-triangulated categories, to study a scheme through its derived category.</p>
+  </div>
+</div>
+
 ## Univalent universes in ∞-topoi
 
 A 1-topos has an internal logic that behaves like a generalised theory of sets. It is
@@ -17,21 +32,24 @@ a 1-category presenting the ∞-topos, with an honest logic that can be studied.
 
 Shulman proved in 2019 that every ∞-topos is presented by a model category that models
 homotopy type theory, the hardest part being the univalence axiom. Left open was whether
-this semantics depends on the chosen model. In my master's thesis, written with
-Prof. Denis-Charles Cisinski, I show that as long as the model is reasonable (a Cisinski
-model category) the strict univalent universes of a fixed size form a **contractible
-space of choices**. I also give an alternative construction of Shulman's universe that
-avoids simplicial structures.
+this semantics depends on the chosen model.
 
-I recently extended the main result to Π-tribes: in a new
-[manuscript](/publications/tribes-universes-contractible.pdf) I show that the Π-tribes
-with strict univalent universes presenting a fixed ∞-topos form a contractible space.
+In a new [manuscript](/publications/tribes-universes-contractible.pdf) I show that the
+Π-tribes with strict univalent universes presenting a fixed ∞-topos form a
+**contractible space**. Along the way I construct explicit strict univalent universes
+for semisimplicial frames and for the path tribe.
 
+This extends my master's thesis, written with Prof. Denis-Charles Cisinski, where I show
+that as long as the model is reasonable (a Cisinski model category) the strict univalent
+universes of a fixed size form a **contractible space of choices**. The thesis also gives
+an alternative construction of Shulman's universe that avoids simplicial structures.
+
+[Manuscript (PDF)](/publications/tribes-universes-contractible.pdf) ·
 [Thesis (PDF)](/publications/Thesis.pdf) · [Slides](/research/thesis-slides.pdf) ·
 [Publications](/publications/)
 
 ## Other interests
 
-Stable ∞-categories and higher algebra in derived algebraic geometry, tensor-triangulated
-categories, condensed mathematics and perfectoid geometry. See the
+Stable ∞-categories and higher algebra in derived algebraic geometry, and
+tensor-triangulated categories. See the
 [seminar notes](/seminars/) for some of the material I have worked through.
