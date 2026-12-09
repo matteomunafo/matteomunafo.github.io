@@ -49,7 +49,7 @@ Written under the guidance of Prof. Fabrizio Andreatta.
   <div class="talk-body">
     <p class="talk-title">Strict univalent universes of an ∞-topos are model independent, and further developments</p>
     <p class="talk-meta">Windberg Retreat 2026 · Regensburg higher category theory group</p>
-    <p class="talk-links"><a href="/publications/Thesis.pdf">Thesis</a> <a href="/publications/tribes-universes-contractible.pdf">Manuscript</a> <a href="/publications/tribes-universes-contractible-cover.pdf">Manuscript with cover</a></p>
+    <p class="talk-links"><a href="/publications/Thesis.pdf">Thesis</a> <a href="/publications/tribes-universes-contractible.pdf">Manuscript (draft)</a></p>
   </div>
 </li>
 

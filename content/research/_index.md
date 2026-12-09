@@ -34,7 +34,7 @@ Shulman proved in 2019 that every ∞-topos is presented by a model category tha
 homotopy type theory, the hardest part being the univalence axiom. Left open was whether
 this semantics depends on the chosen model.
 
-In a new [manuscript](/publications/tribes-universes-contractible.pdf) I show that the
+In a manuscript in progress ([PDF](/publications/tribes-universes-contractible.pdf)) I show that the
 Π-tribes with strict univalent universes presenting a fixed ∞-topos form a
 **contractible space**. Along the way I construct explicit strict univalent universes
 for semisimplicial frames and for the path tribe.
@@ -44,8 +44,7 @@ that as long as the model is reasonable (a Cisinski model category) the strict u
 universes of a fixed size form a **contractible space of choices**. The thesis also gives
 an alternative construction of Shulman's universe that avoids simplicial structures.
 
-[Manuscript (PDF)](/publications/tribes-universes-contractible.pdf) ·
-[Manuscript with cover](/publications/tribes-universes-contractible-cover.pdf) ·
+[Manuscript (draft)](/publications/tribes-universes-contractible.pdf) ·
 [Thesis (PDF)](/publications/Thesis.pdf) · [Slides](/research/thesis-slides.pdf) ·
 [Publications](/publications/)
 

@@ -5,7 +5,7 @@ description: "Theses and written work."
 
 ## Tribes with universes presenting an ∞-topos form a contractible space
 
-*Research manuscript, 2026*
+*Research manuscript, 2026 · work in progress*
 
 **Abstract.** Fix a Grothendieck ∞-topos. Consider the Π-tribes that present it and
 carry a family of strict univalent universes classifying the local classes of
@@ -13,9 +13,9 @@ carry a family of strict univalent universes classifying the local classes of
 with the Π-tribe morphisms that strictly preserve these universes. For any such
 Π-tribe we construct explicit strict univalent universes for its category of
 semisimplicial frames and for its path tribe, and we use them to prove that the
-groupoid completion of this category of presentations is contractible.
+localization of this category of presentations at its DK equivalences is contractible.
 
-[PDF](/publications/tribes-universes-contractible.pdf) · [PDF with cover](/publications/tribes-universes-contractible-cover.pdf)
+[PDF (draft)](/publications/tribes-universes-contractible.pdf)
 
 ## Strict univalent universes of an ∞-topos are model independent
 

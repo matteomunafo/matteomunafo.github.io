@@ -25,7 +25,7 @@
   <h2 class="label">News</h2>
   <ul class="news-list">
     <li><span class="news-date">2026</span>
-      <span class="news-text">New manuscript: <a href="/publications/tribes-universes-contractible.pdf"><em>Tribes with universes presenting an ∞-topos form a contractible space</em></a> (<a href="/publications/tribes-universes-contractible-cover.pdf">with cover</a>).</span></li>
+      <span class="news-text">New manuscript, work in progress: <a href="/publications/tribes-universes-contractible.pdf"><em>Tribes with universes presenting an ∞-topos form a contractible space</em></a>.</span></li>
     <li><span class="news-date">Oct 2026</span>
       <span class="news-text">Presented my thesis and further developments at the Windberg Retreat of the Regensburg higher category theory group.</span></li>
     <li><span class="news-date">Sep 2026</span>
@@ -55,18 +55,17 @@
 </section>
 
 <section class="block featured">
-  <h2 class="label">Current work · 2026</h2>
+  <h2 class="label">Current work · in progress</h2>
   <p class="featured-title">Tribes with universes presenting an ∞-topos form a contractible space</p>
   <p>
     For a fixed Grothendieck ∞-topos, I consider the Π-tribes that present it and carry
-    strict univalent universes, and show that the groupoid completion of the category of
-    such presentations is contractible. Along the way I construct explicit strict univalent
+    strict univalent universes, and show that the localization of the category of such
+    presentations at its DK equivalences is contractible. Along the way I construct explicit strict univalent
     universes for semisimplicial frames and for the path tribe. This extends my master's
     thesis from Cisinski model categories to Π-tribes.
   </p>
   <p class="featured-links">
-    <a href="/publications/tribes-universes-contractible.pdf">PDF</a>
-    <a href="/publications/tribes-universes-contractible-cover.pdf">PDF with cover</a>
+    <a href="/publications/tribes-universes-contractible.pdf">PDF (draft)</a>
     <a href="/publications/">Publications</a>
   </p>
 </section>
