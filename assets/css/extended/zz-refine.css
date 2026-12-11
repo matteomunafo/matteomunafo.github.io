@@ -253,16 +253,13 @@ body { font-feature-settings: "onum" 1, "liga" 1, "kern" 1; }
 .post-content figure.photo { width: 230px; margin-top: 0.2rem; padding: 10px; }
 .post-content figure.photo ~ h2 { clear: none; }
 .post-content:has(figure.photo) { display: flow-root; }
-/* the painting: at the bottom of About, beside the manuscript paragraph in Research */
+/* the painting at the bottom of About */
 .post-content figure.painting.bottom { float: none; clear: both; width: 260px; margin: 2.6rem auto 0.5rem; }
-.post-content figure.painting.beside { width: 210px; margin-top: 0.3rem; }
-.post-content figure.painting.beside ~ h2 { clear: none; }
-.post-content figure.painting .gloss { display: block; margin-top: 0.3rem; font-style: italic; color: var(--accent); }
 .post-content:has(figure.painting) { display: flow-root; }
 @media (max-width: 600px) {
   .post-content figure.painting { float: none; width: 68%; margin: 0.6rem auto 1.4rem; }
   .post-content figure.photo { width: 62%; }
-  .post-content figure.painting.bottom, .post-content figure.painting.beside { float: none; width: 60%; margin: 0.6rem auto 1.4rem; }
+  .post-content figure.painting.bottom { float: none; width: 60%; margin: 0.6rem auto 1.4rem; }
 }
 
 /* =========================================================

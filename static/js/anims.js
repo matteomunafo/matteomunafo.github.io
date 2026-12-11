@@ -69,7 +69,7 @@
   /* An arrow that fades in; p in [0,1] */
   function arrow(parent, d, mk, cls, two) {
     var path = el('path', { d: d, 'class': cls || 'a-arrow' }, parent);
-    var end = mk(/acc/.test(cls || '') ? 'acc' : 'ink', two);
+    var end = mk('ink', two); /* arrowheads are always black */
     path.setAttribute('marker-end', end);
     return { node: path, set: function (p) { op(path, p); } };
   }
@@ -92,6 +92,7 @@
   }
 
   /* ---------- the player ---------- */
+  var SPEED = 1.4; /* playback runs faster than the scene times */
   function Player(fig, spec) {
     var stage = fig.querySelector('.anim-stage');
     var cap = fig.querySelector('.anim-cap');
@@ -135,7 +136,7 @@
       if (last === null) last = now;
       var dt = Math.min((now - last) / 1000, 0.1); last = now;
       if (playing && visible) {
-        if (t < T) t = Math.min(T, t + dt);
+        if (t < T) t = Math.min(T, t + dt * SPEED);
         else { hold += dt; if (hold > 2) { t = 0; hold = 0; } }
         render();
       }
@@ -195,11 +196,6 @@
       var chiArc = el('path', { d: curve(yb, CA, CB), 'class': 'a-curve a-acc-stroke a-hlx' }, svg);
       var chiEnds = [CA, CB].map(function (u) { return el('circle', { cx: ux(u), cy: yb(u), r: 4.2, 'class': 'a-dot-acc' }, svg); });
       var lchiX = label(svg, ux((CA + CB) / 2), yb((CA + CB) / 2) + 28, 'χ(X)', 'a-math a-acc-text');
-      var chiFibs = [];
-      for (var j = 0; j <= 4; j++) {
-        var u = CA + (CB - CA) * j / 4;
-        chiFibs.push(el('path', { d: 'M' + ux(u).toFixed(1) + ',' + (ylo(u) - 6).toFixed(1) + ' L' + ux(u).toFixed(1) + ',' + (yhi(u) + 8).toFixed(1), 'class': 'a-fib a-acc-stroke a-mid' }, svg));
-      }
       /* pullback square on the left */
       var sq = el('g', null, svg);
       var Q = { E: [70, 92], Ut: [210, 92], X: [70, 222], U: [210, 222] };
@@ -254,7 +250,6 @@
         var chiOut = 1 - seg(t, 12, 12.6);
         op(chiArc, seg(t, 7.8, 8.6) * chiOut); op(chiBand, seg(t, 8.4, 9.2) * chiOut);
         chiEnds.forEach(function (c) { op(c, seg(t, 8.2, 8.8) * chiOut); }); op(lchiX, seg(t, 8.2, 8.8) * chiOut);
-        chiFibs.forEach(function (f, i) { draw(f, seg(t, 8.6 + i * 0.2, 9.2 + i * 0.2)); op(f, t >= 8.6 + i * 0.2 ? 1 - seg(t, 12, 12.6) : 0); });
         /* scene 3: transport along a path */
         op(la, seg(t, 12.2, 12.8)); op(lb, seg(t, 12.2, 12.8));
         var v = ease(seg(t, 13, 17)), uu = lerp(UA, UB, v);
@@ -284,13 +279,13 @@
       { t0: 0, t1: 2.2, cap: 'Start from any presentation of the ∞-topos ' + TOPOS + ': a Π-tribe <i>T</i>, an object of ' + B_H + '.' },
       { t0: 2.2, t1: 4.6, cap: 'Take its semicubical frames: sc Fr(<i>T</i>) → <i>T</i> is a DK-equivalence.' },
       { t0: 4.6, t1: 7.2, cap: 'Then the frames of those: Fr(sc Fr(<i>T</i>)) is both semicubical and semisimplicial (Remark 4.2), and evaluation is again a DK-equivalence (Theorem 1.5).' },
-      { t0: 7.2, t1: 9.8, cap: 'Its presheaf model <i>R</i>(Fr(sc Fr(<i>T</i>))) has strict univalent universes (Proposition 3.15), and ょ reaches it (Remark 3.13).' },
-      { t0: 9.8, t1: 12.6, cap: 'Cherradi’s strictification of ょ (Theorem 1.9) gives a span Fr(sc Fr(<i>T</i>)) ← <i>S</i><sub>ょ</sub> → <i>R</i>(Fr(sc Fr(<i>T</i>))) of DK-equivalences.' },
+      { t0: 7.2, t1: 9.8, cap: 'Its presheaf model <i>R</i> = <i>R</i>(Fr(sc Fr(<i>T</i>))) has strict univalent universes (Proposition 3.15), and ょ reaches it (Remark 3.13).' },
+      { t0: 9.8, t1: 12.6, cap: 'Cherradi’s strictification of ょ (Theorem 1.9) gives a span Fr(sc Fr(<i>T</i>)) ← <i>S</i><sub>ょ</sub> → <i>R</i> of DK-equivalences.' },
       { t0: 12.6, t1: 15.4, cap: 'Since Fr(sc Fr(<i>T</i>)) is semicubical, the left leg has a section σ of tribes. Composing with the right leg gives <i>F</i> = <i>t</i> ∘ σ.' },
-      { t0: 15.4, t1: 18, cap: 'Strictify again, now <i>F</i> (Theorem 1.9): a span Fr(sc Fr(<i>T</i>)) ← <i>S<sub>F</sub></i> → <i>R</i>(Fr(sc Fr(<i>T</i>))) of DK-equivalences.' },
+      { t0: 15.4, t1: 18, cap: 'Strictify again, now <i>F</i> (Theorem 1.9): a span Fr(sc Fr(<i>T</i>)) ← <i>S<sub>F</sub></i> → <i>R</i> of DK-equivalences.' },
       { t0: 18, t1: 21, cap: 'If <i>T</i> has 𝒰<sub>≥<i>k</i></sub>-universes, so do all the categories in the diagram, and all the arrows preserve them.' },
       { t0: 21, t1: 25, cap: 'Every choice is functorial in <i>T</i>, so the spans assemble into natural transformations id ⇐ <i>S</i> ⇒ <i>R</i> Fr(−) in Fun(' + B_H + ', ' + B_H + '), which are DK-equivalences at every <i>T</i>. The functor <i>R</i> Fr(−) lands in ' + A_H + ' and restricts to it, giving <i>i</i>: ' + A_H + ' ⇄ ' + B_H + ' : <i>R</i> Fr(−).' },
-      { t0: 25, t1: 31, cap: 'On localizations, <i>Li</i>: <i>L</i> ' + A_H + ' ⇄ <i>L</i> ' + B_H + ' : <i>LR</i> Fr(−) are inverse equivalences. As <i>L</i> ' + B_H + ' ≃ ∗, the space of presentations with universes is contractible (Theorem 4.3).' }
+      { t0: 25, t1: 31, cap: 'On localizations, <i>Li</i>: <i>L</i> ' + A_H + ' ⇄ <i>L</i> ' + B_H + ' : <i>LR</i>(−) are inverse equivalences. As <i>L</i> ' + B_H + ' ≃ ∗, the space of presentations with universes is contractible (Theorem 4.3).' }
     ],
     build: function (svg) {
       var mk = markers(svg);
@@ -310,12 +305,12 @@
       var T = node(58, 278, 'T', [22, -18]);
       var SC = node(58, 165, '*sc Fr*(T)', [44, -20]);
       var FR = node(232, 165, '*Fr*(*sc Fr*(T))', [80, -20]);
-      var R = node(500, 165, 'R(*Fr*(*sc Fr*(T)))', [86, -20]);
+      var R = node(470, 165, 'R', [20, -20]);
       var SY = node(366, 52, 'S_{ょ}');
       var SF = node(366, 282, 'S_{F}', [30, 2]);
       var aT = arrow(main, 'M58,186 L58,256', mk, 'a-arrow'); var lT = lab(68, 226, '∼', 'a-math', 'start');
       var aSC = arrow(main, 'M164,165 L110,165', mk, 'a-arrow'); var lSC = lab(137, 154, '∼', 'a-math');
-      var aY = arrow(main, 'M302,165 L418,165', mk, 'a-arrow'); var lY = lab(360, 156, 'ょ', 'a-up a-small');
+      var aY = arrow(main, 'M302,165 L450,165', mk, 'a-arrow'); var lY = lab(376, 156, 'ょ', 'a-up a-small');
       var yl = arrow(main, 'M350,66 L262,144', mk, 'a-arrow'); var lyl = lab(296, 96, 's  ∼', 'a-math a-small', 'end');
       var yr = arrow(main, 'M382,66 L470,144', mk, 'a-arrow'); var lyr = lab(436, 96, '∼  t', 'a-math a-small', 'start');
       var sg = arrow(main, 'M226,144 Q246,64 344,50', mk, 'a-arrow a-acc-stroke'); var lsg = lab(254, 78, 'σ', 'a-math a-acc-text', 'end');
@@ -353,7 +348,7 @@
       var li = arrow(loc, 'M236,156 Q320,124 404,156', mk, 'a-arrow');
       var lr = arrow(loc, 'M404,188 Q320,220 236,188', mk, 'a-arrow');
       label(loc, 320, 128, 'Li', 'a-math a-small');
-      label(loc, 320, 236, 'LR Fr(−)', 'a-math a-small');
+      label(loc, 320, 236, 'LR(−)', 'a-math a-small');
       var star = label(loc, 330, 286, 'L ' + A_S + '  ≃  L ' + B_S + '  ≃  ∗', 'a-math a-node a-acc-text');
 
       return function (t) {
@@ -370,7 +365,6 @@
         sg.set(seg(t, 12.8, 13.4)); op(lsg, seg(t, 13.1, 13.5));
         var hi = seg(t, 13.8, 14.2) * (1 - seg(t, 17.6, 18));
         yr.node.classList.toggle('a-acc-stroke', hi > 0.5); yr.node.classList.toggle('a-hl', hi > 0.5);
-        yr.node.setAttribute('marker-end', mk(hi > 0.5 ? 'acc' : 'ink'));
         op(lFc, hi);
         var dimTop = 1 - 0.55 * seg(t, 15.5, 16);
         op(SY.g, seg(t, 9.9, 10.5) * dimTop); op(yl.node, seg(t, 10.2, 10.8) * dimTop);
