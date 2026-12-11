@@ -10,7 +10,7 @@ description: "Theses and written work."
 **Abstract.** Fix a Grothendieck ∞-topos. Consider the Π-tribes that present it and
 carry a family of strict univalent universes classifying the local classes of
 λ-compact objects, for every inaccessible λ above a fixed regular cardinal, together
-with the Π-tribe morphisms that strictly preserve these universes. For any such
+with the Π-tribe morphisms that are DK-equivalences and strictly preserve these universes. For any such
 Π-tribe we construct explicit strict univalent universes for its category of
 semisimplicial frames and for its path tribe, and we use them to prove that the
 localization of this category of presentations at its DK equivalences is contractible.

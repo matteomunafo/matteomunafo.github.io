@@ -64,6 +64,7 @@
     universes for semisimplicial frames and for the path tribe. This extends my master's
     thesis from Cisinski model categories to Π-tribes.
   </p>
+  {{< anim "span" "The last proof of the manuscript, as an animated sketch." >}}
   <p class="featured-links">
     <a href="/publications/tribes-universes-contractible.pdf">PDF (draft)</a>
     <a href="/publications/">Publications</a>

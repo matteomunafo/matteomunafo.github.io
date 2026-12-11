@@ -177,7 +177,7 @@ body { font-feature-settings: "onum" 1, "liga" 1, "kern" 1; }
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -5px;
+  bottom: -4px;
   height: 1.5px;
   background: var(--accent);
   transform: scaleX(0);
@@ -499,7 +499,9 @@ body,
   #menu li + li { margin-inline-start: 0; }
   #menu li { margin-inline-end: 1.1rem; }
   #menu { justify-content: flex-start; margin-bottom: .4rem; }
-  #menu a, #menu a span { line-height: 1.5; height: auto; padding: 6px 0; }
+  #menu li a, #menu li a span { height: auto; padding: 0; line-height: 1.4; }
+  #menu, #menu li { line-height: 1.4; }
+  #menu li a { display: inline-block; padding: 7px 0 9px; white-space: nowrap; }
 }
 
 /* No "#" link mark when hovering over a heading */
