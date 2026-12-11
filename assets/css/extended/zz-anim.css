@@ -104,10 +104,11 @@ body.dark .anim-svg .a-fib, body.dark .anim-svg .a-base {
 .anim-svg .a-hl { stroke-width: 2.6; }
 
 /* highlighted parts of the universe picture */
-.anim-svg .a-band { fill: var(--accent); fill-opacity: .16; stroke: none; }
+.anim-svg .a-band { fill: var(--accent); fill-opacity: .34; stroke: none; }
+.anim-svg .a-hlx { stroke-width: 8; }
 .anim-svg .a-hlb { stroke-width: 5; }
 .anim-svg .a-mid { stroke-width: 2.2; stroke-opacity: 1; }
-:root[data-theme="dark"] .anim-svg .a-band, body.dark .anim-svg .a-band { fill-opacity: .22; }
+:root[data-theme="dark"] .anim-svg .a-band, body.dark .anim-svg .a-band { fill-opacity: .4; }
 /* stacked super- and subscripts in captions */
 .anim-cap .ss { display: inline-block; vertical-align: -0.5em; font-size: 68%; line-height: 1.02; margin: -0.6em 0 -0.4em 1px; }
 .anim-cap .ss > span { display: block; }

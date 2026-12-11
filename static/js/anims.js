@@ -192,7 +192,7 @@
       var CA = 0.36, CB = 0.6;
       var chiBand = el('path', { d: curve(yhi, CA, CB) + ' L' + ux(CB).toFixed(1) + ',' + ylo(CB).toFixed(1) + ' ' + curve(ylo, CB, CA).replace(/^M/, 'L') + ' Z', 'class': 'a-band' }, svg);
       svg.insertBefore(chiBand, fibs[0]);
-      var chiArc = el('path', { d: curve(yb, CA, CB), 'class': 'a-curve a-acc-stroke a-hlb' }, svg);
+      var chiArc = el('path', { d: curve(yb, CA, CB), 'class': 'a-curve a-acc-stroke a-hlx' }, svg);
       var chiEnds = [CA, CB].map(function (u) { return el('circle', { cx: ux(u), cy: yb(u), r: 4.2, 'class': 'a-dot-acc' }, svg); });
       var lchiX = label(svg, ux((CA + CB) / 2), yb((CA + CB) / 2) + 28, 'χ(X)', 'a-math a-acc-text');
       var chiFibs = [];
@@ -209,7 +209,7 @@
         arrow(sq, 'M88,92 L186,92', mk, 'a-arrow'),
         arrow(sq, 'M70,110 L70,200', mk, 'a-arrow', true),
         arrow(sq, 'M210,110 L210,200', mk, 'a-arrow', true),
-        arrow(sq, 'M88,222 L186,222', mk, 'a-arrow a-acc-stroke')
+        arrow(sq, 'M88,222 L186,222', mk, 'a-arrow')
       ];
       var corner = el('path', { d: 'M86,124 L98,124 L98,112', 'class': 'a-curve' }, sq);
       var lchi = label(sq, 140, 245, 'χ', 'a-math a-acc-text');
@@ -288,8 +288,9 @@
       { t0: 9.8, t1: 12.6, cap: 'Cherradi’s strictification of ょ (Theorem 1.9) gives a span Fr(sc Fr(<i>T</i>)) ← <i>S</i><sub>ょ</sub> → <i>R</i>(Fr(sc Fr(<i>T</i>))) of DK-equivalences.' },
       { t0: 12.6, t1: 15.4, cap: 'Since Fr(sc Fr(<i>T</i>)) is semicubical, the left leg has a section σ of tribes. Composing with the right leg gives <i>F</i> = <i>t</i> ∘ σ.' },
       { t0: 15.4, t1: 18, cap: 'Strictify again, now <i>F</i> (Theorem 1.9): a span Fr(sc Fr(<i>T</i>)) ← <i>S<sub>F</sub></i> → <i>R</i>(Fr(sc Fr(<i>T</i>))) of DK-equivalences.' },
-      { t0: 18, t1: 21, cap: 'If <i>T</i> has 𝒰<sub>≥<i>k</i></sub>-universes, so do all the categories in the diagram, <i>S<sub>F</sub></i> included (Lemma 4.1), and all the arrows preserve them. Every choice is functorial in <i>T</i>, giving a natural span id ⇐ <i>S</i> ⇒ <i>R</i> Fr(−) on ' + B_H + ' that restricts to ' + A_H + '.' },
-      { t0: 21, t1: 27, cap: 'On localizations, <i>Li</i>: <i>L</i> ' + A_H + ' ⇄ <i>L</i> ' + B_H + ' : <i>LR</i> Fr(−) are inverse equivalences. As <i>L</i> ' + B_H + ' ≃ ∗, the space of presentations with universes is contractible (Theorem 4.3).' }
+      { t0: 18, t1: 21, cap: 'If <i>T</i> has 𝒰<sub>≥<i>k</i></sub>-universes, so do all the categories in the diagram, and all the arrows preserve them.' },
+      { t0: 21, t1: 25, cap: 'Every choice is functorial in <i>T</i>, so the spans assemble into natural transformations id ⇐ <i>S</i> ⇒ <i>R</i> Fr(−) in Fun(' + B_H + ', ' + B_H + '), which are DK-equivalences at every <i>T</i>. The functor <i>R</i> Fr(−) lands in ' + A_H + ' and restricts to it, giving <i>i</i>: ' + A_H + ' ⇄ ' + B_H + ' : <i>R</i> Fr(−).' },
+      { t0: 25, t1: 31, cap: 'On localizations, <i>Li</i>: <i>L</i> ' + A_H + ' ⇄ <i>L</i> ' + B_H + ' : <i>LR</i> Fr(−) are inverse equivalences. As <i>L</i> ' + B_H + ' ≃ ∗, the space of presentations with universes is contractible (Theorem 4.3).' }
     ],
     build: function (svg) {
       var mk = markers(svg);
@@ -322,11 +323,31 @@
       var fl = arrow(main, 'M350,266 L262,186', mk, 'a-arrow a-acc-stroke'); var lfl = lab(296, 240, '∼', 'a-math a-acc-text', 'end');
       var fr = arrow(main, 'M382,266 L470,186', mk, 'a-arrow a-acc-stroke'); var lfr = lab(436, 240, '∼', 'a-math a-acc-text', 'start');
 
+      /* the span of natural transformations */
+      var nat = el('g', null, svg);
+      var B_S = '*Tribes*_{*Π,Σ,id*}(𝒯_{∞})', A_S = '*Tribes*^_{𝒰≥k|*Π,Σ,id*}(𝒯_{∞})';
+      function dbl(x1, y1, x2, y2) {
+        var dx = x2 - x1, dy = y2 - y1, L = Math.sqrt(dx * dx + dy * dy), ux = dx / L, uy = dy / L, nx = -uy * 2.4, ny = ux * 2.4;
+        var g = el('g', null, nat), ex = x2 - ux * 4, ey = y2 - uy * 4;
+        [1, -1].forEach(function (k) {
+          el('path', { d: 'M' + (x1 + k * nx).toFixed(1) + ',' + (y1 + k * ny).toFixed(1) + ' L' + (ex + k * nx).toFixed(1) + ',' + (ey + k * ny).toFixed(1), 'class': 'a-arrow' }, g);
+        });
+        var bx = x2 - ux * 10, by = y2 - uy * 10;
+        el('path', { d: 'M' + (bx - uy * 7).toFixed(1) + ',' + (by + ux * 7).toFixed(1) + ' L' + x2 + ',' + y2 + ' L' + (bx + uy * 7).toFixed(1) + ',' + (by - ux * 7).toFixed(1), 'class': 'a-fill-ink' }, g);
+        return g;
+      }
+      label(nat, 320, 58, 'S', 'a-math a-node');
+      label(nat, 150, 190, '*id*', 'a-math a-node');
+      label(nat, 490, 190, 'R *Fr*(−)', 'a-math a-node');
+      var nl = dbl(300, 70, 176, 166), nr = dbl(340, 70, 464, 166);
+      var nlt = label(nat, 226, 108, '∼', 'a-math', 'end'), nrt = label(nat, 414, 108, '∼', 'a-math', 'start');
+      var nfun = label(nat, 320, 250, 'in  *Fun*( ' + B_S + ' ,  ' + B_S + ' )', 'a-math a-small');
+      var nres = label(nat, 320, 292, 'R *Fr*(−) :  ' + B_S + '  →  ' + A_S, 'a-math a-small a-acc-text');
+
       /* the last slide: localizations */
       var loc = el('g', null, svg);
       var blobA = el('ellipse', { cx: 160, cy: 172, rx: 62, ry: 44, 'class': 'a-region a-blob' }, loc);
       var blobB = el('ellipse', { cx: 480, cy: 172, rx: 62, ry: 44, 'class': 'a-region a-blob' }, loc);
-      var A_S = '*Tribes*^_{𝒰≥k|*Π,Σ,id*}(𝒯_{∞})', B_S = '*Tribes*_{*Π,Σ,id*}(𝒯_{∞})';
       var lA = label(loc, 160, 108, 'L ' + A_S, 'a-math a-node');
       var lB = label(loc, 480, 108, 'L ' + B_S, 'a-math a-node');
       var li = arrow(loc, 'M236,156 Q320,124 404,156', mk, 'a-arrow');
@@ -356,21 +377,32 @@
         op(sg.node, seg(t, 12.8, 13.4) * dimTop);
         /* the second strictification */
         op(SF.g, seg(t, 15.6, 16.2)); fl.set(seg(t, 15.9, 16.5)); fr.set(seg(t, 16.1, 16.7)); op(lfl, seg(t, 16.4, 16.8)); op(lfr, seg(t, 16.6, 17));
+        /* S_yo, the section and yo leave the picture */
+        var gone = 1 - seg(t, 18, 18.6);
+        op(SY.g, seg(t, 9.9, 10.5) * dimTop * gone); op(yl.node, seg(t, 10.2, 10.8) * dimTop * gone);
+        op(yr.node, seg(t, 10.4, 11) * gone); op(lyl, seg(t, 10.7, 11.1) * gone); op(lyr, seg(t, 10.9, 11.3) * gone);
+        op(sg.node, seg(t, 12.8, 13.4) * dimTop * gone); op(lsg, seg(t, 13.1, 13.5) * gone);
+        op(aY.node, seg(t, 7.6, 8.2) * dimY * gone); op(lY, seg(t, 7.9, 8.3) * dimY * gone);
         /* if T has universes, everybody does */
         op(T.badge, seg(t, 18.2, 18.7)); op(SC.badge, seg(t, 18.6, 19.1)); op(FR.badge, seg(t, 19, 19.5)); op(SF.badge, seg(t, 19.4, 19.9));
-        /* to the last slide: the diagram lifts away as the localizations settle in */
-        var out = ease(seg(t, 21, 21.7));
-        op(main, 1 - out);
-        main.setAttribute('transform', 'translate(0,' + (-14 * out).toFixed(1) + ')');
-        var inn = ease(seg(t, 21.4, 22.2));
+        /* the diagram lifts away for the natural transformations, then for the localizations */
+        var out0 = ease(seg(t, 21, 21.7));
+        op(main, 1 - out0);
+        main.setAttribute('transform', 'translate(0,' + (-14 * out0).toFixed(1) + ')');
+        var in1 = ease(seg(t, 21.4, 22.2)), out = ease(seg(t, 25, 25.7));
+        op(nat, in1 * (1 - out));
+        nat.setAttribute('transform', 'translate(0,' + (14 * (1 - in1) - 14 * out).toFixed(1) + ')');
+        op(nl, seg(t, 22.2, 22.8)); op(nr, seg(t, 22.4, 23)); op(nlt, seg(t, 22.6, 23)); op(nrt, seg(t, 22.8, 23.2));
+        op(nfun, seg(t, 23, 23.6)); op(nres, seg(t, 23.6, 24.2));
+        var inn = ease(seg(t, 25.4, 26.2));
         op(loc, inn);
         loc.setAttribute('transform', 'translate(0,' + (14 * (1 - inn)).toFixed(1) + ')');
-        li.set(seg(t, 22.2, 22.8)); lr.set(seg(t, 22.6, 23.2));
-        var shrink = ease(seg(t, 23.6, 25));
+        li.set(seg(t, 26.2, 26.8)); lr.set(seg(t, 26.6, 27.2));
+        var shrink = ease(seg(t, 27.6, 29));
         blobA.setAttribute('rx', lerp(62, 6, shrink)); blobA.setAttribute('ry', lerp(44, 6, shrink));
         blobB.setAttribute('rx', lerp(62, 6, shrink)); blobB.setAttribute('ry', lerp(44, 6, shrink));
         blobA.classList.toggle('is-point', shrink > 0.9); blobB.classList.toggle('is-point', shrink > 0.9);
-        op(star, seg(t, 24.6, 25.4));
+        op(star, seg(t, 28.6, 29.4));
       };
     }
   };
