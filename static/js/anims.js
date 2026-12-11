@@ -136,7 +136,7 @@
       if (last === null) last = now;
       var dt = Math.min((now - last) / 1000, 0.1); last = now;
       if (playing && visible) {
-        if (t < T) t = Math.min(T, t + dt * SPEED);
+        if (t < T) t = Math.min(T, t + dt * (spec.speed || SPEED));
         else { hold += dt; if (hold > 2) { t = 0; hold = 0; } }
         render();
       }
@@ -275,16 +275,17 @@
   var A_H = 'Tribes<span class="ss"><span>𝒰≥<i>k</i></span><span>Π,Σ,id</span></span>(' + TOPOS + ')';
   var SPAN = {
     h: 320,
+    speed: 2, /* the proof plays faster than the universe sketch */
     scenes: [
       { t0: 0, t1: 2.2, cap: 'Start from any presentation of the ∞-topos ' + TOPOS + ': a Π-tribe <i>T</i>, an object of ' + B_H + '.' },
       { t0: 2.2, t1: 4.6, cap: 'Take its semicubical frames: sc Fr(<i>T</i>) → <i>T</i> is a DK-equivalence.' },
       { t0: 4.6, t1: 7.2, cap: 'Then the frames of those: Fr(sc Fr(<i>T</i>)) is both semicubical and semisimplicial (Remark 4.2), and evaluation is again a DK-equivalence (Theorem 1.5).' },
-      { t0: 7.2, t1: 9.8, cap: 'Its presheaf model <i>R</i> = <i>R</i>(Fr(sc Fr(<i>T</i>))) has strict univalent universes (Proposition 3.15), and ょ reaches it (Remark 3.13).' },
-      { t0: 9.8, t1: 12.6, cap: 'Cherradi’s strictification of ょ (Theorem 1.9) gives a span Fr(sc Fr(<i>T</i>)) ← <i>S</i><sub>ょ</sub> → <i>R</i> of DK-equivalences.' },
+      { t0: 7.2, t1: 9.8, cap: 'Its presheaf model <i>R</i>(<i>T</i>) := <i>R</i>(Fr(sc Fr(<i>T</i>))) has strict univalent universes (Proposition 3.15), and ょ reaches it (Remark 3.13).' },
+      { t0: 9.8, t1: 12.6, cap: 'Cherradi’s strictification of ょ (Theorem 1.9) gives a span Fr(sc Fr(<i>T</i>)) ← <i>S</i><sub>ょ</sub> → <i>R</i>(<i>T</i>) of DK-equivalences.' },
       { t0: 12.6, t1: 15.4, cap: 'Since Fr(sc Fr(<i>T</i>)) is semicubical, the left leg has a section σ of tribes. Composing with the right leg gives <i>F</i> = <i>t</i> ∘ σ.' },
-      { t0: 15.4, t1: 18, cap: 'Strictify again, now <i>F</i> (Theorem 1.9): a span Fr(sc Fr(<i>T</i>)) ← <i>S<sub>F</sub></i> → <i>R</i> of DK-equivalences.' },
+      { t0: 15.4, t1: 18, cap: 'Strictify again, now <i>F</i> (Theorem 1.9): a span Fr(sc Fr(<i>T</i>)) ← <i>S<sub>F</sub></i> → <i>R</i>(<i>T</i>) of DK-equivalences.' },
       { t0: 18, t1: 21, cap: 'If <i>T</i> has 𝒰<sub>≥<i>k</i></sub>-universes, so do all the categories in the diagram, and all the arrows preserve them.' },
-      { t0: 21, t1: 25, cap: 'Every choice is functorial in <i>T</i>, so the spans assemble into natural transformations id ⇐ <i>S</i> ⇒ <i>R</i> Fr(−) in Fun(' + B_H + ', ' + B_H + '), which are DK-equivalences at every <i>T</i>. The functor <i>R</i> Fr(−) lands in ' + A_H + ' and restricts to it, giving <i>i</i>: ' + A_H + ' ⇄ ' + B_H + ' : <i>R</i> Fr(−).' },
+      { t0: 21, t1: 25, cap: 'Every choice is functorial in <i>T</i>, so the spans assemble into natural transformations id ⇐ <i>S</i> ⇒ <i>R</i>(−) in Fun(' + B_H + ', ' + B_H + '), which are DK-equivalences at every <i>T</i>. The functor <i>R</i>(−) lands in ' + A_H + ' and restricts to it, giving <i>i</i>: ' + A_H + ' ⇄ ' + B_H + ' : <i>R</i>(−).' },
       { t0: 25, t1: 31, cap: 'On localizations, <i>Li</i>: <i>L</i> ' + A_H + ' ⇄ <i>L</i> ' + B_H + ' : <i>LR</i>(−) are inverse equivalences. As <i>L</i> ' + B_H + ' ≃ ∗, the space of presentations with universes is contractible (Theorem 4.3).' }
     ],
     build: function (svg) {
@@ -305,7 +306,7 @@
       var T = node(58, 278, 'T', [22, -18]);
       var SC = node(58, 165, '*sc Fr*(T)', [44, -20]);
       var FR = node(232, 165, '*Fr*(*sc Fr*(T))', [80, -20]);
-      var R = node(470, 165, 'R', [20, -20]);
+      var R = node(482, 165, 'R(T)', [38, -20]);
       var SY = node(366, 52, 'S_{ょ}');
       var SF = node(366, 282, 'S_{F}', [30, 2]);
       var aT = arrow(main, 'M58,186 L58,256', mk, 'a-arrow'); var lT = lab(68, 226, '∼', 'a-math', 'start');
@@ -333,11 +334,11 @@
       }
       label(nat, 320, 58, 'S', 'a-math a-node');
       label(nat, 150, 190, '*id*', 'a-math a-node');
-      label(nat, 490, 190, 'R *Fr*(−)', 'a-math a-node');
+      label(nat, 490, 190, 'R(−)', 'a-math a-node');
       var nl = dbl(300, 70, 176, 166), nr = dbl(340, 70, 464, 166);
       var nlt = label(nat, 226, 108, '∼', 'a-math', 'end'), nrt = label(nat, 414, 108, '∼', 'a-math', 'start');
       var nfun = label(nat, 320, 250, 'in  *Fun*( ' + B_S + ' ,  ' + B_S + ' )', 'a-math a-small');
-      var nres = label(nat, 320, 292, 'R *Fr*(−) :  ' + B_S + '  →  ' + A_S, 'a-math a-small a-acc-text');
+      var nres = label(nat, 320, 292, 'R(−) :  ' + B_S + '  →  ' + A_S, 'a-math a-small a-acc-text');
 
       /* the last slide: localizations */
       var loc = el('g', null, svg);
