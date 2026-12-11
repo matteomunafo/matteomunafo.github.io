@@ -1,5 +1,5 @@
 /* Animated figures: univalent universes and the proof of the
-   comparison theorem, drawn as ink on paper. Each figure is drawn in SVG
+   comparison theorem. Each figure is drawn in SVG
    and played as a sequence of captioned scenes. */
 (function () {
   'use strict';
@@ -18,11 +18,7 @@
   function seg(t, a, b) { return clamp((t - a) / (b - a)); }
   function ease(x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
   function lerp(a, b, s) { return a + (b - a) * s; }
-  function op(e, v) {
-    e.setAttribute('opacity', v.toFixed(3));
-    var g = e.__ghost;                       /* the second pen pass follows its stroke */
-    if (g) { g.setAttribute('opacity', v.toFixed(3)); g.style.strokeDasharray = e.style.strokeDasharray; g.style.strokeDashoffset = e.style.strokeDashoffset; }
-  }
+  function op(e, v) { e.setAttribute('opacity', v.toFixed(3)); }
   /* Text with simple markup: _{sub} and ^{sup}; words in *stars* are upright */
   function label(parent, x, y, s, cls, anchor) {
     var t = el('text', { x: x, y: y, 'class': cls || 'a-math', 'text-anchor': anchor || 'middle' }, parent);
@@ -49,21 +45,12 @@
     });
     return function (kind, two) { return 'url(#' + id + kind + (two ? '2' : '') + ')'; };
   }
-  /* An arrow that draws itself in; p in [0,1] */
+  /* An arrow that fades in; p in [0,1] */
   function arrow(parent, d, mk, cls, two) {
     var path = el('path', { d: d, 'class': cls || 'a-arrow' }, parent);
-    var len = null, end = mk(/acc/.test(cls || '') ? 'acc' : 'ink', two);
-    return {
-      node: path,
-      set: function (p) {
-        if (len === null) { try { len = path.getTotalLength(); } catch (e) { len = 0; } }
-        if (!len) { op(path, p); path.setAttribute('marker-end', p > 0.9 ? end : ''); return; }
-        path.style.strokeDasharray = len + ' ' + len;
-        path.style.strokeDashoffset = (len * (1 - p)).toFixed(2);
-        path.setAttribute('marker-end', p > 0.97 ? end : '');
-        op(path, p > 0 ? 1 : 0);
-      }
-    };
+    var end = mk(/acc/.test(cls || '') ? 'acc' : 'ink', two);
+    path.setAttribute('marker-end', end);
+    return { node: path, set: function (p) { op(path, p); } };
   }
   function qpath(ax, ay, cx, cy, bx, by) { return 'M' + ax + ',' + ay + ' Q' + cx + ',' + cy + ' ' + bx + ',' + by; }
   function qpt(ax, ay, cx, cy, bx, by, s) {
@@ -83,46 +70,12 @@
     return 'M' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' L') + ' Z';
   }
 
-  /* Ink on paper: redraw each static stroke with a gentle wobble, and add a
-     faint second pass of the pen next to it */
-  function sketch(svg) {
-    var seed = 11;
-    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-    var paths = svg.querySelectorAll('path.a-curve, path.a-arrow, path.a-fib, path.a-base, path.a-corr');
-    Array.prototype.forEach.call(paths, function (path) {
-      if (!path.getAttribute('d') || path.closest('marker')) return;
-      var len; try { len = path.getTotalLength(); } catch (e) { return; }
-      if (!len) return;
-      var n = Math.max(6, Math.round(len / 5)), amp = Math.min(1.3, 0.25 + len / 160);
-      var ph1 = rnd() * 6.28, ph2 = rnd() * 6.28, f1 = 1 + rnd() * 1.5, f2 = 3 + rnd() * 3;
-      var pts = [];
-      for (var i = 0; i <= n; i++) {
-        var l = len * i / n, q = path.getPointAtLength(l);
-        var q2 = path.getPointAtLength(Math.min(len, l + 0.5)), q0 = path.getPointAtLength(Math.max(0, l - 0.5));
-        var dx = q2.x - q0.x, dy = q2.y - q0.y, m = Math.sqrt(dx * dx + dy * dy) || 1;
-        var w = i === 0 || i === n ? 0 : amp * (Math.sin(f1 * Math.PI * i / n + ph1) * 0.8 + Math.sin(f2 * Math.PI * i / n + ph2) * 0.25);
-        pts.push([q.x - dy / m * w, q.y + dx / m * w]);
-      }
-      var closedPath = /z\s*$/i.test(path.getAttribute('d'));
-      path.setAttribute('d', 'M' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' L') + (closedPath ? ' Z' : ''));
-      if (/a-(curve|base|fib)/.test(path.getAttribute('class'))) {
-        var ghost = path.cloneNode(false);
-        ghost.setAttribute('class', path.getAttribute('class') + ' a-pass2');
-        ghost.setAttribute('transform', 'translate(' + (rnd() * 1.4 - 0.7).toFixed(2) + ',' + (rnd() * 1.4 - 0.2).toFixed(2) + ')');
-        ghost.removeAttribute('marker-end');
-        path.parentNode.insertBefore(ghost, path);
-        path.__ghost = ghost;
-      }
-    });
-  }
-
   /* ---------- the player ---------- */
   function Player(fig, spec) {
     var stage = fig.querySelector('.anim-stage');
     var cap = fig.querySelector('.anim-cap');
     var svg = el('svg', { viewBox: '0 0 640 ' + spec.h, 'class': 'anim-svg', 'aria-hidden': 'true' }, stage);
     var draw = spec.build(svg);
-    sketch(svg);
     var scenes = spec.scenes, T = scenes[scenes.length - 1].t1;
     var ctrl = document.createElement('div'); ctrl.className = 'anim-ctrl';
     var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'anim-play';
@@ -162,7 +115,7 @@
       var dt = Math.min((now - last) / 1000, 0.1); last = now;
       if (playing && visible) {
         if (t < T) t = Math.min(T, t + dt);
-        else { hold += dt; if (hold > 3) { t = 0; hold = 0; } }
+        else { hold += dt; if (hold > 2) { t = 0; hold = 0; } }
         render();
       }
       requestAnimationFrame(frame);
@@ -198,12 +151,7 @@
         for (var i = 0; i <= n; i++) { var u = a + (b - a) * i / n; d += (i ? ' L' : 'M') + ux(u).toFixed(1) + ',' + f(u).toFixed(1); }
         return d;
       }
-      function draw(path, p) {                      /* pen stroke drawn in */
-        var len = path.__len || (path.__len = path.getTotalLength());
-        path.style.strokeDasharray = len + ' ' + len;
-        path.style.strokeDashoffset = (len * (1 - p)).toFixed(1);
-        op(path, p > 0 ? 1 : 0);
-      }
+      function draw(path, p) { op(path, p); }
       /* the universe: a sheet over a line */
       var sheet = el('path', { d: curve(yhi, 0, 1) + ' L' + ux(1) + ',' + ylo(1).toFixed(1) + ' ' + curve(ylo, 1, 0).slice(1).replace(/^/, 'L') + ' Z', 'class': 'a-sheet' }, svg);
       var top = el('path', { d: curve(yhi, 0, 1), 'class': 'a-curve' }, svg);
@@ -301,115 +249,96 @@
      2. The proof of the comparison theorem (Theorem 4.3)
      ========================================================= */
   var SPAN = {
-    h: 300,
+    h: 320,
     scenes: [
-      { t0: 0, t1: 3.5, cap: 'Start from any presentation of the ∞-topos: a Π-tribe <i>T</i>, an object of 𝓑.' },
-      { t0: 3.5, t1: 8, cap: 'Pass to its frames: evaluation ev<sub>0</sub>: Fr(<i>T</i>) → <i>T</i> is a DK-equivalence (Theorem 1.5), and by Remark 4.2 we may take Fr(<i>T</i>) semicubical.' },
-      { t0: 8, t1: 13, cap: 'Its presheaf model <i>R</i>(Fr(<i>T</i>)) presents the same ∞-topos and carries strict univalent universes (Proposition 3.15). The Yoneda-type functor <i>F</i> reaches it.' },
-      { t0: 13, t1: 19, cap: 'Strictifying <i>F</i> (Theorem 1.9) gives a span Fr(<i>T</i>) ← <i>S<sub>F</sub></i> → <i>R</i>(Fr(<i>T</i>)) of DK-equivalences, and Lemma 4.1 equips <i>S<sub>F</sub></i> with universes.' },
-      { t0: 19, t1: 23, cap: 'If <i>T</i> already has universes, so does every object of the diagram, and every map preserves them.' },
-      { t0: 23, t1: 31, cap: 'Every step can be chosen functorially in <i>T</i>, so the span is natural: id ⇐ <i>S</i> ⇒ <i>R</i> Fr(−) in Fun(𝓑, 𝓑), and <i>R</i> Fr(−) lands in 𝓐.' },
-      { t0: 31, t1: 39, cap: 'On localizations, <i>Li</i>: <i>L</i>𝓐 ⇄ <i>L</i>𝓑 : <i>LR</i> Fr(−) are inverse equivalences. As <i>L</i>𝓑 ≃ ∗, the space of presentations with universes is contractible (Theorem 4.3).' }
+      { t0: 0, t1: 2.2, cap: 'Start from any presentation of the ∞-topos: a Π-tribe <i>T</i>, an object of 𝓑.' },
+      { t0: 2.2, t1: 4.6, cap: 'Take its semicubical frames: sc Fr(<i>T</i>) → <i>T</i> is a DK-equivalence.' },
+      { t0: 4.6, t1: 7.2, cap: 'Then the frames of those: Fr(sc Fr(<i>T</i>)) is both semicubical and semisimplicial (Remark 4.2), and evaluation is again a DK-equivalence (Theorem 1.5).' },
+      { t0: 7.2, t1: 9.8, cap: 'Its presheaf model <i>R</i>(Fr(sc Fr(<i>T</i>))) has strict univalent universes (Proposition 3.15), and ょ reaches it (Remark 3.13).' },
+      { t0: 9.8, t1: 12.6, cap: 'Cherradi’s strictification of ょ (Theorem 1.9) gives a span Fr(sc Fr(<i>T</i>)) ← <i>S</i><sub>ょ</sub> → <i>R</i>(Fr(sc Fr(<i>T</i>))) of DK-equivalences.' },
+      { t0: 12.6, t1: 15.4, cap: 'Since Fr(sc Fr(<i>T</i>)) is semicubical, the left leg has a section σ of tribes. Composing with the right leg gives <i>F</i> = <i>t</i> ∘ σ.' },
+      { t0: 15.4, t1: 19, cap: 'Strictify again, now <i>F</i>: the span Fr(sc Fr(<i>T</i>)) ← <i>S<sub>F</sub></i> → <i>R</i>(Fr(sc Fr(<i>T</i>))) has universes (Lemma 4.1). Every choice is functorial in <i>T</i>, giving a natural span id ⇐ <i>S</i> ⇒ <i>R</i> Fr(−) on 𝓑.' },
+      { t0: 19, t1: 25, cap: 'On localizations, <i>Li</i>: <i>L</i>𝓐 ⇄ <i>L</i>𝓑 : <i>LR</i> Fr(−) are inverse equivalences. As <i>L</i>𝓑 ≃ ∗, the space of presentations with universes is contractible (Theorem 4.3).' }
     ],
     build: function (svg) {
       var mk = markers(svg);
       var main = el('g', null, svg);
-      var ghostA = el('g', { 'class': 'a-ghostlayer' }, svg), ghostB = el('g', { 'class': 'a-ghostlayer' }, svg);
-      var N = { T: [90, 252], Fr: [205, 165], SF: [330, 62], R: [470, 165] };
-      function node(g, k, s) {
-        var grp = el('g', null, g);
-        label(grp, N[k][0], N[k][1] + 7, s, 'a-math a-node');
-        var b = el('g', { 'class': 'a-badge' }, grp);
-        var off = { T: [-28, -16], Fr: [-48, -18], SF: [28, -18], R: [74, -18] }[k];
-        var bx = N[k][0] + off[0], by = N[k][1] + off[1];
-        el('circle', { cx: bx, cy: by, r: 9 }, b);
-        label(b, bx, by + 4.5, 'U', 'a-badge-t');
-        return { g: grp, badge: b };
+      function node(x, y, s, badge) {
+        var g = el('g', null, main);
+        label(g, x, y + 7, s, 'a-math a-node');
+        var b = null;
+        if (badge) {
+          b = el('g', { 'class': 'a-badge' }, g);
+          el('circle', { cx: x + badge[0], cy: y + badge[1], r: 9 }, b);
+          label(b, x + badge[0], y + badge[1] + 4.5, 'U', 'a-badge-t');
+        }
+        return { g: g, badge: b };
       }
-      function ghost(g, sfx) {
-        [['T', 'T' + sfx], ['Fr', 'Fr(T' + sfx + ')'], ['SF', 'S_{F}' + sfx], ['R', 'R(Fr(T' + sfx + '))']].forEach(function (n) {
-          label(g, N[n[0]][0], N[n[0]][1] + 7, n[1], 'a-math a-node');
-        });
-        ['M178,184 L112,234', 'M248,165 L398,165', 'M314,78 L228,142', 'M348,78 L438,142'].forEach(function (d) {
-          el('path', { d: d, 'class': 'a-arrow' }, g);
-        });
-      }
-      function diagram(g, sfx) {
-        var d = {
-          T: node(g, 'T', 'T' + sfx), Fr: node(g, 'Fr', 'Fr(T' + sfx + ')'),
-          SF: node(g, 'SF', 'S_{F}'), R: node(g, 'R', 'R(Fr(T' + sfx + '))')
-        };
-        d.ev = arrow(g, 'M178,184 L112,234', mk, 'a-arrow');
-        d.lev = label(g, 128, 196, '*ev*_{0}  ∼', 'a-math a-small', 'end');
-        d.F = arrow(g, 'M248,165 L398,165', mk, 'a-arrow');
-        d.lF = label(g, 323, 188, 'F  ∼', 'a-math a-small');
-        d.s = arrow(g, 'M314,78 L228,142', mk, 'a-arrow a-acc-stroke');
-        d.ls = label(g, 258, 100, 's  ∼', 'a-math a-small a-acc-text', 'end');
-        d.t = arrow(g, 'M348,78 L438,142', mk, 'a-arrow a-acc-stroke');
-        d.lt = label(g, 404, 100, '∼  t', 'a-math a-small a-acc-text', 'start');
-        return d;
-      }
-      ghost(ghostB, '″'); ghost(ghostA, '′');
-      svg.appendChild(main);
-      var D = diagram(main, '');
+      function lab(x, y, s, cls, anchor) { return label(main, x, y, s, cls || 'a-math a-small', anchor); }
+      var T = node(58, 278, 'T');
+      var SC = node(58, 165, '*sc Fr*(T)');
+      var FR = node(232, 165, '*Fr*(*sc Fr*(T))');
+      var R = node(500, 165, 'R(*Fr*(*sc Fr*(T)))', [86, -20]);
+      var SY = node(366, 52, 'S_{ょ}');
+      var SF = node(366, 282, 'S_{F}', [30, 2]);
+      var aT = arrow(main, 'M58,186 L58,256', mk, 'a-arrow'); var lT = lab(68, 226, '∼', 'a-math', 'start');
+      var aSC = arrow(main, 'M164,165 L110,165', mk, 'a-arrow'); var lSC = lab(137, 154, '∼', 'a-math');
+      var aY = arrow(main, 'M302,165 L418,165', mk, 'a-arrow'); var lY = lab(360, 156, 'ょ', 'a-up a-small');
+      var yl = arrow(main, 'M350,66 L262,144', mk, 'a-arrow'); var lyl = lab(296, 96, 's  ∼', 'a-math a-small', 'end');
+      var yr = arrow(main, 'M382,66 L470,144', mk, 'a-arrow'); var lyr = lab(436, 96, '∼  t', 'a-math a-small', 'start');
+      var sg = arrow(main, 'M226,144 Q246,64 344,50', mk, 'a-arrow a-acc-stroke'); var lsg = lab(254, 78, 'σ', 'a-math a-acc-text', 'end');
+      var lFc = lab(540, 66, 'F = t ∘ σ', 'a-math a-acc-text');
+      var fl = arrow(main, 'M350,266 L262,186', mk, 'a-arrow a-acc-stroke'); var lfl = lab(296, 240, '∼', 'a-math a-acc-text', 'end');
+      var fr = arrow(main, 'M382,266 L470,186', mk, 'a-arrow a-acc-stroke'); var lfr = lab(436, 240, '∼', 'a-math a-acc-text', 'start');
 
-      /* natural transformation picture */
-      var nat = el('g', null, svg);
-      label(nat, 330, 92, 'S', 'a-math a-node');
-      label(nat, 200, 212, 'id', 'a-math a-node');
-      label(nat, 470, 212, 'R Fr(−)', 'a-math a-node');
-      var n1 = arrow(nat, 'M316,104 L222,188', mk, 'a-arrow a-acc-stroke a-double', false);
-      var n1i = el('path', { d: 'M316,104 L229,182', 'class': 'a-double-in' }, nat);
-      var n2 = arrow(nat, 'M346,104 L446,188', mk, 'a-arrow a-acc-stroke a-double', false);
-      var n2i = el('path', { d: 'M346,104 L439,182', 'class': 'a-double-in' }, nat);
-      label(nat, 258, 140, '∼', 'a-math a-acc-text', 'end');
-      label(nat, 404, 140, '∼', 'a-math a-acc-text', 'start');
-      label(nat, 335, 262, 'in Fun(𝓑, 𝓑)', 'a-math a-small');
-
-      /* localization picture */
+      /* the last slide: localizations */
       var loc = el('g', null, svg);
-      var blobA = el('ellipse', { cx: 210, cy: 160, rx: 62, ry: 44, 'class': 'a-region a-blob' }, loc);
-      var blobB = el('ellipse', { cx: 450, cy: 160, rx: 62, ry: 44, 'class': 'a-region a-blob' }, loc);
-      var lA = label(loc, 210, 167, 'L𝓐', 'a-math a-node');
-      var lB = label(loc, 450, 167, 'L𝓑', 'a-math a-node');
-      var li = arrow(loc, 'M280,138 Q330,112 380,138', mk, 'a-arrow');
-      var lr = arrow(loc, 'M380,184 Q330,210 280,184', mk, 'a-arrow');
-      label(loc, 330, 112, 'Li', 'a-math a-small');
-      label(loc, 330, 226, 'LR Fr(−)', 'a-math a-small');
-      var star = label(loc, 330, 276, 'L𝓐  ≃  L𝓑  ≃  ∗', 'a-math a-big a-acc-text');
+      var blobA = el('ellipse', { cx: 210, cy: 165, rx: 62, ry: 44, 'class': 'a-region a-blob' }, loc);
+      var blobB = el('ellipse', { cx: 450, cy: 165, rx: 62, ry: 44, 'class': 'a-region a-blob' }, loc);
+      var lA = label(loc, 210, 172, 'L𝓐', 'a-math a-node');
+      var lB = label(loc, 450, 172, 'L𝓑', 'a-math a-node');
+      var li = arrow(loc, 'M280,143 Q330,117 380,143', mk, 'a-arrow');
+      var lr = arrow(loc, 'M380,189 Q330,215 280,189', mk, 'a-arrow');
+      label(loc, 330, 117, 'Li', 'a-math a-small');
+      label(loc, 330, 232, 'LR Fr(−)', 'a-math a-small');
+      var star = label(loc, 330, 286, 'L𝓐  ≃  L𝓑  ≃  ∗', 'a-math a-big a-acc-text');
 
       return function (t) {
-        var fadeMain = 1 - seg(t, 26.5, 27.5);
-        op(main, fadeMain);
-        op(D.T.g, seg(t, 0.3, 1.2));
-        op(D.Fr.g, seg(t, 3.8, 4.6)); D.ev.set(seg(t, 4.4, 5.6)); op(D.lev, seg(t, 5.2, 5.8));
-        op(D.R.g, seg(t, 8.2, 9)); D.F.set(seg(t, 9, 10.4)); op(D.lF, seg(t, 10, 10.6) * (1 - 0.6 * seg(t, 16, 17)));
-        D.F.node.classList.toggle('a-faded', t > 16);
-        op(D.SF.g, seg(t, 13.2, 14)); D.s.set(seg(t, 14, 15.2)); D.t.set(seg(t, 14.6, 15.8));
-        op(D.ls, seg(t, 15, 15.6)); op(D.lt, seg(t, 15.6, 16.2));
-        /* badges */
-        op(D.R.badge, seg(t, 10.8, 11.6));
-        op(D.SF.badge, seg(t, 17, 17.8));
-        op(D.Fr.badge, seg(t, 19.6, 20.4));
-        op(D.T.badge, seg(t, 20.4, 21.2));
-        /* functoriality: ghost copies slide out */
-        var g = ease(seg(t, 23.3, 25)) * (1 - seg(t, 26.5, 27.5));
-        ghostA.setAttribute('transform', 'translate(' + (42 * g).toFixed(1) + ',' + (-22 * g).toFixed(1) + ')');
-        ghostB.setAttribute('transform', 'translate(' + (84 * g).toFixed(1) + ',' + (-44 * g).toFixed(1) + ')');
-        op(ghostA, 0.3 * g); op(ghostB, 0.15 * g);
-        /* natural transformations */
-        op(nat, seg(t, 27.4, 28.4) * (1 - seg(t, 31, 31.8)));
-        n1.set(seg(t, 28, 29.2)); n2.set(seg(t, 28.4, 29.6));
-        op(n1i, seg(t, 29.1, 29.3)); op(n2i, seg(t, 29.5, 29.7));
-        /* localization */
-        op(loc, seg(t, 31.6, 32.4));
-        li.set(seg(t, 32.4, 33.4)); lr.set(seg(t, 33, 34));
-        var shrink = ease(seg(t, 35, 37));
+        op(T.g, seg(t, 0.2, 0.8));
+        op(SC.g, seg(t, 2.3, 2.9)); aT.set(seg(t, 2.6, 3.2)); op(lT, seg(t, 2.9, 3.3));
+        op(FR.g, seg(t, 4.7, 5.3)); aSC.set(seg(t, 5, 5.6)); op(lSC, seg(t, 5.3, 5.7));
+        op(R.g, seg(t, 7.3, 7.9)); aY.set(seg(t, 7.6, 8.2)); op(lY, seg(t, 7.9, 8.3));
+        op(R.badge, seg(t, 8.4, 8.9));
+        op(SY.g, seg(t, 9.9, 10.5)); yl.set(seg(t, 10.2, 10.8)); yr.set(seg(t, 10.4, 11)); op(lyl, seg(t, 10.7, 11.1)); op(lyr, seg(t, 10.9, 11.3));
+        /* the direct arrow is replaced by the span */
+        var dimY = 1 - 0.6 * seg(t, 11.2, 11.8);
+        op(aY.node, seg(t, 7.6, 8.2) * dimY); op(lY, seg(t, 7.9, 8.3) * dimY);
+        /* section and composite */
+        sg.set(seg(t, 12.8, 13.4)); op(lsg, seg(t, 13.1, 13.5));
+        var hi = seg(t, 13.8, 14.2) * (1 - seg(t, 18.6, 19));
+        yr.node.classList.toggle('a-acc-stroke', hi > 0.5); yr.node.classList.toggle('a-hl', hi > 0.5);
+        yr.node.setAttribute('marker-end', mk(hi > 0.5 ? 'acc' : 'ink'));
+        op(lFc, hi);
+        var dimTop = 1 - 0.55 * seg(t, 15.5, 16);
+        op(SY.g, seg(t, 9.9, 10.5) * dimTop); op(yl.node, seg(t, 10.2, 10.8) * dimTop);
+        op(sg.node, seg(t, 12.8, 13.4) * dimTop);
+        /* the second strictification */
+        op(SF.g, seg(t, 15.6, 16.2)); fl.set(seg(t, 15.9, 16.5)); fr.set(seg(t, 16.1, 16.7)); op(lfl, seg(t, 16.4, 16.8)); op(lfr, seg(t, 16.6, 17));
+        op(SF.badge, seg(t, 17, 17.5));
+        /* to the last slide: the diagram lifts away as the localizations settle in */
+        var out = ease(seg(t, 19, 19.7));
+        op(main, 1 - out);
+        main.setAttribute('transform', 'translate(0,' + (-14 * out).toFixed(1) + ')');
+        var inn = ease(seg(t, 19.4, 20.2));
+        op(loc, inn);
+        loc.setAttribute('transform', 'translate(0,' + (14 * (1 - inn)).toFixed(1) + ')');
+        li.set(seg(t, 20.2, 20.8)); lr.set(seg(t, 20.6, 21.2));
+        var shrink = ease(seg(t, 21.6, 23));
         blobA.setAttribute('rx', lerp(62, 6, shrink)); blobA.setAttribute('ry', lerp(44, 6, shrink));
         blobB.setAttribute('rx', lerp(62, 6, shrink)); blobB.setAttribute('ry', lerp(44, 6, shrink));
-        lA.setAttribute('y', 167 - 30 * shrink); lB.setAttribute('y', 167 - 30 * shrink);
+        lA.setAttribute('y', 172 - 30 * shrink); lB.setAttribute('y', 172 - 30 * shrink);
         blobA.classList.toggle('is-point', shrink > 0.9); blobB.classList.toggle('is-point', shrink > 0.9);
-        op(star, seg(t, 36.6, 37.6));
+        op(star, seg(t, 22.6, 23.4));
       };
     }
   };

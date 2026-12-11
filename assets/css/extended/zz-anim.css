@@ -2,17 +2,11 @@
    Animated figures (static/js/anims.js)
    ========================================================= */
 .post-content figure.anim {
-  /* a sheet of paper, the same in light and dark mode */
-  --primary: #2b2825; --secondary: #5f5850; --accent: rgb(118, 32, 48);
-  --accent-soft: rgba(118, 32, 48, 0.07); --border: #d8ccb6;
-  --theme: #fdfaf2; --entry: #fdfaf2;
   margin: 2rem 0 2.2rem;
-  padding: 1.1rem 1.2rem 1rem;
-  border-radius: 2px;
-  background-color: #fdfaf2;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 0 0.28 0 0 0 0.13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  box-shadow: 0 1px 2px rgba(60, 45, 25, 0.12), 0 6px 18px -8px rgba(60, 45, 25, 0.22);
-  color: var(--primary);
+  padding: 1rem 1.1rem 0.9rem;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--entry, transparent);
 }
 .featured figure.anim { margin: 1.4rem 0 1.2rem; }
 .anim-stage svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -86,9 +80,6 @@
 }
 @media print { figure.anim { display: none; } }
 
-/* the second, fainter pass of the pen */
-.anim-svg .a-pass2 { stroke-opacity: .28; stroke-width: 1; fill: none; }
-
 /* Dark mode: chalk on a blackboard */
 :root[data-theme="dark"] .post-content figure.anim,
 body.dark .post-content figure.anim {
@@ -109,5 +100,5 @@ body.dark .anim-svg .a-curve, body.dark .anim-svg .a-arrow,
 body.dark .anim-svg .a-fib, body.dark .anim-svg .a-base {
   stroke-opacity: .88;
 }
-:root[data-theme="dark"] .anim-svg .a-pass2, body.dark .anim-svg .a-pass2 { stroke-opacity: .22; stroke-width: 2.2; }
 :root[data-theme="dark"] .anim-svg .a-badge-t, body.dark .anim-svg .a-badge-t { fill: #283330 !important; }
+.anim-svg .a-hl { stroke-width: 2.6; }
