@@ -2,11 +2,17 @@
    Animated figures (static/js/anims.js)
    ========================================================= */
 .post-content figure.anim {
+  /* a sheet of paper, the same in light and dark mode */
+  --primary: #2b2825; --secondary: #5f5850; --accent: rgb(118, 32, 48);
+  --accent-soft: rgba(118, 32, 48, 0.07); --border: #d8ccb6;
+  --theme: #fdfaf2; --entry: #fdfaf2;
   margin: 2rem 0 2.2rem;
-  padding: 1rem 1.1rem 0.9rem;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  background: var(--entry, transparent);
+  padding: 1.1rem 1.2rem 1rem;
+  border-radius: 2px;
+  background-color: #fdfaf2;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 0 0.28 0 0 0 0.13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  box-shadow: 0 1px 2px rgba(60, 45, 25, 0.12), 0 6px 18px -8px rgba(60, 45, 25, 0.22);
+  color: var(--primary);
 }
 .featured figure.anim { margin: 1.4rem 0 1.2rem; }
 .anim-stage svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -45,7 +51,9 @@
 .anim-svg .a-region { fill: var(--accent-soft); stroke: var(--border); stroke-width: 1.2; }
 .anim-svg .a-hole { fill: var(--theme); stroke: var(--border); stroke-width: 1.5; transition: stroke .2s; }
 .anim-svg .a-hole.is-hit { stroke: var(--accent); stroke-width: 2.5; }
-.anim-svg .a-curve { fill: none; stroke: var(--primary); stroke-width: 2; stroke-linecap: round; }
+.anim-svg .a-curve { fill: none; stroke: var(--primary); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.anim-svg .a-sheet { fill: var(--accent-soft); stroke: none; }
+.anim-svg .a-fib { fill: none; stroke: var(--primary); stroke-width: 1.3; stroke-linecap: round; stroke-opacity: .8; }
 .anim-svg .a-thick { stroke-width: 2.8; }
 .anim-svg .a-acc-stroke { stroke: var(--accent); }
 .anim-svg .a-dashed { stroke-dasharray: 5 5; }
@@ -55,25 +63,51 @@
 .anim-svg .a-corr { fill: none; stroke: var(--accent); stroke-width: 1; stroke-opacity: .6; }
 .anim-svg .a-dot { fill: var(--primary); }
 .anim-svg .a-dot-acc { fill: var(--accent); }
-.anim-svg .a-base { fill: none; stroke: var(--primary); stroke-width: 3; stroke-linecap: round; }
+.anim-svg .a-base { fill: none; stroke: var(--primary); stroke-width: 2.6; stroke-linecap: round; }
 .anim-svg .a-fibre { fill: var(--accent-soft); stroke: var(--primary); stroke-width: 1.5; }
 .anim-svg .a-hair { stroke: var(--border); stroke-width: 1; stroke-dasharray: 2 3; }
-.anim-svg .a-arrow { fill: none; stroke: var(--primary); stroke-width: 1.5; }
+.anim-svg .a-arrow { fill: none; stroke: var(--primary); stroke-width: 1.5; stroke-linecap: round; }
 .anim-svg .a-thin { stroke-width: 1; stroke-opacity: .6; }
 .anim-svg .a-double { stroke-width: 4.6; }
 .anim-svg .a-double-in { fill: none; stroke: var(--entry, var(--theme)); stroke-width: 1.8; }
 .anim-svg .a-faded { stroke-dasharray: 4 5; stroke-opacity: .45; }
-.anim-svg .a-fill-ink { fill: none; stroke: var(--primary); stroke-width: 1.4; }
-.anim-svg .a-fill-acc { fill: none; stroke: var(--accent); stroke-width: 1.4; }
+.anim-svg .a-fill-ink { fill: none; stroke: var(--primary); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.anim-svg .a-fill-acc { fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .anim-svg .a-badge circle { fill: var(--accent); }
 .anim-svg .a-badge-t { fill: var(--theme) !important; font-size: 12px !important; font-weight: 700; font-style: normal; }
 .anim-svg .a-blob.is-point { fill: var(--accent); stroke: var(--accent); }
 
 @media (max-width: 600px) {
-  .post-content figure.anim { padding: 0.8rem 0.6rem 0.7rem; margin-left: -0.2rem; margin-right: -0.2rem; }
+  .post-content figure.anim { padding: 0.8rem 0.6rem 0.7rem; }
   .post-content .anim-cap { font-size: 0.9rem; min-height: 6.2em; }
   .anim-svg text { font-size: 22px; }
   .anim-svg .a-small { font-size: 18px; }
   .anim-svg .a-node { font-size: 24px; }
 }
 @media print { figure.anim { display: none; } }
+
+/* the second, fainter pass of the pen */
+.anim-svg .a-pass2 { stroke-opacity: .28; stroke-width: 1; fill: none; }
+
+/* Dark mode: chalk on a blackboard */
+:root[data-theme="dark"] .post-content figure.anim,
+body.dark .post-content figure.anim {
+  --primary: #eeece4; --secondary: #c9c6bb; --accent: rgb(240, 178, 188);
+  --accent-soft: rgba(238, 236, 228, 0.06); --border: rgba(238, 236, 228, 0.25);
+  --theme: #283330; --entry: #283330;
+  background-color: #283330;
+  background-image:
+    radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.05), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  border: 7px solid #5b4632;
+  border-radius: 3px;
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.35), 0 6px 18px -8px rgba(0, 0, 0, 0.6);
+}
+:root[data-theme="dark"] .anim-svg .a-curve, :root[data-theme="dark"] .anim-svg .a-arrow,
+:root[data-theme="dark"] .anim-svg .a-fib, :root[data-theme="dark"] .anim-svg .a-base,
+body.dark .anim-svg .a-curve, body.dark .anim-svg .a-arrow,
+body.dark .anim-svg .a-fib, body.dark .anim-svg .a-base {
+  stroke-opacity: .88;
+}
+:root[data-theme="dark"] .anim-svg .a-pass2, body.dark .anim-svg .a-pass2 { stroke-opacity: .22; stroke-width: 2.2; }
+:root[data-theme="dark"] .anim-svg .a-badge-t, body.dark .anim-svg .a-badge-t { fill: #283330 !important; }

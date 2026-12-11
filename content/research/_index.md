@@ -30,8 +30,6 @@ natural to ask whether ∞-topoi carry a logic in a similar way. Since ∞-categ
 no strict equalities of compositions and identities, one first needs a *strictification*:
 a 1-category presenting the ∞-topos, with an honest logic that can be studied.
 
-{{< anim "homotopy" "Homotopies and path objects: an animated sketch." >}}
-
 Shulman proved in 2019 that every ∞-topos is presented by a model category that models
 homotopy type theory, the hardest part being the univalence axiom. Left open was whether
 this semantics depends on the chosen model.

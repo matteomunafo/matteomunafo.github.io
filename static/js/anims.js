@@ -1,5 +1,5 @@
-/* Animated figures: homotopy and path objects, univalent universes,
-   and the proof of the comparison theorem. Each figure is drawn in SVG
+/* Animated figures: univalent universes and the proof of the
+   comparison theorem, drawn as ink on paper. Each figure is drawn in SVG
    and played as a sequence of captioned scenes. */
 (function () {
   'use strict';
@@ -18,7 +18,11 @@
   function seg(t, a, b) { return clamp((t - a) / (b - a)); }
   function ease(x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
   function lerp(a, b, s) { return a + (b - a) * s; }
-  function op(e, v) { e.setAttribute('opacity', v.toFixed(3)); }
+  function op(e, v) {
+    e.setAttribute('opacity', v.toFixed(3));
+    var g = e.__ghost;                       /* the second pen pass follows its stroke */
+    if (g) { g.setAttribute('opacity', v.toFixed(3)); g.style.strokeDasharray = e.style.strokeDasharray; g.style.strokeDashoffset = e.style.strokeDashoffset; }
+  }
   /* Text with simple markup: _{sub} and ^{sup}; words in *stars* are upright */
   function label(parent, x, y, s, cls, anchor) {
     var t = el('text', { x: x, y: y, 'class': cls || 'a-math', 'text-anchor': anchor || 'middle' }, parent);
@@ -79,12 +83,46 @@
     return 'M' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' L') + ' Z';
   }
 
+  /* Ink on paper: redraw each static stroke with a gentle wobble, and add a
+     faint second pass of the pen next to it */
+  function sketch(svg) {
+    var seed = 11;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    var paths = svg.querySelectorAll('path.a-curve, path.a-arrow, path.a-fib, path.a-base, path.a-corr');
+    Array.prototype.forEach.call(paths, function (path) {
+      if (!path.getAttribute('d') || path.closest('marker')) return;
+      var len; try { len = path.getTotalLength(); } catch (e) { return; }
+      if (!len) return;
+      var n = Math.max(6, Math.round(len / 5)), amp = Math.min(1.3, 0.25 + len / 160);
+      var ph1 = rnd() * 6.28, ph2 = rnd() * 6.28, f1 = 1 + rnd() * 1.5, f2 = 3 + rnd() * 3;
+      var pts = [];
+      for (var i = 0; i <= n; i++) {
+        var l = len * i / n, q = path.getPointAtLength(l);
+        var q2 = path.getPointAtLength(Math.min(len, l + 0.5)), q0 = path.getPointAtLength(Math.max(0, l - 0.5));
+        var dx = q2.x - q0.x, dy = q2.y - q0.y, m = Math.sqrt(dx * dx + dy * dy) || 1;
+        var w = i === 0 || i === n ? 0 : amp * (Math.sin(f1 * Math.PI * i / n + ph1) * 0.8 + Math.sin(f2 * Math.PI * i / n + ph2) * 0.25);
+        pts.push([q.x - dy / m * w, q.y + dx / m * w]);
+      }
+      var closedPath = /z\s*$/i.test(path.getAttribute('d'));
+      path.setAttribute('d', 'M' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' L') + (closedPath ? ' Z' : ''));
+      if (/a-(curve|base|fib)/.test(path.getAttribute('class'))) {
+        var ghost = path.cloneNode(false);
+        ghost.setAttribute('class', path.getAttribute('class') + ' a-pass2');
+        ghost.setAttribute('transform', 'translate(' + (rnd() * 1.4 - 0.7).toFixed(2) + ',' + (rnd() * 1.4 - 0.2).toFixed(2) + ')');
+        ghost.removeAttribute('marker-end');
+        path.parentNode.insertBefore(ghost, path);
+        path.__ghost = ghost;
+      }
+    });
+  }
+
   /* ---------- the player ---------- */
   function Player(fig, spec) {
     var stage = fig.querySelector('.anim-stage');
     var cap = fig.querySelector('.anim-cap');
     var svg = el('svg', { viewBox: '0 0 640 ' + spec.h, 'class': 'anim-svg', 'aria-hidden': 'true' }, stage);
     var draw = spec.build(svg);
+    sketch(svg);
     var scenes = spec.scenes, T = scenes[scenes.length - 1].t1;
     var ctrl = document.createElement('div'); ctrl.className = 'anim-ctrl';
     var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'anim-play';
@@ -138,245 +176,129 @@
   }
 
   /* =========================================================
-     1. Homotopy, and the parallel with path objects
-     ========================================================= */
-  var HOMOTOPY = {
-    h: 300,
-    scenes: [
-      { t0: 0, t1: 4.5, cap: 'Two paths <i>f</i> and <i>g</i> from <i>a</i> to <i>b</i> in a space <i>Y</i>, that is, two maps <i>X</i> → <i>Y</i> with <i>X</i> = [0, 1].' },
-      { t0: 4.5, t1: 11, cap: 'A <b>homotopy</b> <i>H</i>: <i>f</i> ⇒ <i>g</i> deforms one path into the other continuously: at time <i>t</i> it is the path <i>H</i>(−, <i>t</i>).' },
-      { t0: 11, t1: 15.5, cap: 'A path <i>k</i> on the other side of the hole is not homotopic to <i>g</i>: the deformation would have to tear across the hole.' },
-      { t0: 15.5, t1: 21.5, cap: 'Read <i>H</i> the other way: for each point <i>s</i>, <i>t</i> ↦ <i>H</i>(<i>s</i>, <i>t</i>) is a path from <i>f</i>(<i>s</i>) to <i>g</i>(<i>s</i>). So <i>H</i> is one map into the space of paths.' },
-      { t0: 21.5, t1: 28, cap: 'The <b>path space</b> <i>Y</i><sup><i>I</i></sup> sends a path to its two ends. A homotopy <i>f</i> ⇒ <i>g</i> is exactly a lift of (<i>f</i>, <i>g</i>) through (ev<sub>0</sub>, ev<sub>1</sub>).' },
-      { t0: 28, t1: 35, cap: 'In a tribe there is no interval. A <b>path object</b> is any factorization <i>Y</i> → <i>PY</i> ↠ <i>Y</i> × <i>Y</i> of the diagonal by a weak equivalence and a fibration; homotopies are lifts through it.' },
-      { t0: 35, t1: 42, cap: 'Univalence is an instance of the same picture: a universe <i>p</i>: <i>Ũ</i> ↠ <i>U</i> is univalent when Eq(<i>Ũ</i>) ↠ <i>U</i> × <i>U</i> is a path object for <i>U</i> (Definition 1.14 of the manuscript).' }
-    ],
-    build: function (svg) {
-      var mk = markers(svg);
-      var A = [110, 200], B = [530, 200], CF = 300, CG = 176, CK = 10, CX = 320;
-      var space = el('g', null, svg);
-      el('path', { d: 'M70,150 C70,60 200,35 320,40 C450,45 575,70 575,150 C575,235 450,272 320,270 C190,268 70,240 70,150Z', 'class': 'a-region' }, space);
-      var hole = el('circle', { cx: 320, cy: 150, r: 28, 'class': 'a-hole' }, space);
-      label(space, 100, 88, 'Y', 'a-math a-big');
-      var sweep = el('path', { 'class': 'a-sweep' }, space);
-      var ghosts = [];
-      for (var i = 1; i < 6; i++) ghosts.push(el('path', { d: qpath(A[0], A[1], CX, lerp(CF, CG, i / 6), B[0], B[1]), 'class': 'a-ghost' }, space));
-      var pk = el('path', { d: qpath(A[0], A[1], CX, CK, B[0], B[1]), 'class': 'a-curve a-dashed' }, space);
-      var lk = label(space, 320, 92, 'k');
-      var pf = el('path', { d: qpath(A[0], A[1], CX, CF, B[0], B[1]), 'class': 'a-curve' }, space);
-      var pg = el('path', { d: qpath(A[0], A[1], CX, CG, B[0], B[1]), 'class': 'a-curve a-acc-stroke' }, space);
-      var ph = el('path', { 'class': 'a-curve a-acc-stroke a-thick' }, space);
-      var lf = label(space, 186, 254, 'f'), lg = label(space, 432, 181, 'g', 'a-math a-acc-text');
-      var cross = label(space, 320, 194, '×', 'a-math a-acc-text a-huge');
-      var tracks = [];
-      for (var j = 1; j <= 7; j++) {
-        var s = j / 8, x = A[0] + 420 * s, yf = 200 + 200 * s * (1 - s), yg = 200 - 48 * s * (1 - s);
-        var ln = el('line', { x1: x, y1: yf, x2: x, y2: yg, 'class': 'a-track' }, space);
-        var dot = el('circle', { cx: x, cy: yf, r: 3.2, 'class': 'a-dot-acc' }, space);
-        tracks.push({ ln: ln, dot: dot, yf: yf, yg: yg, x: x });
-      }
-      var lH = label(space, 382, 224, 'H(s, −)', 'a-math a-small', 'start');
-      el('circle', { cx: A[0], cy: A[1], r: 4, 'class': 'a-dot' }, space);
-      el('circle', { cx: B[0], cy: B[1], r: 4, 'class': 'a-dot' }, space);
-      label(space, A[0] - 14, A[1] + 5, 'a', 'a-math', 'end');
-      label(space, B[0] + 14, B[1] + 5, 'b', 'a-math', 'start');
-      var tval = label(svg, 600, 30, '', 'a-math a-small', 'end');
-
-      /* the diagram on the right */
-      var dg = el('g', null, svg);
-      var P = { X: [400, 95], PY: [580, 95], YY: [580, 235] };
-      var nodes = {
-        X: [label(dg, P.X[0], P.X[1] + 7, 'X'), label(dg, P.X[0], P.X[1] + 7, 'Y'), label(dg, P.X[0], P.X[1] + 7, 'U')],
-        PY: [label(dg, P.PY[0], P.PY[1] + 7, 'Y^{I}'), label(dg, P.PY[0], P.PY[1] + 7, 'PY'), label(dg, P.PY[0], P.PY[1] + 7, '*Eq*(Ũ)')],
-        YY: [label(dg, P.YY[0], P.YY[1] + 7, 'Y × Y'), label(dg, P.YY[0], P.YY[1] + 7, 'Y × Y'), label(dg, P.YY[0], P.YY[1] + 7, 'U × U')]
-      };
-      var aTop = arrow(dg, 'M422,95 L540,95', mk, 'a-arrow a-acc-stroke');
-      var aDiag = arrow(dg, 'M418,112 L548,218', mk, 'a-arrow');
-      var aRight = arrow(dg, 'M580,115 L580,212', mk, 'a-arrow', true);
-      var eTop = [label(dg, 481, 84, 'H', 'a-math a-acc-text'), label(dg, 481, 84, '∼', 'a-math a-acc-text'), label(dg, 481, 84, '∼', 'a-math a-acc-text')];
-      var eDiag = [label(dg, 470, 182, '(f, g)', 'a-math', 'end'), label(dg, 470, 182, 'Δ', 'a-math', 'end'), label(dg, 470, 182, 'Δ', 'a-math', 'end')];
-      var eRight = [label(dg, 590, 170, '(*ev*_{0}, *ev*_{1})', 'a-math a-small', 'start'), label(dg, 590, 170, '(s, t)', 'a-math a-small', 'start'), label(dg, 590, 170, '', 'a-math a-small', 'start')];
-      var foot = label(dg, 490, 290, '', 'a-math a-small');
-
-      function variant(list, t) {
-        /* which label to show: 0 until 28s, 1 until 35s, 2 after; crossfade over 0.8s */
-        var w = [1 - seg(t, 28, 28.8), seg(t, 28, 28.8) * (1 - seg(t, 35, 35.8)), seg(t, 35, 35.8)];
-        list.forEach(function (e, i) { op(e, w[i]); });
-      }
-
-      return function (t) {
-        /* scene 1-2: the deformation */
-        var u = ease(seg(t, 5.2, 10.4));
-        var bump = Math.sin(Math.PI * ease(seg(t, 11.6, 14.6)));
-        var c = lerp(CF, CG, u) - 26 * bump;
-        ph.setAttribute('d', qpath(A[0], A[1], CX, c, B[0], B[1]));
-        op(ph, seg(t, 4.5, 5.2) * (1 - seg(t, 15.5, 16.2)));
-        var cs = Math.min(c, CF);
-        sweep.setAttribute('d', qpath(A[0], A[1], CX, CF, B[0], B[1]) + ' L' + B[0] + ',' + B[1] + ' Q' + CX + ',' + cs + ' ' + A[0] + ',' + A[1] + ' Z');
-        op(sweep, seg(t, 4.5, 5.5) * (1 - 0.6 * seg(t, 15.5, 17)));
-        ghosts.forEach(function (gh, i) { op(gh, t > 5.2 + 5.2 * (i + 1) / 6 ? 0.55 * (1 - seg(t, 15.5, 17)) : 0); });
-        op(pf, seg(t, 0.2, 1.2)); op(lf, seg(t, 0.2, 1.2));
-        op(pg, seg(t, 1.2, 2.2)); op(lg, seg(t, 1.2, 2.2));
-        op(tval, seg(t, 4.5, 5) * (1 - seg(t, 10.8, 11.2)));
-        tval.textContent = (t >= 4.5 && t < 15.5) ? 't = ' + (u * (1 - 0.1 * bump)).toFixed(2) : '';
-        /* scene 3: blocked by the hole */
-        op(pk, seg(t, 11, 11.8) * (1 - seg(t, 15.5, 16.5))); op(lk, seg(t, 11, 11.8) * (1 - seg(t, 15.5, 16.5)));
-        hole.classList.toggle('is-hit', bump > 0.85);
-        op(cross, bump > 0.85 ? 1 : 0);
-        /* scene 4: tracks of each point */
-        tracks.forEach(function (tr, i) {
-          var p = seg(t, 15.8 + i * 0.35, 17.2 + i * 0.35);
-          op(tr.ln, p * (1 - 0.5 * seg(t, 28, 29)));
-          var q = (t - 17 - i * 0.2) / 2.2; q = q - Math.floor(q);
-          var on = t > 17.2 + i * 0.35 && t < 28;
-          tr.dot.setAttribute('cy', lerp(tr.yf, tr.yg, ease(q)).toFixed(1));
-          op(tr.dot, on ? 1 : 0);
-        });
-        op(lH, seg(t, 16.5, 17.5) * (1 - seg(t, 21.5, 22.5)));
-        /* scene 5+: shrink the picture, show the diagram */
-        var m = ease(seg(t, 21.5, 23));
-        var sc = lerp(1, 0.55, m);
-        space.setAttribute('transform', 'translate(' + lerp(0, -22, m).toFixed(1) + ',' + lerp(0, 72, m).toFixed(1) + ') scale(' + sc.toFixed(3) + ')');
-        op(space, 1 - 0.45 * seg(t, 28, 29));
-        op(dg, seg(t, 22, 23));
-        Object.keys(nodes).forEach(function (k) { variant(nodes[k], t); });
-        variant(eTop, t); variant(eDiag, t); variant(eRight, t);
-        aRight.set(seg(t, 23, 24.2));
-        aDiag.set(seg(t, 24, 25.2));
-        aTop.set(seg(t, 25.4, 26.8));
-        aTop.node.classList.toggle('a-dashed', t < 28);
-        foot.textContent = t >= 35 ? 'paths in U = equivalences of fibres' : (t >= 28 ? 'objects of P(T): spans y ← x → z, x ↠ y × z' : '');
-        op(foot, t >= 28 ? seg(t, 29, 30) * (1 - seg(t, 35, 35.4)) + seg(t, 36, 37) : 0);
-      };
-    }
-  };
-
-  /* =========================================================
-     2. Univalent universes
+     1. Univalent universes
      ========================================================= */
   var UNIVERSE = {
-    h: 320,
+    h: 300,
     scenes: [
-      { t0: 0, t1: 5, cap: 'A <b>universe</b> is a fibration <i>p</i>: <i>Ũ</i> ↠ <i>U</i>. Each point <i>u</i> of the base names a type: the fibre <i>Ũ<sub>u</sub></i> drawn above it.' },
-      { t0: 5, t1: 12.5, cap: 'A fibration <i>E</i> ↠ <i>X</i> is <b>classified</b> by a map χ: <i>X</i> → <i>U</i> when it is the pullback of <i>p</i>: the fibre over <i>x</i> is the fibre over χ(<i>x</i>). A <i>strict</i> universe gives this pullback on the nose, not just up to equivalence (Definition 1.15).' },
-      { t0: 12.5, t1: 20.5, cap: 'Following a path from <i>a</i> to <i>b</i> in <i>U</i>, the fibre deforms continuously from <i>Ũ<sub>a</sub></i> to <i>Ũ<sub>b</sub></i>: every path gives an equivalence <i>Ũ<sub>a</sub></i> ≃ <i>Ũ<sub>b</sub></i>.' },
-      { t0: 20.5, t1: 28, cap: '<b>Univalence</b>: there is nothing more. Paths from <i>a</i> to <i>b</i> are the same as equivalences of their fibres, so a point <i>c</i> whose fibre is not equivalent to <i>Ũ<sub>b</sub></i> lies in another component of <i>U</i>.' }
+      { t0: 0, t1: 5, cap: 'A <b>universe</b> is a fibration <i>p</i>: <i>Ũ</i> ↠ <i>U</i>. Each point <i>u</i> of the base names a type: the fibre <i>Ũ<sub>u</sub></i> above it.' },
+      { t0: 5, t1: 12, cap: 'A fibration <i>E</i> ↠ <i>X</i> is <b>classified</b> by χ: <i>X</i> → <i>U</i> when it is the pullback of <i>p</i>. In a <i>strict</i> universe this square is a pullback on the nose, not only up to equivalence (Definition 1.15).' },
+      { t0: 12, t1: 19.5, cap: 'A path from <i>a</i> to <i>b</i> in <i>U</i> carries the fibre <i>Ũ<sub>a</sub></i> along to <i>Ũ<sub>b</sub></i>, and so gives an equivalence <i>Ũ<sub>a</sub></i> ≃ <i>Ũ<sub>b</sub></i>.' },
+      { t0: 19.5, t1: 27, cap: '<b>Univalence</b>: every equivalence arises this way, uniquely. Paths in <i>U</i> are equivalences of fibres; equivalently, Eq(<i>Ũ</i>) ↠ <i>U</i> × <i>U</i> is a path object for <i>U</i> (Definition 1.14).' }
     ],
     build: function (svg) {
       var mk = markers(svg);
-      var BY = 262, FY = 150;
-      function uX(u) { return 300 + 230 * u; }
-      function shape(u) { return { sx: 1 + 0.18 * Math.sin(Math.PI * u * 1.6), sy: 1 + 0.22 * Math.cos(Math.PI * u * 1.3), eps: 0.16 * Math.sin(Math.PI * u) + 0.05, phi: 2.4 * u }; }
-      function fibre(cx, u) { var s = shape(u); return loopPts(cx, FY, 16, s.sx, s.sy, s.eps, 3, s.phi, 40); }
-
-      /* backgrounds */
-      var bandU = el('rect', { x: 268, y: 100, width: 296, height: 104, rx: 22, 'class': 'a-region' }, svg);
-      var bandE = el('rect', { x: 30, y: 100, width: 196, height: 104, rx: 22, 'class': 'a-region' }, svg);
-      var lUt = label(svg, 282, 92, 'Ũ', 'a-math a-big', 'start');
-      var lE = label(svg, 44, 92, 'E', 'a-math a-big', 'start');
-      /* bases */
-      var baseU = el('path', { d: 'M300,262 C360,270 440,254 530,262', 'class': 'a-base' }, svg);
-      var island = el('path', { d: 'M575,262 C590,258 605,266 618,262', 'class': 'a-base' }, svg);
-      var baseX = el('path', { d: 'M50,262 C100,256 160,270 210,262', 'class': 'a-base' }, svg);
-      var lU = label(svg, 290, 270, 'U', 'a-math a-big', 'end');
-      var lX = label(svg, 42, 270, 'X', 'a-math a-big', 'end');
-      var pArr = arrow(svg, 'M556,206 L556,246', mk, 'a-arrow', true);
-      var lp = label(svg, 566, 232, 'p', 'a-math', 'start');
-      /* fibres of the universe */
-      var US = [0.06, 0.29, 0.52, 0.75, 0.97];
-      var fibs = US.map(function (u) {
-        var g = el('g', null, svg);
-        el('path', { d: closed(fibre(uX(u), u)), 'class': 'a-fibre' }, g);
-        el('line', { x1: uX(u), y1: FY + 26, x2: uX(u), y2: BY - 4, 'class': 'a-hair' }, g);
-        el('circle', { cx: uX(u), cy: BY + (u < 0.5 ? 2 : -1), r: 2.6, 'class': 'a-dot' }, g);
-        return g;
-      });
-      var cFib = el('g', null, svg);
-      el('circle', { cx: 597, cy: FY - 12, r: 4.5, 'class': 'a-dot' }, cFib);
-      el('circle', { cx: 597, cy: FY + 14, r: 4.5, 'class': 'a-dot' }, cFib);
-      el('circle', { cx: 597, cy: BY, r: 2.6, 'class': 'a-dot' }, cFib);
-      var lc = label(svg, 597, 246, 'c', 'a-math a-small');
-      /* points a and b */
-      var UA = 0.06, UB = 0.75;
-      var la = label(svg, uX(UA), 248, 'a', 'a-math a-small');
-      var lb = label(svg, uX(UB), 248, 'b', 'a-math a-small');
-      /* E over X, classified by chi */
-      var XS = [0.1, 0.5, 0.9];
-      function chi(x) { return 0.22 + 0.48 * x; }
-      function xX(x) { return 62 + 144 * x; }
-      var eFibs = XS.map(function (x) {
-        var g = el('g', null, svg);
-        var pts = fibre(xX(x), chi(x));
-        el('path', { d: closed(pts), 'class': 'a-fibre' }, g);
-        el('line', { x1: xX(x), y1: FY + 26, x2: xX(x), y2: BY - 4, 'class': 'a-hair' }, g);
-        return g;
-      });
-      var chiArr = arrow(svg, 'M150,276 C220,312 340,312 418,278', mk, 'a-arrow');
-      var lchi = label(svg, 285, 316, 'χ', 'a-math');
-      var movX = el('circle', { r: 4, 'class': 'a-dot-acc' }, svg);
-      var movU = el('circle', { r: 4, 'class': 'a-dot-acc' }, svg);
-      var movFX = el('path', { 'class': 'a-fibre a-acc-stroke a-thick' }, svg);
-      var movFU = el('path', { 'class': 'a-fibre a-acc-stroke a-thick' }, svg);
-      var link = el('line', { 'class': 'a-track' }, svg);
+      var X0 = 300, X1 = 600, YB = 250, YLO = 198, YHI = 70;
+      function ux(u) { return X0 + (X1 - X0) * u; }
+      function ylo(u) { return YLO - 6 * Math.sin(Math.PI * 2 * u); }
+      function yhi(u) { return YHI + 8 * Math.sin(Math.PI * (2 * u + 0.3)); }
+      function yb(u) { return YB - 5 * Math.sin(Math.PI * 2 * u + 0.6); }
+      function curve(f, a, b) {
+        var d = '', n = 30;
+        for (var i = 0; i <= n; i++) { var u = a + (b - a) * i / n; d += (i ? ' L' : 'M') + ux(u).toFixed(1) + ',' + f(u).toFixed(1); }
+        return d;
+      }
+      function draw(path, p) {                      /* pen stroke drawn in */
+        var len = path.__len || (path.__len = path.getTotalLength());
+        path.style.strokeDasharray = len + ' ' + len;
+        path.style.strokeDashoffset = (len * (1 - p)).toFixed(1);
+        op(path, p > 0 ? 1 : 0);
+      }
+      /* the universe: a sheet over a line */
+      var sheet = el('path', { d: curve(yhi, 0, 1) + ' L' + ux(1) + ',' + ylo(1).toFixed(1) + ' ' + curve(ylo, 1, 0).slice(1).replace(/^/, 'L') + ' Z', 'class': 'a-sheet' }, svg);
+      var top = el('path', { d: curve(yhi, 0, 1), 'class': 'a-curve' }, svg);
+      var bot = el('path', { d: curve(ylo, 0, 1), 'class': 'a-curve' }, svg);
+      var lft = el('path', { d: 'M' + ux(0) + ',' + yhi(0).toFixed(1) + ' L' + ux(0) + ',' + ylo(0).toFixed(1), 'class': 'a-curve' }, svg);
+      var rgt = el('path', { d: 'M' + ux(1) + ',' + yhi(1).toFixed(1) + ' L' + ux(1) + ',' + ylo(1).toFixed(1), 'class': 'a-curve' }, svg);
+      var base = el('path', { d: curve(yb, 0, 1), 'class': 'a-base' }, svg);
+      var lUt = label(svg, X0 - 14, 92, 'Ũ', 'a-math a-big', 'end');
+      var lU = label(svg, X0 - 14, YB + 8, 'U', 'a-math a-big', 'end');
+      var pArr = arrow(svg, 'M' + (X1 + 18) + ',150 L' + (X1 + 18) + ',236', mk, 'a-arrow', true);
+      var lp = label(svg, X1 + 28, 200, 'p', 'a-math', 'start');
+      /* fibres */
+      var FU = []; for (var i = 0; i < 13; i++) FU.push(0.04 + 0.92 * i / 12);
+      var fibs = FU.map(function (u) { return el('path', { d: 'M' + ux(u).toFixed(1) + ',' + (ylo(u) - 6).toFixed(1) + ' L' + ux(u).toFixed(1) + ',' + (yhi(u) + 8).toFixed(1), 'class': 'a-fib' }, svg); });
+      var feet = FU.map(function (u) { return el('circle', { cx: ux(u), cy: yb(u), r: 2.2, 'class': 'a-dot' }, svg); });
+      /* the image of chi and the fibres over it */
+      var CA = 0.36, CB = 0.6;
+      var chiArc = el('path', { d: curve(yb, CA, CB), 'class': 'a-curve a-acc-stroke a-thick' }, svg);
+      var chiFibs = [];
+      for (var j = 0; j <= 4; j++) {
+        var u = CA + (CB - CA) * j / 4;
+        chiFibs.push(el('path', { d: 'M' + ux(u).toFixed(1) + ',' + (ylo(u) - 6).toFixed(1) + ' L' + ux(u).toFixed(1) + ',' + (yhi(u) + 8).toFixed(1), 'class': 'a-fib a-acc-stroke' }, svg));
+      }
+      /* pullback square on the left */
+      var sq = el('g', null, svg);
+      var Q = { E: [70, 92], Ut: [210, 92], X: [70, 222], U: [210, 222] };
+      label(sq, Q.E[0], Q.E[1] + 7, 'E'); label(sq, Q.Ut[0], Q.Ut[1] + 7, 'Ũ');
+      label(sq, Q.X[0], Q.X[1] + 7, 'X'); label(sq, Q.U[0], Q.U[1] + 7, 'U');
+      var sqA = [
+        arrow(sq, 'M88,92 L186,92', mk, 'a-arrow'),
+        arrow(sq, 'M70,110 L70,200', mk, 'a-arrow', true),
+        arrow(sq, 'M210,110 L210,200', mk, 'a-arrow', true),
+        arrow(sq, 'M88,222 L186,222', mk, 'a-arrow a-acc-stroke')
+      ];
+      var corner = el('path', { d: 'M86,124 L98,124 L98,112', 'class': 'a-curve' }, sq);
+      var lchi = label(sq, 140, 245, 'χ', 'a-math a-acc-text');
+      var lstrict = label(sq, 140, 150, '=', 'a-math a-big');
       /* path from a to b */
-      var pathAB = el('path', { d: 'M' + uX(UA) + ',262 C360,270 440,254 ' + uX(UB) + ',262', 'class': 'a-curve a-acc-stroke a-thick' }, svg);
-      var fA = el('path', { d: closed(fibre(uX(UA), UA)), 'class': 'a-fibre a-acc-stroke' }, svg);
-      var fB = el('path', { d: closed(fibre(uX(UB), UB)), 'class': 'a-fibre a-acc-stroke' }, svg);
-      var movP = el('circle', { r: 4.5, 'class': 'a-dot-acc' }, svg);
-      var movF = el('path', { 'class': 'a-fibre a-acc-stroke a-thick' }, svg);
+      var UA = 0.12, UB = 0.84;
+      var la = label(svg, ux(UA), yb(UA) + 26, 'a', 'a-math');
+      var lb = label(svg, ux(UB), yb(UB) + 26, 'b', 'a-math');
+      var pth = el('path', { d: curve(yb, UA, UB), 'class': 'a-curve a-acc-stroke a-thick' }, svg);
+      var fa = el('path', { d: 'M' + ux(UA) + ',' + (ylo(UA) - 6).toFixed(1) + ' L' + ux(UA) + ',' + (yhi(UA) + 8).toFixed(1), 'class': 'a-fib a-acc-stroke a-thick' }, svg);
+      var fb = el('path', { d: 'M' + ux(UB) + ',' + (ylo(UB) - 6).toFixed(1) + ' L' + ux(UB) + ',' + (yhi(UB) + 8).toFixed(1), 'class': 'a-fib a-acc-stroke a-thick' }, svg);
+      var mov = el('path', { 'class': 'a-fib a-acc-stroke a-thick' }, svg);
+      var dot = el('circle', { r: 4, 'class': 'a-dot-acc' }, svg);
       var corr = [];
-      var pa = loopPts(uX(UA), FY, 16, shape(UA).sx, shape(UA).sy, shape(UA).eps, 3, shape(UA).phi, 10);
-      var pb = loopPts(uX(UB), FY, 16, shape(UB).sx, shape(UB).sy, shape(UB).eps, 3, shape(UB).phi, 10);
-      for (var i = 0; i < 10; i++) corr.push(el('path', { d: 'M' + pa[i][0].toFixed(1) + ',' + pa[i][1].toFixed(1) + ' Q' + ((pa[i][0] + pb[i][0]) / 2).toFixed(1) + ',' + (pa[i][1] - 40 - 4 * i).toFixed(1) + ' ' + pb[i][0].toFixed(1) + ',' + pb[i][1].toFixed(1), 'class': 'a-corr' }, svg));
-      var lEq = label(svg, (uX(UA) + uX(UB)) / 2, 72, 'Ũ_{a} ≃ Ũ_{b}', 'a-math a-acc-text');
-      /* univalence */
-      var formula = label(svg, 320, 34, '(a = b)  ≃  (Ũ_{a} ≃ Ũ_{b})', 'a-math a-big');
-      var gap = el('path', { d: 'M' + uX(UB) + ',272 Q560,300 590,272', 'class': 'a-curve a-dashed' }, svg);
-      var nogo = label(svg, 552, 300, '×', 'a-math a-acc-text a-big');
+      for (var k = 0; k < 5; k++) {
+        var s = 0.15 + 0.7 * k / 4;
+        var y1 = lerp(ylo(UA) - 6, yhi(UA) + 8, s), y2 = lerp(ylo(UB) - 6, yhi(UB) + 8, s);
+        corr.push(el('path', { d: 'M' + (ux(UA) + 4) + ',' + y1.toFixed(1) + ' Q' + ((ux(UA) + ux(UB)) / 2).toFixed(1) + ',' + (Math.min(y1, y2) - 26 - 6 * k).toFixed(1) + ' ' + (ux(UB) - 4) + ',' + y2.toFixed(1), 'class': 'a-corr' }, svg));
+      }
+      var lEq = label(svg, ux(0.48), 40, 'Ũ_{a}  ≃  Ũ_{b}', 'a-math a-acc-text');
+      /* univalence: the path object on the left */
+      var po = el('g', null, svg);
+      label(po, 70, 99, 'U'); label(po, 210, 99, '*Eq*(Ũ)'); label(po, 210, 229, 'U × U');
+      var poA = [arrow(po, 'M88,92 L170,92', mk, 'a-arrow a-acc-stroke'), arrow(po, 'M84,108 L182,206', mk, 'a-arrow'), arrow(po, 'M210,110 L210,200', mk, 'a-arrow', true)];
+      label(po, 129, 82, '∼', 'a-math a-acc-text'); label(po, 118, 172, 'Δ', 'a-math', 'end');
+      var formula = label(svg, ux(0.48), 40, '(a = b)  ≃  (Ũ_{a} ≃ Ũ_{b})', 'a-math a-big');
 
       return function (t) {
-        /* scene 1 */
-        op(baseU, seg(t, 0, 0.8)); op(island, seg(t, 0.4, 1.2)); op(lU, seg(t, 0, 0.8));
-        op(bandU, seg(t, 0.6, 1.6)); op(lUt, seg(t, 0.6, 1.6));
-        fibs.forEach(function (g, i) { op(g, seg(t, 0.8 + i * 0.35, 1.5 + i * 0.35) * (1 - 0.7 * seg(t, 12.5, 13.3) + 0.7 * seg(t, 20.5, 21.3))); });
-        op(cFib, seg(t, 3.4, 4.2)); op(lc, seg(t, 3.4, 4.2));
-        pArr.set(seg(t, 2.5, 3.5)); op(lp, seg(t, 3, 3.6));
-        op(la, seg(t, 3.6, 4.2)); op(lb, seg(t, 3.6, 4.2));
-        /* scene 2 */
-        var e2 = seg(t, 5, 6);
-        op(baseX, e2); op(lX, e2); op(bandE, seg(t, 5.4, 6.4)); op(lE, seg(t, 5.4, 6.4));
-        chiArr.set(seg(t, 5.8, 7)); op(lchi, seg(t, 6.6, 7.2));
-        var x = ease(seg(t, 7, 11.5));
-        var on2 = t >= 7 && t < 12.5;
-        var cxX = xX(x), cxU = uX(chi(x));
-        movX.setAttribute('cx', cxX); movX.setAttribute('cy', BY);
-        movU.setAttribute('cx', cxU); movU.setAttribute('cy', BY);
-        movFX.setAttribute('d', closed(fibre(cxX, chi(x))));
-        movFU.setAttribute('d', closed(fibre(cxU, chi(x))));
-        link.setAttribute('x1', cxX + 22); link.setAttribute('y1', FY); link.setAttribute('x2', cxU - 22); link.setAttribute('y2', FY);
-        [movX, movU, movFX, movFU, link].forEach(function (e) { op(e, on2 ? seg(t, 7, 7.5) * (1 - seg(t, 12, 12.5)) : 0); });
-        eFibs.forEach(function (g, i) { op(g, seg(t, 7 + 4.5 * XS[i] * 0.95, 7.5 + 4.5 * XS[i]) * (1 - 0.55 * seg(t, 12.5, 13.3))); });
-        /* scene 3 */
-        var s3 = seg(t, 12.5, 13.3) * (1 - 0.4 * seg(t, 20.5, 21.3));
-        op(fA, s3); op(fB, s3);
-        var v = ease(seg(t, 13.5, 17.8)), uu = lerp(UA, UB, v);
-        movP.setAttribute('cx', uX(uu)); movP.setAttribute('cy', BY);
-        movF.setAttribute('d', closed(fibre(uX(uu), uu)));
-        op(movP, t >= 13.3 && t < 20.5 ? 1 : 0); op(movF, t >= 13.3 && t < 18.4 ? 1 : 0);
-        pathAB.style.strokeDasharray = '400 400';
-        pathAB.style.strokeDashoffset = (400 * (1 - v)).toFixed(1);
-        op(pathAB, t >= 13.3 ? 1 - 0.5 * seg(t, 20.5, 21.3) : 0);
-        corr.forEach(function (c, i) { op(c, seg(t, 18 + i * 0.12, 18.6 + i * 0.12) * (1 - seg(t, 20.5, 21.3))); });
-        op(lEq, seg(t, 18.8, 19.6) * (1 - seg(t, 20.5, 21)));
-        /* scene 4 */
-        op(formula, seg(t, 21, 22));
-        op(gap, seg(t, 23.5, 24.3)); op(nogo, seg(t, 24.6, 25));
+        /* scene 1: the universe is drawn */
+        draw(base, seg(t, 0, 1)); op(lU, seg(t, 0.4, 1));
+        draw(bot, seg(t, 0.6, 1.4)); draw(top, seg(t, 0.8, 1.6)); draw(lft, seg(t, 1.4, 1.7)); draw(rgt, seg(t, 1.5, 1.8));
+        op(sheet, seg(t, 1.6, 2.4)); op(lUt, seg(t, 1.2, 1.8));
+        var dim = 1 - 0.65 * seg(t, 12, 12.8) + 0.65 * seg(t, 19.5, 20.3);
+        fibs.forEach(function (f, i) { draw(f, seg(t, 1.8 + i * 0.16, 2.3 + i * 0.16)); op(f, (t > 1.8 + i * 0.16 ? 1 : 0) * dim); });
+        feet.forEach(function (f, i) { op(f, seg(t, 1.8 + i * 0.16, 2.3 + i * 0.16) * dim); });
+        pArr.set(seg(t, 3.6, 4.4)); op(lp, seg(t, 4.1, 4.6));
+        /* scene 2: classification */
+        var s2 = seg(t, 5, 5.6) * (1 - seg(t, 19.5, 20.3));
+        op(sq, s2);
+        sqA[0].set(seg(t, 5.6, 6.4)); sqA[1].set(seg(t, 6, 6.8)); sqA[2].set(seg(t, 6.2, 7)); sqA[3].set(seg(t, 6.8, 7.8));
+        op(lchi, seg(t, 7.4, 8)); op(corner, seg(t, 8.4, 9)); op(lstrict, seg(t, 9.6, 10.4));
+        draw(chiArc, seg(t, 7.8, 8.8)); op(chiArc, t >= 7.8 ? 1 - seg(t, 12, 12.6) : 0);
+        chiFibs.forEach(function (f, i) { draw(f, seg(t, 8.6 + i * 0.2, 9.2 + i * 0.2)); op(f, t >= 8.6 + i * 0.2 ? 1 - seg(t, 12, 12.6) : 0); });
+        /* scene 3: transport along a path */
+        op(la, seg(t, 12.2, 12.8)); op(lb, seg(t, 12.2, 12.8));
+        var v = ease(seg(t, 13, 17)), uu = lerp(UA, UB, v);
+        draw(pth, v); op(pth, t >= 13 ? 1 - 0.5 * seg(t, 19.5, 20.3) : 0);
+        op(fa, seg(t, 12.4, 13)); op(fb, seg(t, 16.8, 17.3));
+        mov.setAttribute('d', 'M' + ux(uu).toFixed(1) + ',' + (ylo(uu) - 6).toFixed(1) + ' L' + ux(uu).toFixed(1) + ',' + (yhi(uu) + 8).toFixed(1));
+        dot.setAttribute('cx', ux(uu).toFixed(1)); dot.setAttribute('cy', yb(uu).toFixed(1));
+        op(mov, t >= 13 && t < 17.2 ? 1 : 0); op(dot, t >= 13 && t < 19.5 ? 1 : 0);
+        corr.forEach(function (c, i) { draw(c, seg(t, 17.2 + 0.2 * i, 18.2 + 0.2 * i)); op(c, t >= 17.2 + 0.2 * i ? 1 - seg(t, 19.5, 20) : 0); });
+        op(lEq, seg(t, 18.2, 18.8) * (1 - seg(t, 19.5, 20)));
+        /* scene 4: univalence */
+        op(po, seg(t, 20.3, 21));
+        poA[0].set(seg(t, 21, 22)); poA[1].set(seg(t, 21.4, 22.4)); poA[2].set(seg(t, 21.8, 22.8));
+        op(formula, seg(t, 20.2, 21.2));
       };
     }
   };
-
   /* =========================================================
-     3. The proof of the comparison theorem (Theorem 4.3)
+     2. The proof of the comparison theorem (Theorem 4.3)
      ========================================================= */
   var SPAN = {
     h: 300,
@@ -492,7 +414,7 @@
     }
   };
 
-  var SPECS = { homotopy: HOMOTOPY, universe: UNIVERSE, span: SPAN };
+  var SPECS = { universe: UNIVERSE, span: SPAN };
   function init() {
     Array.prototype.forEach.call(document.querySelectorAll('figure.anim[data-anim]'), function (fig) {
       var spec = SPECS[fig.getAttribute('data-anim')];
