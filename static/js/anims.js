@@ -277,19 +277,66 @@
     h: 320,
     speed: 2, /* the proof plays faster than the universe sketch */
     scenes: [
-      { t0: 0, t1: 2.2, cap: 'Start from any presentation of the ∞-topos ' + TOPOS + ': a Π-tribe <i>T</i>, an object of ' + B_H + '.' },
-      { t0: 2.2, t1: 4.6, cap: 'Take its semicubical frames: sc Fr(<i>T</i>) → <i>T</i> is a DK-equivalence.' },
-      { t0: 4.6, t1: 7.2, cap: 'Then the frames of those: Fr(sc Fr(<i>T</i>)) is both semicubical and semisimplicial (Remark 4.2), and evaluation is again a DK-equivalence (Theorem 1.5).' },
-      { t0: 7.2, t1: 9.8, cap: 'Its presheaf model <i>R</i>(<i>T</i>) := <i>R</i>(Fr(sc Fr(<i>T</i>))) has strict univalent universes (Proposition 3.15), and ょ reaches it (Remark 3.13).' },
-      { t0: 9.8, t1: 12.6, cap: 'Cherradi’s strictification of ょ (Theorem 1.9) gives a span Fr(sc Fr(<i>T</i>)) ← <i>S</i><sub>ょ</sub> → <i>R</i>(<i>T</i>) of DK-equivalences.' },
-      { t0: 12.6, t1: 15.4, cap: 'Since Fr(sc Fr(<i>T</i>)) is semicubical, the left leg has a section σ of tribes. Composing with the right leg gives <i>F</i> = <i>t</i> ∘ σ.' },
-      { t0: 15.4, t1: 18, cap: 'Strictify again, now <i>F</i> (Theorem 1.9): a span Fr(sc Fr(<i>T</i>)) ← <i>S<sub>F</sub></i> → <i>R</i>(<i>T</i>) of DK-equivalences.' },
-      { t0: 18, t1: 21, cap: 'If <i>T</i> has 𝒰<sub>≥<i>k</i></sub>-universes, so do all the categories in the diagram, and all the arrows preserve them.' },
-      { t0: 21, t1: 25, cap: 'Every choice is functorial in <i>T</i>, so the spans assemble into natural transformations id ⇐ <i>S</i> ⇒ <i>R</i>(−) in Fun(' + B_H + ', ' + B_H + '), which are DK-equivalences at every <i>T</i>. The functor <i>R</i>(−) lands in ' + A_H + ' and restricts to it, giving <i>i</i>: ' + A_H + ' ⇄ ' + B_H + ' : <i>R</i>(−).' },
-      { t0: 25, t1: 31, cap: 'On localizations, <i>Li</i>: <i>L</i> ' + A_H + ' ⇄ <i>L</i> ' + B_H + ' : <i>LR</i>(−) are inverse equivalences. As <i>L</i> ' + B_H + ' ≃ ∗, the space of presentations with universes is contractible (Theorem 4.3).' }
+      { t0: 0, t1: 7, cap: 'Fix an ∞-topos ' + TOPOS + ', with a universe <i>Ũ</i> ↠ 𝒰 classifying its λ-compact objects. Around it lies the space of Π-tribes that strictify it, ' + B_H + '. Some of them also strictify the universe: they carry a strict univalent universe, and form ' + A_H + '.' },
+      { t0: 7, t1: 9.2, cap: 'Start from any presentation of the ∞-topos ' + TOPOS + ': a Π-tribe <i>T</i>, an object of ' + B_H + '.' },
+      { t0: 9.2, t1: 11.6, cap: 'Take its semicubical frames: sc Fr(<i>T</i>) → <i>T</i> is a DK-equivalence.' },
+      { t0: 11.6, t1: 14.2, cap: 'Then the frames of those: Fr(sc Fr(<i>T</i>)) is both semicubical and semisimplicial (Remark 4.2), and evaluation is again a DK-equivalence (Theorem 1.5).' },
+      { t0: 14.2, t1: 16.8, cap: 'Its presheaf model <i>R</i>(<i>T</i>) := <i>R</i>(Fr(sc Fr(<i>T</i>))) has strict univalent universes (Proposition 3.15), and ょ reaches it (Remark 3.13).' },
+      { t0: 16.8, t1: 19.6, cap: 'Cherradi’s strictification of ょ (Theorem 1.9) gives a span Fr(sc Fr(<i>T</i>)) ← <i>S</i><sub>ょ</sub> → <i>R</i>(<i>T</i>) of DK-equivalences.' },
+      { t0: 19.6, t1: 22.4, cap: 'Since Fr(sc Fr(<i>T</i>)) is semicubical, the left leg has a section σ of tribes. Composing with the right leg gives <i>F</i> = <i>t</i> ∘ σ.' },
+      { t0: 22.4, t1: 25, cap: 'Strictify again, now <i>F</i> (Theorem 1.9): a span Fr(sc Fr(<i>T</i>)) ← <i>S<sub>F</sub></i> → <i>R</i>(<i>T</i>) of DK-equivalences.' },
+      { t0: 25, t1: 28, cap: 'If <i>T</i> has 𝒰<sub>≥<i>k</i></sub>-universes, so do all the categories in the diagram, and all the arrows preserve them.' },
+      { t0: 28, t1: 32, cap: 'Every choice is functorial in <i>T</i>, so the spans assemble into natural transformations id ⇐ <i>S</i> ⇒ <i>R</i>(−) in Fun(' + B_H + ', ' + B_H + '), which are DK-equivalences at every <i>T</i>. The functor <i>R</i>(−) lands in ' + A_H + ' and restricts to it, giving <i>i</i>: ' + A_H + ' ⇄ ' + B_H + ' : <i>R</i>(−).' },
+      { t0: 32, t1: 38, cap: 'On localizations, <i>Li</i>: <i>L</i> ' + A_H + ' ⇄ <i>L</i> ' + B_H + ' : <i>LR</i>(−) are inverse equivalences. As <i>L</i> ' + B_H + ' ≃ ∗, the space of presentations with universes is contractible (Theorem 4.3).' }
     ],
     build: function (svg) {
       var mk = markers(svg);
+      /* the first slide: the ∞-topos and the space of tribes presenting it */
+      var intro = el('g', null, svg);
+      var CX = 320, CY = 168, BX = 96, BY = 54;
+      var NT = 14, HL = [1, 4, 6, 9, 12], tribes = [];
+      for (var q = 0; q < NT; q++) {
+        var an = Math.PI * 2 * q / NT + Math.PI / NT, jr = 1 + 0.07 * Math.sin(5 * q + 1);
+        var px = CX + 232 * jr * Math.cos(an), py = CY + 112 * jr * Math.sin(an);
+        var dx = px - CX, dy = py - CY, k = 1 / Math.sqrt((dx / BX) * (dx / BX) + (dy / BY) * (dy / BY));
+        var hl = HL.indexOf(q) >= 0;
+        var ln = el('path', { d: 'M' + px.toFixed(1) + ',' + py.toFixed(1) + ' L' + (CX + dx * k * 1.04).toFixed(1) + ',' + (CY + dy * k * 1.04).toFixed(1), 'class': 'a-hair' }, intro);
+        var dt = el('circle', { cx: px.toFixed(1), cy: py.toFixed(1), r: 5, 'class': 'a-dot' }, intro);
+        var bd = null, hln = null;
+        if (hl) {
+          hln = el('path', { d: ln.getAttribute('d'), 'class': 'a-curve a-acc-stroke', 'stroke-width': 1.6 }, intro);
+          bd = el('g', { 'class': 'a-badge' }, intro);
+          el('circle', { cx: (px + 13).toFixed(1), cy: (py - 11).toFixed(1), r: 8 }, bd);
+          label(bd, px + 13, py - 7, 'U', 'a-badge-t');
+        }
+        tribes.push({ ln: ln, dot: dt, hl: hl, bd: bd, hln: hln });
+      }
+      var topos = el('ellipse', { cx: CX, cy: CY, rx: BX, ry: BY, 'class': 'a-region' }, intro);
+      var lTop = label(intro, CX - 30, CY + 10, '𝒯_{∞}', 'a-math a-big');
+      var uni = el('g', null, intro);
+      label(uni, CX + 36, CY - 14, 'Ũ', 'a-math');
+      label(uni, CX + 36, CY + 38, '𝒰', 'a-math');
+      var uArr = arrow(uni, 'M' + (CX + 36) + ',' + (CY - 6) + ' L' + (CX + 36) + ',' + (CY + 20), mk, 'a-arrow', true);
+      var lSpace = label(intro, CX, 22, 'Π-tribes presenting 𝒯_{∞}', 'a-math a-small');
+      function drawIntro(t) {
+        op(topos, seg(t, 0.2, 0.9)); op(lTop, seg(t, 0.3, 1));
+        op(uni, seg(t, 1.1, 1.7)); uArr.set(seg(t, 1.2, 1.9));
+        tribes.forEach(function (o, i) {
+          var a0 = 2.1 + 0.1 * i;
+          op(o.dot, seg(t, a0, a0 + 0.4)); op(o.ln, seg(t, a0 + 0.1, a0 + 0.5));
+          if (o.hl) {
+            var j = HL.indexOf(i), h0 = 4.2 + 0.25 * j, h = seg(t, h0, h0 + 0.4);
+            o.dot.setAttribute('class', h > 0.5 ? 'a-dot-acc' : 'a-dot');
+            o.dot.setAttribute('r', (5 + 1.5 * h).toFixed(2));
+            op(o.hln, h); op(o.bd, seg(t, h0 + 0.2, h0 + 0.6));
+          }
+        });
+        op(lSpace, seg(t, 2.6, 3.2));
+        var gone = ease(seg(t, 7, 7.6));
+        op(intro, 1 - gone);
+        intro.setAttribute('transform', 'translate(0,' + (-14 * gone).toFixed(1) + ')');
+      }
+
       var main = el('g', null, svg);
       function node(x, y, s, badge) {
         var g = el('g', null, main);
@@ -352,7 +399,7 @@
       label(loc, 320, 236, 'LR(−)', 'a-math a-small');
       var star = label(loc, 330, 286, 'L ' + A_S + '  ≃  L ' + B_S + '  ≃  ∗', 'a-math a-node a-acc-text');
 
-      return function (t) {
+      var rest = function (t) {
         op(T.g, seg(t, 0.2, 0.8));
         op(SC.g, seg(t, 2.3, 2.9)); aT.set(seg(t, 2.6, 3.2)); op(lT, seg(t, 2.9, 3.3));
         op(FR.g, seg(t, 4.7, 5.3)); aSC.set(seg(t, 5, 5.6)); op(lSC, seg(t, 5.3, 5.7));
@@ -399,6 +446,7 @@
         blobA.classList.toggle('is-point', shrink > 0.9); blobB.classList.toggle('is-point', shrink > 0.9);
         op(star, seg(t, 28.6, 29.4));
       };
+      return function (t) { drawIntro(t); rest(t - 7); };
     }
   };
 
