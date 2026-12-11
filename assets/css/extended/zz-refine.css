@@ -221,7 +221,7 @@ body { font-feature-settings: "onum" 1, "liga" 1, "kern" 1; }
   #menu a span::after, .logo a img, .post-content a { transition: none; }
 }
 
-/* Painting in About: on a cream mount with a hairline, like a framed print */
+/* Photo in About: on a cream mount with a hairline, like a framed print */
 .post-content figure.painting {
   float: right;
   width: 250px;
@@ -249,8 +249,13 @@ body { font-feature-settings: "onum" 1, "liga" 1, "kern" 1; }
 }
 .post-content figure.painting figcaption em { font-style: normal; }
 .post-content figure.painting ~ h2 { clear: both; }
+/* the photo sits beside the text, which flows around it */
+.post-content figure.photo { width: 230px; margin-top: 0.2rem; padding: 10px; }
+.post-content figure.photo ~ h2 { clear: none; }
+.post-content:has(figure.photo) { display: flow-root; }
 @media (max-width: 600px) {
   .post-content figure.painting { float: none; width: 68%; margin: 0.6rem auto 1.4rem; }
+  .post-content figure.photo { width: 62%; }
 }
 
 /* =========================================================
