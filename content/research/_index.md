@@ -36,6 +36,16 @@ this semantics depends on the chosen model.
 
 {{< anim "universe" "Univalent universes: an animated sketch." >}}
 
+<figure class="painting beside">
+  <img src="/images/delaunay-tour-eiffel.jpg" width="600" height="978" loading="lazy"
+       alt="Robert Delaunay, La Tour Eiffel (1926): the Eiffel Tower seen from below, broken into bright planes of yellow, orange, green and pink.">
+  <figcaption>
+    Robert Delaunay, <em>La Tour Eiffel</em>, 1926.<br>
+    Musée d'Art Moderne de Paris.<br>
+    <span class="gloss">One tower, many viewpoints.</span>
+  </figcaption>
+</figure>
+
 In a manuscript in progress ([PDF](/publications/tribes-universes-contractible.pdf)) I show that the
 Π-tribes with strict univalent universes presenting a fixed ∞-topos form a
 **contractible space**. Along the way I construct explicit strict univalent universes

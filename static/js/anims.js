@@ -287,32 +287,31 @@
       { t0: 7.2, t1: 9.8, cap: 'Its presheaf model <i>R</i>(Fr(sc Fr(<i>T</i>))) has strict univalent universes (Proposition 3.15), and ょ reaches it (Remark 3.13).' },
       { t0: 9.8, t1: 12.6, cap: 'Cherradi’s strictification of ょ (Theorem 1.9) gives a span Fr(sc Fr(<i>T</i>)) ← <i>S</i><sub>ょ</sub> → <i>R</i>(Fr(sc Fr(<i>T</i>))) of DK-equivalences.' },
       { t0: 12.6, t1: 15.4, cap: 'Since Fr(sc Fr(<i>T</i>)) is semicubical, the left leg has a section σ of tribes. Composing with the right leg gives <i>F</i> = <i>t</i> ∘ σ.' },
-      { t0: 15.4, t1: 19, cap: 'Strictify again, now <i>F</i>: a span Fr(sc Fr(<i>T</i>)) ← <i>S<sub>F</sub></i> → <i>R</i>(Fr(sc Fr(<i>T</i>))) of DK-equivalences. <i>S<sub>F</sub></i> has 𝒰<sub>≥<i>k</i></sub>-universes only when <i>T</i> has them; then so does the whole diagram, and every arrow preserves them (Lemma 4.1). Every choice is functorial in <i>T</i>, giving a natural span id ⇐ <i>S</i> ⇒ <i>R</i> Fr(−) on ' + B_H + '.' },
-      { t0: 19, t1: 25, cap: 'On localizations, <i>Li</i>: <i>L</i> ' + A_H + ' ⇄ <i>L</i> ' + B_H + ' : <i>LR</i> Fr(−) are inverse equivalences. As <i>L</i> ' + B_H + ' ≃ ∗, the space of presentations with universes is contractible (Theorem 4.3).' }
+      { t0: 15.4, t1: 18, cap: 'Strictify again, now <i>F</i> (Theorem 1.9): a span Fr(sc Fr(<i>T</i>)) ← <i>S<sub>F</sub></i> → <i>R</i>(Fr(sc Fr(<i>T</i>))) of DK-equivalences.' },
+      { t0: 18, t1: 21, cap: 'If <i>T</i> has 𝒰<sub>≥<i>k</i></sub>-universes, so do all the categories in the diagram, <i>S<sub>F</sub></i> included (Lemma 4.1), and all the arrows preserve them. Every choice is functorial in <i>T</i>, giving a natural span id ⇐ <i>S</i> ⇒ <i>R</i> Fr(−) on ' + B_H + ' that restricts to ' + A_H + '.' },
+      { t0: 21, t1: 27, cap: 'On localizations, <i>Li</i>: <i>L</i> ' + A_H + ' ⇄ <i>L</i> ' + B_H + ' : <i>LR</i> Fr(−) are inverse equivalences. As <i>L</i> ' + B_H + ' ≃ ∗, the space of presentations with universes is contractible (Theorem 4.3).' }
     ],
     build: function (svg) {
       var mk = markers(svg);
       var main = el('g', null, svg);
-      function node(x, y, s, badge, cond) {
+      function node(x, y, s, badge) {
         var g = el('g', null, main);
         label(g, x, y + 7, s, 'a-math a-node');
         var b = null;
         if (badge) {
-          b = el('g', { 'class': 'a-badge' + (cond ? ' is-cond' : '') }, g);
+          b = el('g', { 'class': 'a-badge' }, g);
           el('circle', { cx: x + badge[0], cy: y + badge[1], r: 9 }, b);
           label(b, x + badge[0], y + badge[1] + 4.5, 'U', 'a-badge-t');
         }
         return { g: g, badge: b };
       }
       function lab(x, y, s, cls, anchor) { return label(main, x, y, s, cls || 'a-math a-small', anchor); }
-      var T = node(58, 278, 'T', [22, -18], true);
-      var SC = node(58, 165, '*sc Fr*(T)');
-      var FR = node(232, 165, '*Fr*(*sc Fr*(T))');
+      var T = node(58, 278, 'T', [22, -18]);
+      var SC = node(58, 165, '*sc Fr*(T)', [44, -20]);
+      var FR = node(232, 165, '*Fr*(*sc Fr*(T))', [80, -20]);
       var R = node(500, 165, 'R(*Fr*(*sc Fr*(T)))', [86, -20]);
       var SY = node(366, 52, 'S_{ょ}');
-      var SF = node(366, 282, 'S_{F}', [30, 2], true);
-      var lcond = label(main, 412, 288, 'only if T has them', 'a-cond a-acc-text', 'start');
-      var cond = el('path', { d: 'M88,262 Q220,312 384,288', 'class': 'a-corr a-dashed' }, main);
+      var SF = node(366, 282, 'S_{F}', [30, 2]);
       var aT = arrow(main, 'M58,186 L58,256', mk, 'a-arrow'); var lT = lab(68, 226, '∼', 'a-math', 'start');
       var aSC = arrow(main, 'M164,165 L110,165', mk, 'a-arrow'); var lSC = lab(137, 154, '∼', 'a-math');
       var aY = arrow(main, 'M302,165 L418,165', mk, 'a-arrow'); var lY = lab(360, 156, 'ょ', 'a-up a-small');
@@ -348,7 +347,7 @@
         op(aY.node, seg(t, 7.6, 8.2) * dimY); op(lY, seg(t, 7.9, 8.3) * dimY);
         /* section and composite */
         sg.set(seg(t, 12.8, 13.4)); op(lsg, seg(t, 13.1, 13.5));
-        var hi = seg(t, 13.8, 14.2) * (1 - seg(t, 18.6, 19));
+        var hi = seg(t, 13.8, 14.2) * (1 - seg(t, 17.6, 18));
         yr.node.classList.toggle('a-acc-stroke', hi > 0.5); yr.node.classList.toggle('a-hl', hi > 0.5);
         yr.node.setAttribute('marker-end', mk(hi > 0.5 ? 'acc' : 'ink'));
         op(lFc, hi);
@@ -357,21 +356,21 @@
         op(sg.node, seg(t, 12.8, 13.4) * dimTop);
         /* the second strictification */
         op(SF.g, seg(t, 15.6, 16.2)); fl.set(seg(t, 15.9, 16.5)); fr.set(seg(t, 16.1, 16.7)); op(lfl, seg(t, 16.4, 16.8)); op(lfr, seg(t, 16.6, 17));
-        var cnd = seg(t, 17, 17.5);
-        op(SF.badge, cnd); op(T.badge, cnd); op(lcond, seg(t, 17.3, 17.8)); op(cond, seg(t, 17.2, 17.8));
+        /* if T has universes, everybody does */
+        op(T.badge, seg(t, 18.2, 18.7)); op(SC.badge, seg(t, 18.6, 19.1)); op(FR.badge, seg(t, 19, 19.5)); op(SF.badge, seg(t, 19.4, 19.9));
         /* to the last slide: the diagram lifts away as the localizations settle in */
-        var out = ease(seg(t, 19, 19.7));
+        var out = ease(seg(t, 21, 21.7));
         op(main, 1 - out);
         main.setAttribute('transform', 'translate(0,' + (-14 * out).toFixed(1) + ')');
-        var inn = ease(seg(t, 19.4, 20.2));
+        var inn = ease(seg(t, 21.4, 22.2));
         op(loc, inn);
         loc.setAttribute('transform', 'translate(0,' + (14 * (1 - inn)).toFixed(1) + ')');
-        li.set(seg(t, 20.2, 20.8)); lr.set(seg(t, 20.6, 21.2));
-        var shrink = ease(seg(t, 21.6, 23));
+        li.set(seg(t, 22.2, 22.8)); lr.set(seg(t, 22.6, 23.2));
+        var shrink = ease(seg(t, 23.6, 25));
         blobA.setAttribute('rx', lerp(62, 6, shrink)); blobA.setAttribute('ry', lerp(44, 6, shrink));
         blobB.setAttribute('rx', lerp(62, 6, shrink)); blobB.setAttribute('ry', lerp(44, 6, shrink));
         blobA.classList.toggle('is-point', shrink > 0.9); blobB.classList.toggle('is-point', shrink > 0.9);
-        op(star, seg(t, 22.6, 23.4));
+        op(star, seg(t, 24.6, 25.4));
       };
     }
   };
