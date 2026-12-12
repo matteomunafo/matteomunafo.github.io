@@ -24,10 +24,13 @@
     var t = el('text', { x: x, y: y, 'class': cls || 'a-math', 'text-anchor': anchor || 'middle' }, parent);
     var re = /\^_\{([^|}]*)\|([^}]*)\}|([_^])\{([^}]*)\}|\*([^*]*)\*|([^_^*]+|[_^*])/g, m, gap = 0;
     function script(txt, shift) {
-      var up = /^\*.*\*$/.test(txt);
       var sp = el('tspan', { 'baseline-shift': shift, 'font-size': '68%' }, t);
-      if (up) sp.setAttribute('class', 'a-up');
-      sp.textContent = up ? txt.slice(1, -1) : txt;
+      /* inside a script, words in *stars* are upright too */
+      txt.split(/(\*[^*]*\*)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\*.*\*$/.test(part)) { var u = el('tspan', { 'class': 'a-up' }, sp); u.textContent = part.slice(1, -1); }
+        else sp.appendChild(document.createTextNode(part));
+      });
       return sp;
     }
     function plain(txt, cls) {
@@ -185,10 +188,10 @@
   var UNIVERSE = {
     h: 300,
     scenes: [
-      { t0: 0, t1: 5, cap: 'A <b>universe</b> is a fibration <i>p</i>: <i>Ũ</i> ↠ <i>U</i>. Each point <i>u</i> of the base names a type: the fibre <i>Ũ<sub>u</sub></i> above it.' },
-      { t0: 5, t1: 12, cap: 'A fibration <i>E</i> ↠ <i>X</i> is <b>classified</b> by χ: <i>X</i> → <i>U</i> when it is the pullback of <i>p</i>. In a <i>strict</i> universe this square is a pullback on the nose, not only up to equivalence (Definition 1.15).' },
-      { t0: 12, t1: 19.5, cap: 'A path from <i>a</i> to <i>b</i> in <i>U</i> carries the fibre <i>Ũ<sub>a</sub></i> along to <i>Ũ<sub>b</sub></i>, and so gives an equivalence <i>Ũ<sub>a</sub></i> ≃ <i>Ũ<sub>b</sub></i>.' },
-      { t0: 19.5, t1: 27, cap: '<b>Univalence</b>: every equivalence arises this way, uniquely. Paths in <i>U</i> are equivalences of fibres; equivalently, Eq(<i>Ũ</i>) ↠ <i>U</i> × <i>U</i> is a path object for <i>U</i> (Definition 1.14).' }
+      { t0: 0, t1: 5, cap: 'A <b>universe</b> is a fibration <i>p</i>: Ũ ↠ U. Each point <i>u</i> of the base names a type: the fibre Ũ<sub><i>u</i></sub> above it.' },
+      { t0: 5, t1: 12, cap: 'A fibration <i>E</i> ↠ <i>X</i> is <b>classified</b> by χ: <i>X</i> → U when it is the pullback of <i>p</i>. In a <i>strict</i> universe this square is a pullback on the nose, not only up to equivalence (Definition 1.15).' },
+      { t0: 12, t1: 19.5, cap: 'A path from <i>a</i> to <i>b</i> in U carries the fibre Ũ<sub><i>a</i></sub> along to Ũ<sub><i>b</i></sub>, and so gives an equivalence Ũ<sub><i>a</i></sub> ≃ Ũ<sub><i>b</i></sub>.' },
+      { t0: 19.5, t1: 27, cap: '<b>Univalence</b>: every equivalence arises this way, uniquely. Paths in U are equivalences of fibres; equivalently, Eq(Ũ) ↠ U × U is a path object for U (Definition 1.14).' }
     ],
     build: function (svg) {
       var mk = markers(svg);
@@ -210,8 +213,8 @@
       var lft = el('path', { d: 'M' + ux(0) + ',' + yhi(0).toFixed(1) + ' L' + ux(0) + ',' + ylo(0).toFixed(1), 'class': 'a-curve' }, svg);
       var rgt = el('path', { d: 'M' + ux(1) + ',' + yhi(1).toFixed(1) + ' L' + ux(1) + ',' + ylo(1).toFixed(1), 'class': 'a-curve' }, svg);
       var base = el('path', { d: curve(yb, 0, 1), 'class': 'a-base' }, svg);
-      var lUt = label(svg, X0 - 14, 92, 'Ũ', 'a-math a-big', 'end');
-      var lU = label(svg, X0 - 14, YB + 8, 'U', 'a-math a-big', 'end');
+      var lUt = label(svg, X0 - 14, 92, '*Ũ*', 'a-math a-big', 'end');
+      var lU = label(svg, X0 - 14, YB + 8, '*U*', 'a-math a-big', 'end');
       var pArr = arrow(svg, 'M' + (X1 + 18) + ',150 L' + (X1 + 18) + ',236', mk, 'a-arrow', true);
       var lp = label(svg, X1 + 28, 200, 'p', 'a-math', 'start');
       /* fibres */
@@ -228,8 +231,8 @@
       /* pullback square on the left */
       var sq = el('g', null, svg);
       var Q = { E: [70, 92], Ut: [210, 92], X: [70, 222], U: [210, 222] };
-      label(sq, Q.E[0], Q.E[1] + 7, 'E'); label(sq, Q.Ut[0], Q.Ut[1] + 7, 'Ũ');
-      label(sq, Q.X[0], Q.X[1] + 7, 'X'); label(sq, Q.U[0], Q.U[1] + 7, 'U');
+      label(sq, Q.E[0], Q.E[1] + 7, 'E'); label(sq, Q.Ut[0], Q.Ut[1] + 7, '*Ũ*');
+      label(sq, Q.X[0], Q.X[1] + 7, 'X'); label(sq, Q.U[0], Q.U[1] + 7, '*U*');
       var sqA = [
         arrow(sq, 'M88,92 L186,92', mk, 'a-arrow'),
         arrow(sq, 'M70,110 L70,200', mk, 'a-arrow', true),
@@ -254,13 +257,13 @@
         var y1 = lerp(ylo(UA) - 6, yhi(UA) + 8, s), y2 = lerp(ylo(UB) - 6, yhi(UB) + 8, s);
         corr.push(el('path', { d: 'M' + (ux(UA) + 4) + ',' + y1.toFixed(1) + ' Q' + ((ux(UA) + ux(UB)) / 2).toFixed(1) + ',' + (Math.min(y1, y2) - 26 - 6 * k).toFixed(1) + ' ' + (ux(UB) - 4) + ',' + y2.toFixed(1), 'class': 'a-corr' }, svg));
       }
-      var lEq = label(svg, ux(0.48), 40, 'Ũ_{a}  ≃  Ũ_{b}', 'a-math a-acc-text');
+      var lEq = label(svg, ux(0.48), 40, '*Ũ*_{a}  ≃  *Ũ*_{b}', 'a-math a-acc-text');
       /* univalence: the path object on the left */
       var po = el('g', null, svg);
-      label(po, 70, 99, 'U'); label(po, 210, 99, '*Eq*(Ũ)'); label(po, 210, 229, 'U × U');
+      label(po, 70, 99, '*U*'); label(po, 210, 99, '*Eq(Ũ)*'); label(po, 210, 229, '*U × U*');
       var poA = [arrow(po, 'M88,92 L170,92', mk, 'a-arrow a-acc-stroke'), arrow(po, 'M84,108 L182,206', mk, 'a-arrow'), arrow(po, 'M210,110 L210,200', mk, 'a-arrow', true)];
       label(po, 129, 82, '∼', 'a-math a-acc-text'); label(po, 118, 172, 'Δ', 'a-math', 'end');
-      var formula = label(svg, ux(0.48), 40, '(a = b)  ≃  (Ũ_{a} ≃ Ũ_{b})', 'a-math a-big');
+      var formula = label(svg, ux(0.48), 40, '(a = b)  ≃  (*Ũ*_{a} ≃ *Ũ*_{b})', 'a-math a-big');
 
       return function (t) {
         /* scene 1: the universe is drawn */
@@ -301,12 +304,12 @@
      ========================================================= */
   var TOPOS = '𝒯<sub>∞</sub>';
   var B_H = 'Tribes<sub>Π,Σ,id</sub>(' + TOPOS + ')';
-  var A_H = 'Tribes<span class="ss"><span>𝒰≥<i>k</i></span><span>Π,Σ,id</span></span>(' + TOPOS + ')';
+  var A_H = 'Tribes<span class="ss"><span>U≥<i>k</i></span><span>Π,Σ,id</span></span>(' + TOPOS + ')';
   var SPAN = {
     h: 320,
     speed: 2, /* the proof plays faster than the universe sketch */
     scenes: [
-      { t0: 0, t1: 7, cap: 'Fix an ∞-topos ' + TOPOS + ', with a universe <i>Ũ</i> ↠ 𝒰 classifying its λ-compact objects. Around it lies the space of Π-tribes that strictify it, ' + B_H + '. Some of them also strictify the universe: they carry a strict univalent universe, and form ' + A_H + '.' },
+      { t0: 0, t1: 7, cap: 'Fix an ∞-topos ' + TOPOS + ', with a universe Ũ ↠ U classifying its λ-compact objects. Around it lies the space of Π-tribes that strictify it, ' + B_H + '. Some of them also strictify the universe: they carry a strict univalent universe, and form ' + A_H + '.' },
       { t0: 7, t1: 9.2, cap: 'Start from any presentation of the ∞-topos ' + TOPOS + ': a Π-tribe <i>T</i>, an object of ' + B_H + '.' },
       { t0: 9.2, t1: 11.6, cap: 'Take its semicubical frames: sc Fr(<i>T</i>) → <i>T</i> is a DK-equivalence.' },
       { t0: 11.6, t1: 14.2, cap: 'Then the frames of those: Fr(sc Fr(<i>T</i>)) is both semicubical and semisimplicial (Remark 4.2), and evaluation is again a DK-equivalence (Theorem 1.5).' },
@@ -314,7 +317,7 @@
       { t0: 16.8, t1: 19.6, cap: 'Cherradi’s strictification of ょ (Theorem 1.9) gives a span Fr(sc Fr(<i>T</i>)) ← <i>S</i><sub>ょ</sub> → <i>R</i>(<i>T</i>) of DK-equivalences.' },
       { t0: 19.6, t1: 22.4, cap: 'Since Fr(sc Fr(<i>T</i>)) is semicubical, the left leg has a section σ of tribes. Composing with the right leg gives <i>F</i> = <i>t</i> ∘ σ.' },
       { t0: 22.4, t1: 25, cap: 'Strictify again, now <i>F</i> (Theorem 1.9): a span Fr(sc Fr(<i>T</i>)) ← <i>S<sub>F</sub></i> → <i>R</i>(<i>T</i>) of DK-equivalences.' },
-      { t0: 25, t1: 28, cap: 'If <i>T</i> has 𝒰<sub>≥<i>k</i></sub>-universes, so do all the categories in the diagram, and all the arrows preserve them.' },
+      { t0: 25, t1: 28, cap: 'If <i>T</i> has U<sub>≥<i>k</i></sub>-universes, so do all the categories in the diagram, and all the arrows preserve them.' },
       { t0: 28, t1: 32, cap: 'Every choice is functorial in <i>T</i>, so the spans assemble into natural transformations id ⇐ <i>S</i> ⇒ <i>R</i>(−) in Fun(' + B_H + ', ' + B_H + '), which are DK-equivalences at every <i>T</i>. The functor <i>R</i>(−) lands in ' + A_H + ' and restricts to it, giving <i>i</i>: ' + A_H + ' ⇄ ' + B_H + ' : <i>R</i>(−).' },
       { t0: 32, t1: 38, cap: 'On localizations, <i>Li</i>: <i>L</i> ' + A_H + ' ⇄ <i>L</i> ' + B_H + ' : <i>LR</i>(−) are inverse equivalences. As <i>L</i> ' + B_H + ' ≃ ∗, the space of presentations with universes is contractible (Theorem 4.3).' }
     ],
@@ -343,8 +346,8 @@
       var topos = el('ellipse', { cx: CX, cy: CY, rx: BX, ry: BY, 'class': 'a-region' }, intro);
       var lTop = label(intro, CX - 30, CY + 10, '𝒯_{∞}', 'a-math a-big');
       var uni = el('g', null, intro);
-      label(uni, CX + 36, CY - 14, 'Ũ', 'a-math');
-      label(uni, CX + 36, CY + 38, '𝒰', 'a-math');
+      label(uni, CX + 36, CY - 14, '*Ũ*', 'a-math');
+      label(uni, CX + 36, CY + 38, '*U*', 'a-math');
       var uArr = arrow(uni, 'M' + (CX + 36) + ',' + (CY - 6) + ' L' + (CX + 36) + ',' + (CY + 20), mk, 'a-arrow', true);
       var lSpace = label(intro, CX, 22, 'Π-tribes presenting 𝒯_{∞}', 'a-math a-small');
       function drawIntro(t) {
@@ -397,7 +400,7 @@
 
       /* the span of natural transformations */
       var nat = el('g', null, svg);
-      var B_S = '*Tribes*_{*Π,Σ,id*}(𝒯_{∞})', A_S = '*Tribes*^_{𝒰≥k|*Π,Σ,id*}(𝒯_{∞})';
+      var B_S = '*Tribes*_{*Π,Σ,id*}(𝒯_{∞})', A_S = '*Tribes*^_{*U*≥k|*Π,Σ,id*}(𝒯_{∞})';
       function dbl(x1, y1, x2, y2) {
         var dx = x2 - x1, dy = y2 - y1, L = Math.sqrt(dx * dx + dy * dy), ux = dx / L, uy = dy / L, nx = -uy * 2.4, ny = ux * 2.4;
         var g = el('g', null, nat), ex = x2 - ux * 4, ey = y2 - uy * 4;

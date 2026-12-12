@@ -1,0 +1,77 @@
+/* =========================================================
+   Type: Instrument Serif for display, Source Serif 4 for reading,
+   Inter for small labels. Loaded last, so it sets the type everywhere.
+   ========================================================= */
+:root {
+  --ed-display: "Instrument Serif", Georgia, serif;
+  --ed-label: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* display: the name, page titles, the year in the margin, the phone menu */
+.logo a,
+.post-content h1.ed-name,
+.page-header h1,
+.post-header .post-title,
+.post-content .ed-year,
+.menu-open .header #menu li a span {
+  font-family: var(--ed-display);
+  font-weight: 400;
+  font-synthesis: none;
+}
+.logo a { font-size: 1.5rem; letter-spacing: 0; }
+.post-content h1.ed-name { font-size: clamp(3rem, 6.6vw, 5.6rem); line-height: 0.95; letter-spacing: -0.012em; }
+.page-header h1,
+.post-header .post-title,
+.main:has(.ed-pubs) .page-header h1 { font-size: clamp(2.8rem, 5.6vw, 4.4rem); line-height: 1; letter-spacing: -0.01em; }
+.post-content .ed-year { font-size: 2.5rem; }
+.menu-open .header #menu li a span { font-size: 2.35rem; }
+
+/* labels: small upright sans capitals, tracked out */
+.post-content h2.ed-section,
+.post-content .ed-kicker,
+.post-content a.ed-go,
+.post-content .ed-ab,
+.post-content h2.label,
+.post-content .sub-label,
+.post-content .talk-links a,
+.post-content p.cv-download a,
+.post-content .featured-links a,
+.post-content .quick-links a,
+.anim-ctrl .anim-play,
+.menu-toggle {
+  font-family: var(--ed-label);
+  font-variant: normal;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  line-height: 1.6;
+}
+.post-content h2.ed-section,
+.post-content .ed-kicker,
+.post-content h2.label { font-weight: 600; }
+.post-content a.ed-go { font-size: 0.72rem; }
+.anim-ctrl .anim-play { font-size: 0.72rem; letter-spacing: 0.15em; }
+.anim-count { font-family: var(--ed-label); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.06em; }
+.menu-toggle { font-size: 0.74rem; letter-spacing: 0.15em; }
+
+/* dates: the same sans, slightly larger, figures aligned */
+.post-content ol.ed-list .ed-date,
+.news-date,
+.talk-date {
+  font-family: var(--ed-label);
+  font-variant: normal;
+  font-variant-numeric: tabular-nums lining-nums;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.talk-date { line-height: 2.1; }
+.post-content ol.ed-list .ed-date { margin-top: 0.3rem; }
+
+@media (max-width: 600px) {
+  .logo a { font-size: 1.32rem; }
+  .post-content h1.ed-name { font-size: 3rem; }
+  .page-header h1, .post-header .post-title { font-size: 2.7rem; }
+}

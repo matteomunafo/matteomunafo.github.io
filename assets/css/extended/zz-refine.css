@@ -73,7 +73,7 @@ body { font-feature-settings: "onum" 1, "liga" 1, "kern" 1; }
 /* Your name in a classic display serif (home heading and header) */
 .intro h1,
 .logo a {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: "Instrument Serif", Georgia, serif;
   font-weight: 600;
   letter-spacing: 0.005em;
 }
