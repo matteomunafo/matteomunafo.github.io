@@ -1,3 +1,7 @@
+---
+description: "Matteo Francesco Munafò, mathematician: higher category theory and its applications to algebraic geometry, higher topoi and homotopy type theory."
+---
+
 <div class="ed ed-home">
 <header class="ed-hero">
 <figure class="ed-portrait"><img src="/images/profile.jpg" width="1200" height="1200" alt="Matteo Francesco Munafò, crouching on a paved square, writing in chalk on the ground."></figure>
@@ -5,7 +9,7 @@
 <p class="ed-kicker">Mathematics · Milan · Regensburg</p>
 <h1 class="ed-name">Matteo Francesco Munafò</h1>
 <p class="ed-lede">I work on higher category theory and its applications to algebraic geometry. At the moment I study the internal semantics of ∞-topoi and their relation with homotopy type theory.</p>
-<p class="ed-status"><span class="dot" aria-hidden="true"></span>ALGANT Master, 110 cum laude. Looking for a PhD position.</p>
+<p class="ed-status"><span class="dot" aria-hidden="true"></span>Looking for a PhD position</p>
 </div>
 </header>
 <section class="ed-feature">
