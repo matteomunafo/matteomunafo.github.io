@@ -108,7 +108,30 @@
       d.addEventListener('click', function () { go(i); });
       ctrl.appendChild(d); return d;
     });
+    /* on phones the dots give way to a stepper with large tap areas */
+    var step = document.createElement('div'); step.className = 'anim-step';
+    var prev = document.createElement('button'); prev.type = 'button'; prev.className = 'anim-prev'; prev.setAttribute('aria-label', 'Previous step'); prev.textContent = '‹';
+    var count = document.createElement('span'); count.className = 'anim-count'; count.setAttribute('aria-live', 'polite');
+    var next = document.createElement('button'); next.type = 'button'; next.className = 'anim-next'; next.setAttribute('aria-label', 'Next step'); next.textContent = '›';
+    step.appendChild(prev); step.appendChild(count); step.appendChild(next); ctrl.appendChild(step);
+    prev.addEventListener('click', function () { go(Math.max(0, cur - 1)); });
+    next.addEventListener('click', function () { go(Math.min(scenes.length - 1, cur + 1)); });
     fig.insertBefore(ctrl, cap);
+    /* swipe sideways on the figure to change step; vertical scrolling is untouched */
+    var sx = null, sy = null;
+    stage.addEventListener('touchstart', function (e) { var q = e.touches[0]; sx = q.clientX; sy = q.clientY; }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (sx === null) return;
+      var q = e.changedTouches[0], dx = q.clientX - sx, dy = q.clientY - sy; sx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) go(Math.max(0, Math.min(scenes.length - 1, cur + (dx < 0 ? 1 : -1))));
+    }, { passive: true });
+    /* reserve the height of the longest caption, so the page does not jump */
+    function fitCaption() {
+      cap.style.minHeight = '';
+      var keep = cap.innerHTML, h = 0;
+      scenes.forEach(function (s) { cap.innerHTML = s.cap; h = Math.max(h, cap.offsetHeight); });
+      cap.innerHTML = keep; cap.style.minHeight = h + 'px';
+    }
 
     var t = 0, playing = !REDUCE, visible = false, last = null, hold = 0, cur = -1;
     function sceneAt(x) { for (var i = scenes.length - 1; i >= 0; i--) if (x >= scenes[i].t0) return i; return 0; }
@@ -120,6 +143,8 @@
         cap.innerHTML = scenes[k].cap;
         cap.classList.remove('is-new'); void cap.offsetWidth; cap.classList.add('is-new');
         dots.forEach(function (d, i) { d.classList.toggle('is-on', i === k); });
+        count.textContent = (k + 1) + ' / ' + scenes.length;
+        prev.disabled = k === 0; next.disabled = k === scenes.length - 1;
       }
       btn.textContent = playing ? 'Pause' : (t >= T ? 'Replay' : 'Play');
       btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
@@ -147,6 +172,10 @@
     } else visible = true;
     if (REDUCE) t = scenes[0].t1 - 0.001;
     render();
+    fitCaption();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCaption);
+    var rw = null;
+    window.addEventListener('resize', function () { clearTimeout(rw); rw = setTimeout(fitCaption, 150); });
     requestAnimationFrame(frame);
   }
 

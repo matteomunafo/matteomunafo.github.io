@@ -112,3 +112,21 @@ body.dark .anim-svg .a-fib, body.dark .anim-svg .a-base {
 /* stacked super- and subscripts in captions */
 .anim-cap .ss { display: inline-block; vertical-align: -0.5em; font-size: 68%; line-height: 1.02; margin: -0.6em 0 -0.4em 1px; }
 .anim-cap .ss > span { display: block; }
+
+/* the stepper: hidden on wide screens, where the dots do the job */
+.anim-step { display: none; align-items: center; margin-left: auto; }
+.anim-step button { width: 44px; height: 44px; font-size: 1.7rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+.anim-step button:disabled { opacity: .3; cursor: default; }
+.anim-count { min-width: 4.2em; text-align: center; font-variant-numeric: tabular-nums; font-size: 0.95rem; color: var(--secondary); }
+.anim-stage { touch-action: pan-y; }
+@media (max-width: 600px) {
+  .anim-dot { display: none; }
+  .anim-step { display: flex; }
+  .anim-ctrl { margin-top: 0.3rem; }
+  .post-content .anim-play { min-height: 44px; }
+  /* the figure uses the whole width of the screen */
+  .post-content figure.anim { margin-left: calc(-1 * var(--gap, 18px)); margin-right: calc(-1 * var(--gap, 18px)); padding: 0.7rem 0.9rem 0.5rem; }
+  .post-content figure.anim .anim-stage { margin: 0 -0.6rem; }
+  /* larger indices, so Tribes with its sub- and superscripts stays legible */
+  .anim-svg tspan[font-size] { font-size: 80%; }
+}

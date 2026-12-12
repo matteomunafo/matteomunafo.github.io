@@ -43,4 +43,36 @@
   });
 })();
 </script>
+<script>
+/* Phones: a one-line header with a Menu button; it hides while scrolling down */
+(function () {
+  var header = document.querySelector('.header'), nav = document.querySelector('.header-nav'), menu = document.getElementById('menu');
+  if (!header || !nav || !menu) return;
+  var root = document.documentElement;
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'menu-toggle';
+  btn.setAttribute('aria-controls', 'menu'); btn.setAttribute('aria-expanded', 'false');
+  btn.textContent = 'Menu';
+  nav.appendChild(btn);
+  function setOpen(open) {
+    root.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? 'Close' : 'Menu';
+    if (open) header.classList.remove('is-hidden');
+  }
+  btn.addEventListener('click', function () { setOpen(!root.classList.contains('menu-open')); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  var phone = window.matchMedia('(max-width: 600px)');
+  phone.addEventListener && phone.addEventListener('change', function () { if (!phone.matches) setOpen(false); });
+  var lastY = window.scrollY;
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY;
+    if (!phone.matches || root.classList.contains('menu-open')) { lastY = y; return; }
+    if (y > lastY + 6 && y > 120) header.classList.add('is-hidden');
+    else if (y < lastY - 6 || y < 60) header.classList.remove('is-hidden');
+    lastY = y;
+  }, { passive: true });
+})();
+</script>
 <script src="{{ "js/anims.js" | relURL }}" defer></script>
