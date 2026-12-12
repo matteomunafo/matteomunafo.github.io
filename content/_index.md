@@ -1,72 +1,43 @@
-<header class="intro">
-  <img class="intro-photo" src="/images/profile.jpg" alt="Portrait of Matteo Francesco Munafò">
-  <div class="intro-text">
-    <h1>Matteo Francesco Munafò</h1>
-    <p class="intro-role">ALGANT Master in Mathematics<br>Milan · Regensburg</p>
-    <p class="intro-status"><span class="dot"></span><span>Looking for a PhD position in mathematics</span></p>
-  </div>
+<div class="ed ed-home">
+<header class="ed-hero">
+<figure class="ed-portrait"><img src="/images/profile.jpg" width="1200" height="1200" alt="Matteo Francesco Munafò, crouching on a paved square, writing in chalk on the ground."></figure>
+<div class="ed-hero-text">
+<p class="ed-kicker">Mathematics · Milan · Regensburg</p>
+<h1 class="ed-name">Matteo Francesco Munafò</h1>
+<p class="ed-lede">I work on higher category theory and its applications to algebraic geometry. At the moment I study the internal semantics of ∞-topoi and their relation with homotopy type theory.</p>
+<p class="ed-status"><span class="dot" aria-hidden="true"></span>ALGANT Master, 110 cum laude. Looking for a PhD position.</p>
+</div>
 </header>
-
-<p class="lede">
-  I work on <strong>higher category theory</strong> and its applications to
-  <strong>algebraic geometry</strong>. I am looking for a PhD position in
-  <strong>higher category theory</strong> and related topics.
-</p>
-
-<nav class="quick-links">
-  <a href="/research/">Research</a>
-  <a href="/publications/">Publications</a>
-  <a href="/cv/">CV</a>
-  <a href="/seminars/#all-talks">Talks</a>
-  <a href="mailto:matteo.munafo02@gmail.com">Email</a>
-</nav>
-
-<section class="block news">
-  <h2 class="label">News</h2>
-  <ul class="news-list">
-    <li><span class="news-date">2026</span>
-      <span class="news-text">New manuscript, work in progress: <a href="/publications/tribes-universes-contractible.pdf"><em>Tribes with universes presenting an ∞-topos form a contractible space</em></a>.</span></li>
-    <li><span class="news-date">Oct 2026</span>
-      <span class="news-text">Presented my thesis and further developments at the Windberg Retreat of the Regensburg higher category theory group.</span></li>
-    <li><span class="news-date">Sep 2026</span>
-      <span class="news-text">Graduated from the ALGANT Master (Milan · Regensburg) with 110 cum laude; thesis supervised by Prof. Denis-Charles Cisinski.</span></li>
-  </ul>
+<section class="ed-feature">
+<h2 class="ed-section"><span>Current work</span></h2>
+<div class="ed-row">
+<div class="ed-side"><p class="ed-meta">Manuscript, 2026<br>work in progress</p></div>
+<div class="ed-body">
+<p class="ed-title">Tribes with universes presenting an ∞&#8209;topos form a contractible space</p>
+<p>For a fixed Grothendieck ∞-topos, I consider the Π-tribes that present it and carry strict univalent universes, and show that the localization of the category of such presentations at its DK-equivalences is contractible. Along the way I construct explicit strict univalent universes for semisimplicial frames and for the path tribe. This extends my master's thesis from Cisinski model categories to Π-tribes.</p>
+<p class="ed-links"><a class="ed-go" href="/publications/tribes-universes-contractible.pdf">Read the draft</a><a class="ed-go" href="/publications/">All publications</a></p>
+</div>
+</div>
+<div class="ed-wide">
+{{< anim "span" "The last proof of the manuscript, as an animated sketch." >}}
+</div>
 </section>
-
-<section class="block">
-  <h2 class="label">Research interests</h2>
-  <ul class="tags">
-    <li>Higher category theory</li>
-    <li>∞-topoi</li>
-    <li>Internal semantics of higher topoi</li>
-    <li>Homotopy type theory</li>
-    <li>Univalent universes</li>
-    <li>Derived algebraic geometry</li>
-  </ul>
+<section>
+<h2 class="ed-section"><span>News</span></h2>
+<ol class="ed-list">
+<li><span class="ed-side ed-date">2026</span><span class="ed-body">New manuscript, work in progress: <a href="/publications/tribes-universes-contractible.pdf"><em>Tribes with universes presenting an ∞-topos form a contractible space</em></a>.</span></li>
+<li><span class="ed-side ed-date">October 2026</span><span class="ed-body">Presented my thesis and further developments at the Windberg Retreat of the Regensburg higher category theory group.</span></li>
+<li><span class="ed-side ed-date">September 2026</span><span class="ed-body">Graduated from the ALGANT Master (Milan · Regensburg) with 110 cum laude; thesis supervised by Prof. Denis-Charles Cisinski.</span></li>
+</ol>
 </section>
-
-<section class="block">
-  <h2 class="label">Now</h2>
-  <p class="now-title">Internal semantics of higher topoi and homotopy type theory.</p>
-  <p>
-    I am studying the internal semantics of ∞-topoi and their relationship with
-    homotopy type theory, building on my thesis on univalent universes.
-  </p>
+<section>
+<h2 class="ed-section"><span>Elsewhere</span></h2>
+<div class="ed-row">
+<div class="ed-side"><p class="ed-meta">Contact</p></div>
+<div class="ed-body">
+<p class="ed-mail"><a href="mailto:matteo.munafo02@gmail.com">matteo.munafo02@gmail.com</a></p>
+<p class="ed-links"><a class="ed-go" href="/research/">Research</a><a class="ed-go" href="/seminars/#all-talks">Talks</a><a class="ed-go" href="/cv/">CV</a></p>
+</div>
+</div>
 </section>
-
-<section class="block featured">
-  <h2 class="label">Current work · in progress</h2>
-  <p class="featured-title">Tribes with universes presenting an ∞-topos form a contractible space</p>
-  <p>
-    For a fixed Grothendieck ∞-topos, I consider the Π-tribes that present it and carry
-    strict univalent universes, and show that the localization of the category of such
-    presentations at its DK equivalences is contractible. Along the way I construct explicit strict univalent
-    universes for semisimplicial frames and for the path tribe. This extends my master's
-    thesis from Cisinski model categories to Π-tribes.
-  </p>
-  {{< anim "span" "The last proof of the manuscript, as an animated sketch." >}}
-  <p class="featured-links">
-    <a href="/publications/tribes-universes-contractible.pdf">PDF (draft)</a>
-    <a href="/publications/">Publications</a>
-  </p>
-</section>
+</div>

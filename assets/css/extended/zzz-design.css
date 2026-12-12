@@ -1,0 +1,235 @@
+/* =========================================================
+   Editorial layout: a margin column for dates, labels and links,
+   and a text column. Used by the pages wrapped in <div class="ed">.
+   ========================================================= */
+:root {
+  --ed-side: 196px;
+  --ed-gutter: 3rem;
+  --ed-width: 1060px;
+  --ed-display: "Cormorant Garamond", Georgia, serif;
+}
+
+/* the page grows wider only where the editorial layout is used */
+.main:has(.ed) { max-width: calc(var(--ed-width) + var(--gap) * 2); }
+.ed { font-variant-numeric: oldstyle-nums proportional-nums; }
+
+/* the two columns */
+.ed-row,
+.ed-hero,
+.ed-list > li,
+.post-content h2.ed-section {
+  display: grid;
+  grid-template-columns: var(--ed-side) minmax(0, 1fr);
+  column-gap: var(--ed-gutter);
+}
+.ed-side { grid-column: 1; }
+.ed-body { grid-column: 2; max-width: 40rem; }
+
+/* section heads: a label in the margin, then a hairline arrow */
+.post-content h2.ed-section {
+  align-items: center;
+  margin: 4.2rem 0 1.6rem;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 600;
+  font-variant: all-small-caps;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+.post-content h2.ed-section::after {
+  content: "";
+  grid-column: 2;
+  height: 9px;
+  background: var(--secondary);
+  opacity: 0.45;
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 9'%3E%3Cpath d='M1 1 L7 4.5 L1 8' fill='none' stroke='black' stroke-width='1.1'/%3E%3C/svg%3E") right center / 8px 9px no-repeat,
+    linear-gradient(#000, #000) left center / calc(100% - 2px) 1px no-repeat;
+          mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 9'%3E%3Cpath d='M1 1 L7 4.5 L1 8' fill='none' stroke='black' stroke-width='1.1'/%3E%3C/svg%3E") right center / 8px 9px no-repeat,
+    linear-gradient(#000, #000) left center / calc(100% - 2px) 1px no-repeat;
+}
+.post-content h2.ed-section a.anchor,
+.post-content h2.ed-section .anchor { display: none; }
+
+/* margin notes */
+.post-content .ed-meta,
+.post-content .ed-date {
+  margin: 0.25rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  font-style: italic;
+  color: var(--secondary);
+}
+.post-content .ed-year {
+  margin: 0;
+  font-family: var(--ed-display);
+  font-size: 2.2rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent);
+}
+
+/* links that point somewhere: small caps, with an arrow on hover */
+.post-content .ed-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.8rem; margin: 1.1rem 0 0; }
+.post-content .ed-links-v { flex-direction: column; gap: 0.35rem; margin-top: 0.9rem; }
+.post-content a.ed-go {
+  font-variant: all-small-caps;
+  letter-spacing: 0.07em;
+  font-size: 1.05rem;
+  text-decoration: none;
+  box-shadow: none;
+  background: none;
+}
+.post-content a.ed-go::after {
+  content: "→";
+  display: inline-block;
+  margin-left: 0.35em;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity .2s ease, transform .2s ease;
+  font-variant: normal;
+}
+.post-content a.ed-go:hover::after,
+.post-content a.ed-go:focus-visible::after { opacity: 1; transform: none; }
+
+/* ---------- home: the title page ---------- */
+.ed-hero { align-items: end; margin: 1.2rem 0 0; }
+.post-content .ed-portrait { grid-column: 1; margin: 0; }
+.post-content .ed-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 52% 60%;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: 0 0 0 1px var(--border);
+}
+.ed-hero-text { grid-column: 2; padding-bottom: 0.2rem; }
+.post-content .ed-kicker {
+  margin: 0 0 0.9rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  font-variant: all-small-caps;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+.post-content h1.ed-name {
+  margin: 0;
+  font-family: var(--ed-display);
+  font-weight: 600;
+  font-size: clamp(2.7rem, 5.6vw, 4.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.012em;
+  color: var(--primary);
+}
+.post-content .ed-lede {
+  max-width: 34rem;
+  margin: 1.4rem 0 0;
+  font-size: 1.26rem;
+  line-height: 1.5;
+  color: var(--primary);
+}
+.post-content .ed-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: 1.1rem 0 0;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--secondary);
+}
+.ed-status .dot {
+  width: 7px; height: 7px; flex: none; margin-top: 0.55em;
+  border-radius: 50%;
+  background: #3f9b5b;
+  box-shadow: 0 0 0 3px rgba(63, 155, 91, .16);
+}
+
+/* the current work, with the animation wider than the text */
+.post-content .ed-title {
+  margin: 0 0 0.8rem;
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  color: var(--primary);
+}
+.ed-wide { margin-top: 2.2rem; }
+.post-content .ed-wide figure.anim { margin: 0; }
+.post-content .ed-wide .anim-stage { max-width: 860px; margin: 0 auto; }
+
+/* news and other lists: date in the margin */
+.post-content ol.ed-list { list-style: none; margin: 0; padding: 0; }
+.post-content ol.ed-list > li {
+  margin: 0;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.post-content ol.ed-list > li:last-child { border-bottom: 1px solid var(--border); }
+.post-content ol.ed-list .ed-date { margin: 0.1rem 0 0; font-style: normal; font-variant: all-small-caps; letter-spacing: 0.08em; font-size: 0.98rem; }
+.post-content .ed-mail { margin: 0; font-size: 1.15rem; }
+
+/* ---------- publications ---------- */
+.main:has(.ed-pubs) .page-header h1 {
+  font-family: var(--ed-display);
+  font-weight: 600;
+  font-size: clamp(2.6rem, 5vw, 3.8rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.ed-pubs .ed-section:first-child { margin-top: 1.6rem; }
+.ed-entry + .ed-entry { margin-top: 2.6rem; }
+.post-content .ed-entry .ed-title { font-size: 1.42rem; margin-top: 0.1rem; }
+.post-content .ed-abstract { margin: 0; line-height: 1.65; }
+.post-content .ed-ab {
+  margin-right: 0.45em;
+  font-weight: 600;
+  font-variant: all-small-caps;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+/* ---------- colophon ---------- */
+.footer.ed-colophon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem 0.6rem;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--secondary);
+}
+.footer.ed-colophon .ed-sep { opacity: .6; }
+
+/* ---------- one column on narrow screens ---------- */
+@media (max-width: 760px) {
+  .ed-row,
+  .ed-hero,
+  .ed-list > li,
+  .post-content h2.ed-section { grid-template-columns: minmax(0, 1fr); }
+  .ed-side, .ed-body, .ed-hero-text, .post-content .ed-portrait { grid-column: 1; }
+  .post-content h2.ed-section { margin: 3rem 0 1.1rem; gap: 0.5rem; }
+  .post-content h2.ed-section::after { grid-column: 1; }
+  .post-content .ed-portrait img { aspect-ratio: 3 / 2; object-position: 50% 48%; }
+  .ed-hero-text { margin-top: 1.4rem; }
+  .post-content h1.ed-name { font-size: 2.55rem; }
+  .post-content .ed-lede { font-size: 1.12rem; }
+  .post-content .ed-side .ed-meta { margin-bottom: 0.4rem; }
+  .post-content ol.ed-list > li { row-gap: 0.15rem; }
+  .post-content .ed-year { font-size: 1.7rem; display: inline; margin-right: 0.6rem; }
+  .post-content .ed-links-v { flex-direction: row; gap: 0.4rem 1.6rem; margin: 0.5rem 0 0.9rem; }
+  .footer.ed-colophon .ed-sep { display: none; }
+  .footer.ed-colophon { flex-direction: column; align-items: center; }
+}
+
+/* keep the caption and the controls of the wide animation at a readable measure */
+.post-content .ed-wide .anim-ctrl,
+.post-content .ed-wide .anim-cap { max-width: 860px; margin-left: auto; margin-right: auto; }
