@@ -313,7 +313,7 @@
       { t0: 7, t1: 9.2, cap: 'Start from any presentation of the ∞-topos ' + TOPOS + ': a Π-tribe <i>T</i>, an object of ' + B_H + '.' },
       { t0: 9.2, t1: 11.6, cap: 'Take its semicubical frames: sc Fr(<i>T</i>) → <i>T</i> is a DK-equivalence.' },
       { t0: 11.6, t1: 14.2, cap: 'Then the frames of those: Fr(sc Fr(<i>T</i>)) is both semicubical and semisimplicial (Remark 4.2), and evaluation is again a DK-equivalence (Theorem 1.5).' },
-      { t0: 14.2, t1: 16.8, cap: 'Its presheaf model <i>R</i>(<i>T</i>) := <i>R</i>(Fr(sc Fr(<i>T</i>))) has strict univalent universes (Proposition 3.15), and ょ reaches it (Remark 3.13).' },
+      { t0: 14.2, t1: 16.8, cap: 'Its presheaf presentation <i>R</i>(<i>T</i>) (Construction 3.9, with <i>T</i> replaced by sc Fr(<i>T</i>)) has strict univalent universes (Proposition 3.15), and ょ: Fr(sc Fr(<i>T</i>)) → <i>R</i>(<i>T</i>) reaches it (Remark 3.13).' },
       { t0: 16.8, t1: 19.6, cap: 'Cherradi’s strictification of ょ (Theorem 1.9) gives a span Fr(sc Fr(<i>T</i>)) ← <i>S</i><sub>ょ</sub> → <i>R</i>(<i>T</i>) of DK-equivalences.' },
       { t0: 19.6, t1: 22.4, cap: 'Since Fr(sc Fr(<i>T</i>)) is semicubical, the left leg has a section σ of tribes. Composing with the right leg gives <i>F</i> = <i>t</i> ∘ σ.' },
       { t0: 22.4, t1: 25, cap: 'Strictify again, now <i>F</i> (Theorem 1.9): a span Fr(sc Fr(<i>T</i>)) ← <i>S<sub>F</sub></i> → <i>R</i>(<i>T</i>) of DK-equivalences.' },

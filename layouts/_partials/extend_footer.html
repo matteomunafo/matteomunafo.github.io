@@ -75,4 +75,4 @@
   }, { passive: true });
 })();
 </script>
-<script src="{{ "js/anims.js" | relURL }}" defer></script>
+<script src="{{ "js/anims.js" | relURL }}?v={{ readFile "static/js/anims.js" | md5 | truncate 10 "" }}" defer></script>
