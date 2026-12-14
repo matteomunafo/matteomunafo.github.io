@@ -300,7 +300,7 @@
     }
   };
   /* =========================================================
-     2. The proof of the comparison theorem (Theorem 4.3)
+     2. The proof of the comparison theorem (Theorem 4.4)
      ========================================================= */
   var TOPOS = '𝒯<sub>∞</sub>';
   var B_H = 'Tribes<sub>Π,Σ,id</sub>(' + TOPOS + ')';
@@ -311,15 +311,12 @@
     scenes: [
       { t0: 0, t1: 7, cap: 'Fix an ∞-topos ' + TOPOS + ', with a universe Ũ ↠ U classifying its λ-compact objects. Around it lies the space of Π-tribes that strictify it, ' + B_H + '. Some of them also strictify the universe: they carry a strict univalent universe, and form ' + A_H + '.' },
       { t0: 7, t1: 9.2, cap: 'Start from any presentation of the ∞-topos ' + TOPOS + ': a Π-tribe <i>T</i>, an object of ' + B_H + '.' },
-      { t0: 9.2, t1: 11.6, cap: 'Take its semicubical frames: sc Fr(<i>T</i>) → <i>T</i> is a DK-equivalence.' },
-      { t0: 11.6, t1: 14.2, cap: 'Then the frames of those: Fr(sc Fr(<i>T</i>)) is both semicubical and semisimplicial (Remark 4.2), and evaluation is again a DK-equivalence (Theorem 1.5).' },
-      { t0: 14.2, t1: 16.8, cap: 'Its presheaf presentation <i>R</i>(<i>T</i>) (Construction 3.9, with <i>T</i> replaced by sc Fr(<i>T</i>)) has strict univalent universes (Proposition 3.15), and ょ: Fr(sc Fr(<i>T</i>)) → <i>R</i>(<i>T</i>) reaches it (Remark 3.13).' },
-      { t0: 16.8, t1: 19.6, cap: 'Cherradi’s strictification of ょ (Theorem 1.9) gives a span Fr(sc Fr(<i>T</i>)) ← <i>S</i><sub>ょ</sub> → <i>R</i>(<i>T</i>) of DK-equivalences.' },
-      { t0: 19.6, t1: 22.4, cap: 'Since Fr(sc Fr(<i>T</i>)) is semicubical, the left leg has a section σ of tribes. Composing with the right leg gives <i>F</i> = <i>t</i> ∘ σ.' },
-      { t0: 22.4, t1: 25, cap: 'Strictify again, now <i>F</i> (Theorem 1.9): a span Fr(sc Fr(<i>T</i>)) ← <i>S<sub>F</sub></i> → <i>R</i>(<i>T</i>) of DK-equivalences.' },
-      { t0: 25, t1: 28, cap: 'If <i>T</i> has U<sub>≥<i>k</i></sub>-universes, so do all the categories in the diagram, and all the arrows preserve them.' },
-      { t0: 28, t1: 32, cap: 'Every choice is functorial in <i>T</i>, so the spans assemble into natural transformations id ⇐ <i>S</i> ⇒ <i>R</i>(−) in Fun(' + B_H + ', ' + B_H + '), which are DK-equivalences at every <i>T</i>. The functor <i>R</i>(−) lands in ' + A_H + ' and restricts to it, giving <i>i</i>: ' + A_H + ' ⇄ ' + B_H + ' : <i>R</i>(−).' },
-      { t0: 32, t1: 38, cap: 'On localizations, <i>Li</i>: <i>L</i> ' + A_H + ' ⇄ <i>L</i> ' + B_H + ' : <i>LR</i>(−) are inverse equivalences. As <i>L</i> ' + B_H + ' ≃ ∗, the space of presentations with universes is contractible (Theorem 4.3).' }
+      { t0: 9.2, t1: 11.8, cap: 'Take its semisimplicial frames: evaluation at [0], ev<sub>0</sub>: Fr(<i>T</i>) → <i>T</i>, is a DK-equivalence (Theorem 1.5).' },
+      { t0: 11.8, t1: 14.4, cap: 'Its presheaf presentation <i>R</i>(<i>T</i>) (Construction 3.9) has strict univalent universes (Proposition 3.15), and ょ: Fr(<i>T</i>) → <i>R</i>(<i>T</i>) reaches it (Remark 3.13).' },
+      { t0: 14.4, t1: 17.2, cap: 'Cherradi’s strictification of ょ (Theorem 1.9) gives a span Fr(<i>T</i>) ← <i>S</i><sub>ょ</sub> → <i>R</i>(<i>T</i>) of DK-equivalences.' },
+      { t0: 17.2, t1: 20.2, cap: 'If <i>T</i> has U<sub>≥<i>k</i></sub>-universes, so do all the categories in the diagram, <i>S</i><sub>ょ</sub> included (Proposition 4.2), and all the arrows preserve them.' },
+      { t0: 20.2, t1: 24.2, cap: 'Every choice is functorial in <i>T</i>, so the spans assemble into natural transformations id ⇐ <i>S</i> ⇒ <i>R</i>(−) in Fun(' + B_H + ', ' + B_H + '), which are DK-equivalences at every <i>T</i>. The functor <i>R</i>(−) lands in ' + A_H + ' and restricts to it, giving <i>i</i>: ' + A_H + ' ⇄ ' + B_H + ' : <i>R</i>(−).' },
+      { t0: 24.2, t1: 30.2, cap: 'On localizations, <i>Li</i>: <i>L</i> ' + A_H + ' ⇄ <i>L</i> ' + B_H + ' : <i>LR</i>(−) are inverse equivalences. As <i>L</i> ' + B_H + ' ≃ ∗, the space of presentations with universes is contractible (Theorem 4.4).' }
     ],
     build: function (svg) {
       var mk = markers(svg);
@@ -382,21 +379,14 @@
         return { g: g, badge: b };
       }
       function lab(x, y, s, cls, anchor) { return label(main, x, y, s, cls || 'a-math a-small', anchor); }
-      var T = node(58, 278, 'T', [22, -18]);
-      var SC = node(58, 165, '*sc Fr*(T)', [44, -20]);
-      var FR = node(232, 165, '*Fr*(*sc Fr*(T))', [80, -20]);
+      var T = node(80, 165, 'T', [22, -18]);
+      var FR = node(256, 165, '*Fr*(T)', [40, -20]);
       var R = node(482, 165, 'R(T)', [38, -20]);
-      var SY = node(366, 52, 'S_{ょ}');
-      var SF = node(366, 282, 'S_{F}', [30, 2]);
-      var aT = arrow(main, 'M58,186 L58,256', mk, 'a-arrow'); var lT = lab(68, 226, '∼', 'a-math', 'start');
-      var aSC = arrow(main, 'M164,165 L110,165', mk, 'a-arrow'); var lSC = lab(137, 154, '∼', 'a-math');
-      var aY = arrow(main, 'M302,165 L450,165', mk, 'a-arrow'); var lY = lab(376, 156, 'ょ', 'a-up a-small');
-      var yl = arrow(main, 'M350,66 L262,144', mk, 'a-arrow'); var lyl = lab(296, 96, 's  ∼', 'a-math a-small', 'end');
-      var yr = arrow(main, 'M382,66 L470,144', mk, 'a-arrow'); var lyr = lab(436, 96, '∼  t', 'a-math a-small', 'start');
-      var sg = arrow(main, 'M226,144 Q246,64 344,50', mk, 'a-arrow a-acc-stroke'); var lsg = lab(254, 78, 'σ', 'a-math a-acc-text', 'end');
-      var lFc = lab(540, 66, 'F = t ∘ σ', 'a-math a-acc-text');
-      var fl = arrow(main, 'M350,266 L262,186', mk, 'a-arrow a-acc-stroke'); var lfl = lab(296, 240, '∼', 'a-math a-acc-text', 'end');
-      var fr = arrow(main, 'M382,266 L470,186', mk, 'a-arrow a-acc-stroke'); var lfr = lab(436, 240, '∼', 'a-math a-acc-text', 'start');
+      var SY = node(369, 52, 'S_{ょ}', [32, -14]);
+      var aT = arrow(main, 'M218,165 L106,165', mk, 'a-arrow'); var lT = lab(162, 154, '*ev*_{*0*}  ∼', 'a-math a-small');
+      var aY = arrow(main, 'M296,165 L446,165', mk, 'a-arrow'); var lY = lab(371, 156, 'ょ', 'a-up a-small');
+      var yl = arrow(main, 'M353,66 L275,144', mk, 'a-arrow'); var lyl = lab(306, 96, 's  ∼', 'a-math a-small', 'end');
+      var yr = arrow(main, 'M385,66 L463,144', mk, 'a-arrow'); var lyr = lab(432, 96, '∼  t', 'a-math a-small', 'start');
 
       /* the span of natural transformations */
       var nat = el('g', null, svg);
@@ -433,50 +423,33 @@
 
       var rest = function (t) {
         op(T.g, seg(t, 0.2, 0.8));
-        op(SC.g, seg(t, 2.3, 2.9)); aT.set(seg(t, 2.6, 3.2)); op(lT, seg(t, 2.9, 3.3));
-        op(FR.g, seg(t, 4.7, 5.3)); aSC.set(seg(t, 5, 5.6)); op(lSC, seg(t, 5.3, 5.7));
-        op(R.g, seg(t, 7.3, 7.9)); aY.set(seg(t, 7.6, 8.2)); op(lY, seg(t, 7.9, 8.3));
-        op(R.badge, seg(t, 8.4, 8.9));
-        op(SY.g, seg(t, 9.9, 10.5)); yl.set(seg(t, 10.2, 10.8)); yr.set(seg(t, 10.4, 11)); op(lyl, seg(t, 10.7, 11.1)); op(lyr, seg(t, 10.9, 11.3));
-        /* the direct arrow is replaced by the span */
-        var dimY = 1 - 0.6 * seg(t, 11.2, 11.8);
-        op(aY.node, seg(t, 7.6, 8.2) * dimY); op(lY, seg(t, 7.9, 8.3) * dimY);
-        /* section and composite */
-        sg.set(seg(t, 12.8, 13.4)); op(lsg, seg(t, 13.1, 13.5));
-        var hi = seg(t, 13.8, 14.2) * (1 - seg(t, 17.6, 18));
-        yr.node.classList.toggle('a-acc-stroke', hi > 0.5); yr.node.classList.toggle('a-hl', hi > 0.5);
-        op(lFc, hi);
-        var dimTop = 1 - 0.55 * seg(t, 15.5, 16);
-        op(SY.g, seg(t, 9.9, 10.5) * dimTop); op(yl.node, seg(t, 10.2, 10.8) * dimTop);
-        op(sg.node, seg(t, 12.8, 13.4) * dimTop);
-        /* the second strictification */
-        op(SF.g, seg(t, 15.6, 16.2)); fl.set(seg(t, 15.9, 16.5)); fr.set(seg(t, 16.1, 16.7)); op(lfl, seg(t, 16.4, 16.8)); op(lfr, seg(t, 16.6, 17));
-        /* S_yo, the section and yo leave the picture */
-        var gone = 1 - seg(t, 18, 18.6);
-        op(SY.g, seg(t, 9.9, 10.5) * dimTop * gone); op(yl.node, seg(t, 10.2, 10.8) * dimTop * gone);
-        op(yr.node, seg(t, 10.4, 11) * gone); op(lyl, seg(t, 10.7, 11.1) * gone); op(lyr, seg(t, 10.9, 11.3) * gone);
-        op(sg.node, seg(t, 12.8, 13.4) * dimTop * gone); op(lsg, seg(t, 13.1, 13.5) * gone);
-        op(aY.node, seg(t, 7.6, 8.2) * dimY * gone); op(lY, seg(t, 7.9, 8.3) * dimY * gone);
+        op(FR.g, seg(t, 2.3, 2.9)); aT.set(seg(t, 2.6, 3.2)); op(lT, seg(t, 2.9, 3.3));
+        op(R.g, seg(t, 4.9, 5.5)); aY.set(seg(t, 5.2, 5.8));
+        op(R.badge, seg(t, 6, 6.5));
+        op(SY.g, seg(t, 7.5, 8.1)); yl.set(seg(t, 7.8, 8.4)); yr.set(seg(t, 8, 8.6)); op(lyl, seg(t, 8.3, 8.7)); op(lyr, seg(t, 8.5, 8.9));
+        /* the direct arrow steps back behind the span */
+        var dimY = 1 - 0.6 * seg(t, 8.9, 9.5);
+        op(aY.node, seg(t, 5.2, 5.8) * dimY); op(lY, seg(t, 5.5, 5.9) * dimY);
         /* if T has universes, everybody does */
-        op(T.badge, seg(t, 18.2, 18.7)); op(SC.badge, seg(t, 18.6, 19.1)); op(FR.badge, seg(t, 19, 19.5)); op(SF.badge, seg(t, 19.4, 19.9));
+        op(T.badge, seg(t, 10.4, 10.9)); op(FR.badge, seg(t, 10.8, 11.3)); op(SY.badge, seg(t, 11.2, 11.7));
         /* the diagram lifts away for the natural transformations, then for the localizations */
-        var out0 = ease(seg(t, 21, 21.7));
+        var out0 = ease(seg(t, 13.2, 13.9));
         op(main, 1 - out0);
         main.setAttribute('transform', 'translate(0,' + (-14 * out0).toFixed(1) + ')');
-        var in1 = ease(seg(t, 21.4, 22.2)), out = ease(seg(t, 25, 25.7));
+        var in1 = ease(seg(t, 13.6, 14.4)), out = ease(seg(t, 17.2, 17.9));
         op(nat, in1 * (1 - out));
         nat.setAttribute('transform', 'translate(0,' + (14 * (1 - in1) - 14 * out).toFixed(1) + ')');
-        op(nl, seg(t, 22.2, 22.8)); op(nr, seg(t, 22.4, 23)); op(nlt, seg(t, 22.6, 23)); op(nrt, seg(t, 22.8, 23.2));
-        op(nfun, seg(t, 23, 23.6)); op(nres, seg(t, 23.6, 24.2));
-        var inn = ease(seg(t, 25.4, 26.2));
+        op(nl, seg(t, 14.4, 15)); op(nr, seg(t, 14.6, 15.2)); op(nlt, seg(t, 14.8, 15.2)); op(nrt, seg(t, 15, 15.4));
+        op(nfun, seg(t, 15.2, 15.8)); op(nres, seg(t, 15.8, 16.4));
+        var inn = ease(seg(t, 17.6, 18.4));
         op(loc, inn);
         loc.setAttribute('transform', 'translate(0,' + (14 * (1 - inn)).toFixed(1) + ')');
-        li.set(seg(t, 26.2, 26.8)); lr.set(seg(t, 26.6, 27.2));
-        var shrink = ease(seg(t, 27.6, 29));
+        li.set(seg(t, 18.4, 19)); lr.set(seg(t, 18.8, 19.4));
+        var shrink = ease(seg(t, 19.8, 21.2));
         blobA.setAttribute('rx', lerp(62, 6, shrink)); blobA.setAttribute('ry', lerp(44, 6, shrink));
         blobB.setAttribute('rx', lerp(62, 6, shrink)); blobB.setAttribute('ry', lerp(44, 6, shrink));
         blobA.classList.toggle('is-point', shrink > 0.9); blobB.classList.toggle('is-point', shrink > 0.9);
-        op(star, seg(t, 28.6, 29.4));
+        op(star, seg(t, 20.8, 21.6));
       };
       return function (t) { drawIntro(t); rest(t - 7); };
     }

@@ -15,7 +15,7 @@ description: "Matteo Francesco Munafò, mathematician: higher category theory an
 <section class="ed-feature">
 <h2 class="ed-section"><span>Current work</span></h2>
 <div class="ed-row">
-<div class="ed-side"><p class="ed-meta">Manuscript, 2026<br>work in progress</p></div>
+<div class="ed-side"><p class="ed-meta">Manuscript, 2026<br>work in progress<br>Updated 14 December 2026</p></div>
 <div class="ed-body">
 <p class="ed-title">Tribes with universes presenting an ∞&#8209;topos form a contractible space</p>
 <p>For a fixed Grothendieck ∞-topos, I consider the Π-tribes that present it and carry strict univalent universes, and show that the localization of the category of such presentations at its DK-equivalences is contractible. Along the way I construct explicit strict univalent universes for semisimplicial frames and for the path tribe. This extends my master's thesis from Cisinski model categories to Π-tribes.</p>
