@@ -20,7 +20,8 @@ German Philosophy* at Universität Regensburg, for which I wrote an essay on Gad
 
 ## Contact
 
-Email: [matteo.munafo02@gmail.com](mailto:matteo.munafo02@gmail.com)
+Email: [matteo.munafo02@gmail.com](mailto:matteo.munafo02@gmail.com)  
+arXiv: [MatteoMunafo](https://arxiv.org/search/?searchtype=author&query=Munaf%C3%B2%2C+Matteo+Francesco)
 
 <figure class="painting bottom">
   <img src="/images/delaunay-tour-eiffel.jpg" width="600" height="978" loading="lazy"

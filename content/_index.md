@@ -40,7 +40,7 @@ description: "Matteo Francesco Munafò, mathematician: higher category theory an
 <div class="ed-side"><p class="ed-meta">Contact</p></div>
 <div class="ed-body">
 <p class="ed-mail"><a href="mailto:matteo.munafo02@gmail.com">matteo.munafo02@gmail.com</a></p>
-<p class="ed-links"><a class="ed-go" href="/research/">Research</a><a class="ed-go" href="/seminars/#all-talks">Talks</a><a class="ed-go" href="/cv/">CV</a></p>
+<p class="ed-links"><a class="ed-go" href="/research/">Research</a><a class="ed-go" href="/seminars/#all-talks">Talks</a><a class="ed-go" href="/cv/">CV</a><a class="ed-go" href="https://arxiv.org/search/?searchtype=author&amp;query=Munaf%C3%B2%2C+Matteo+Francesco" rel="noopener">arXiv</a></p>
 </div>
 </div>
 </section>
