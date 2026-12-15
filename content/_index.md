@@ -15,11 +15,11 @@ description: "Matteo Francesco Munafò, mathematician: higher category theory an
 <section class="ed-feature">
 <h2 class="ed-section"><span>Current work</span></h2>
 <div class="ed-row">
-<div class="ed-side"><p class="ed-meta">Manuscript, 2026<br>work in progress<br>Updated 14 December 2026</p></div>
+<div class="ed-side"><p class="ed-meta">Preprint<br>15 December 2026</p></div>
 <div class="ed-body">
 <p class="ed-title">Tribes with universes presenting an ∞&#8209;topos form a contractible space</p>
 <p>For a fixed Grothendieck ∞-topos, I consider the Π-tribes that present it and carry strict univalent universes, and show that the localization of the category of such presentations at its DK-equivalences is contractible. Along the way I construct explicit strict univalent universes for semisimplicial frames and for the path tribe. This extends my master's thesis from Cisinski model categories to Π-tribes.</p>
-<p class="ed-links"><a class="ed-go" href="/publications/tribes-universes-contractible.pdf">Read the draft</a><a class="ed-go" href="/publications/">All publications</a></p>
+<p class="ed-links"><a class="ed-go" href="/publications/tribes-universes-contractible.pdf">Read the preprint</a><a class="ed-go" href="/publications/">All publications</a></p>
 </div>
 </div>
 <div class="ed-wide">
@@ -29,7 +29,7 @@ description: "Matteo Francesco Munafò, mathematician: higher category theory an
 <section>
 <h2 class="ed-section"><span>News</span></h2>
 <ol class="ed-list">
-<li><span class="ed-side ed-date">2026</span><span class="ed-body">New manuscript, work in progress: <a href="/publications/tribes-universes-contractible.pdf"><em>Tribes with universes presenting an ∞-topos form a contractible space</em></a>.</span></li>
+<li><span class="ed-side ed-date">December 2026</span><span class="ed-body">New preprint: <a href="/publications/tribes-universes-contractible.pdf"><em>Tribes with universes presenting an ∞-topos form a contractible space</em></a>.</span></li>
 <li><span class="ed-side ed-date">October 2026</span><span class="ed-body">Presented my thesis and further developments at the Windberg Retreat of the Regensburg higher category theory group.</span></li>
 <li><span class="ed-side ed-date">September 2026</span><span class="ed-body">Graduated from the ALGANT Master (Milan · Regensburg) with 110 cum laude; thesis supervised by Prof. Denis-Charles Cisinski.</span></li>
 </ol>

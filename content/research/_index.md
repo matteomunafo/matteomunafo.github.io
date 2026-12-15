@@ -36,7 +36,7 @@ this semantics depends on the chosen model.
 
 {{< anim "universe" "Univalent universes: an animated sketch." >}}
 
-In a manuscript in progress ([PDF](/publications/tribes-universes-contractible.pdf)) I show that the
+In a preprint ([PDF](/publications/tribes-universes-contractible.pdf)) I show that the
 Π-tribes with strict univalent universes presenting a fixed ∞-topos form a
 **contractible space**. Along the way I construct explicit strict univalent universes
 for semisimplicial frames and for the path tribe.
@@ -46,7 +46,7 @@ that as long as the model is reasonable (a Cisinski model category) the strict u
 universes of a fixed size form a **contractible space of choices**. The thesis also gives
 an alternative construction of Shulman's universe that avoids simplicial structures.
 
-[Manuscript (draft)](/publications/tribes-universes-contractible.pdf) ·
+[Preprint (PDF)](/publications/tribes-universes-contractible.pdf) ·
 [Thesis (PDF)](/publications/Thesis.pdf) · [Slides](/research/thesis-slides.pdf) ·
 [Publications](/publications/)
 
