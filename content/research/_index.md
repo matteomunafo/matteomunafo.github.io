@@ -60,9 +60,8 @@ topics from a heavily categorical point of view.
 
 <p>In particular Tribes<sub>Π,Σ,id</sub>(𝒯<sub>∞</sub>)[W<sub>DK</sub><sup>−1</sup>] ≃ ∗, so also Tribes<span class="ss"><span>U≥<i>k</i></span><span>Π,Σ,id</span></span>(𝒯<sub>∞</sub>)[W<sub>DK</sub><sup>−1</sup>] ≃ ∗.</p>
 
-<p>Another purpose of my most recent work is to develop a theory for tribes with up&#8209;to&#8209;homotopy Π&#8209;types (Appendix A). This idea was introduced in [Riv25] (Michele Riva, <i>A type theory for synthetic categories</i>, ALGANT master's thesis, 2025), and we adapt it to our context.</p>
+<p>Another purpose of my most recent work is to develop a theory for tribes with up&#8209;to&#8209;homotopy Π&#8209;types (Appendix A).</p>
 
-<p class="disclaimer"><span class="thm-head">Disclaimer.</span> I became aware that a more general result had been published very recently <a href="https://arxiv.org/abs/2612.00624">[Mar26]</a>. I am still reading it and assessing whether my most recent work contains independent contributions. Since some approaches seem to differ and I devoted a month to this project, I have decided to publish it anyway in the hope that it may be useful to others. Furthermore, my most recent work was developed independently.</p>
 
 </div>
 
