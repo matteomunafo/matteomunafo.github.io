@@ -189,9 +189,9 @@
     h: 300,
     scenes: [
       { t0: 0, t1: 5, cap: 'A <b>universe</b> is a fibration <i>p</i>: Ũ ↠ U. Each point <i>u</i> of the base names a type: the fibre Ũ<sub><i>u</i></sub> above it.' },
-      { t0: 5, t1: 12, cap: 'A fibration <i>E</i> ↠ <i>X</i> is <b>classified</b> by χ: <i>X</i> → U when it is the pullback of <i>p</i>. In a <i>strict</i> universe this square is a pullback on the nose, not only up to equivalence (Definition 1.15).' },
+      { t0: 5, t1: 12, cap: 'A fibration <i>E</i> ↠ <i>X</i> is <b>classified</b> by χ: <i>X</i> → U when it is the pullback of <i>p</i>. In a <i>strict</i> universe this square is a pullback on the nose, not only up to equivalence (Definition 2.14).' },
       { t0: 12, t1: 19.5, cap: 'A path from <i>a</i> to <i>b</i> in U carries the fibre Ũ<sub><i>a</i></sub> along to Ũ<sub><i>b</i></sub>, and so gives an equivalence Ũ<sub><i>a</i></sub> ≃ Ũ<sub><i>b</i></sub>.' },
-      { t0: 19.5, t1: 27, cap: '<b>Univalence</b>: every equivalence arises this way, uniquely. Paths in U are equivalences of fibres; equivalently, Eq(Ũ) ↠ U × U is a path object for U (Definition 1.14).' }
+      { t0: 19.5, t1: 27, cap: '<b>Univalence</b>: every equivalence arises this way, uniquely. Paths in U are equivalences of fibres; equivalently, Eq(Ũ) ↠ U × U is a path object for U (Definition 2.13).' }
     ],
     build: function (svg) {
       var mk = markers(svg);
@@ -300,7 +300,7 @@
     }
   };
   /* =========================================================
-     2. The proof of the comparison theorem (Theorem 4.4)
+     2. The proof of the comparison theorem (Theorem 5.4)
      ========================================================= */
   var TOPOS = '𝒯<sub>∞</sub>';
   var B_H = 'Tribes<sub>Π,Σ,id</sub>(' + TOPOS + ')';
@@ -311,12 +311,12 @@
     scenes: [
       { t0: 0, t1: 7, cap: 'Fix an ∞-topos ' + TOPOS + ', with a universe Ũ ↠ U classifying its λ-compact objects. Around it lies the space of Π-tribes that strictify it, ' + B_H + '. Some of them also strictify the universe: they carry a strict univalent universe, and form ' + A_H + '.' },
       { t0: 7, t1: 9.2, cap: 'Start from any presentation of the ∞-topos ' + TOPOS + ': a Π-tribe <i>T</i>, an object of ' + B_H + '.' },
-      { t0: 9.2, t1: 11.8, cap: 'Take its semisimplicial frames: evaluation at [0], ev<sub>0</sub>: Fr(<i>T</i>) → <i>T</i>, is a DK-equivalence (Theorem 1.5).' },
-      { t0: 11.8, t1: 14.4, cap: 'Its presheaf presentation <i>R</i>(<i>T</i>) (Construction 3.9) has strict univalent universes (Proposition 3.15), and ょ: Fr(<i>T</i>) → <i>R</i>(<i>T</i>) reaches it (Remark 3.13).' },
-      { t0: 14.4, t1: 17.2, cap: 'Cherradi’s strictification of ょ (Theorem 1.9) gives a span Fr(<i>T</i>) ← <i>S</i><sub>ょ</sub> → <i>R</i>(<i>T</i>) of DK-equivalences.' },
-      { t0: 17.2, t1: 20.2, cap: 'If <i>T</i> has U<sub>≥<i>k</i></sub>-universes, so do all the categories in the diagram, <i>S</i><sub>ょ</sub> included (Proposition 4.2), and all the arrows preserve them.' },
+      { t0: 9.2, t1: 11.8, cap: 'Take its semisimplicial frames: evaluation at [0], ev<sub>0</sub>: Fr(<i>T</i>) → <i>T</i>, is a DK-equivalence (Theorem 2.4).' },
+      { t0: 11.8, t1: 14.4, cap: 'Its presheaf presentation <i>R</i>(<i>T</i>) (Construction 4.9) has strict univalent universes (Proposition 4.15), and ょ: Fr(<i>T</i>) → <i>R</i>(<i>T</i>) reaches it (Remark 4.13).' },
+      { t0: 14.4, t1: 17.2, cap: 'Cherradi’s strictification of ょ (Theorem 2.8) gives a span Fr(<i>T</i>) ← <i>S</i><sub>ょ</sub> → <i>R</i>(<i>T</i>) of DK-equivalences.' },
+      { t0: 17.2, t1: 20.2, cap: 'If <i>T</i> has U<sub>≥<i>k</i></sub>-universes, so do all the categories in the diagram, <i>S</i><sub>ょ</sub> included (Proposition 5.2), and all the arrows preserve them.' },
       { t0: 20.2, t1: 24.2, cap: 'Every choice is functorial in <i>T</i>, so the spans assemble into natural transformations id ⇐ <i>S</i> ⇒ <i>R</i>(−) in Fun(' + B_H + ', ' + B_H + '), which are DK-equivalences at every <i>T</i>. The functor <i>R</i>(−) lands in ' + A_H + ' and restricts to it, giving <i>i</i>: ' + A_H + ' ⇄ ' + B_H + ' : <i>R</i>(−).' },
-      { t0: 24.2, t1: 30.2, cap: 'On localizations, <i>Li</i>: <i>L</i> ' + A_H + ' ⇄ <i>L</i> ' + B_H + ' : <i>LR</i>(−) are inverse equivalences. As <i>L</i> ' + B_H + ' ≃ ∗, the space of presentations with universes is contractible (Theorem 4.4).' }
+      { t0: 24.2, t1: 30.2, cap: 'On localizations, <i>Li</i>: <i>L</i> ' + A_H + ' ⇄ <i>L</i> ' + B_H + ' : <i>LR</i>(−) are inverse equivalences. As <i>L</i> ' + B_H + ' ≃ ∗, the space of presentations with universes is contractible (Theorem 5.4).' }
     ],
     build: function (svg) {
       var mk = markers(svg);

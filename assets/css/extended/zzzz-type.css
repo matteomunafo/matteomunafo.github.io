@@ -75,3 +75,21 @@
   .post-content h1.ed-name { font-size: 3rem; }
   .page-header h1, .post-header .post-title { font-size: 2.7rem; }
 }
+
+/* Research page: the paper's introduction */
+.post-content .paper-intro .thm { margin: 1.3rem 0; padding: 0.2rem 0 0.2rem 1.1rem; border-left: 2px solid var(--accent); }
+.post-content .paper-intro .thm p { margin: 0.4rem 0; }
+.post-content .paper-intro .thm-head { font-weight: 600; }
+.post-content .paper-intro .dmath { text-align: center; margin: 0.6rem 0; }
+.post-content .paper-intro .disclaimer { font-size: 0.92em; color: var(--secondary); }
+.post-content .paper-intro .cd {
+  display: grid; grid-template-columns: auto auto auto; justify-content: center; align-items: center;
+  column-gap: 1.1rem; row-gap: 0.15rem; margin: 1rem 0 1.3rem; text-align: center;
+}
+.post-content .paper-intro .cd-h { font-size: 1.2em; }
+.post-content .paper-intro .cd-v { font-size: 1.15em; justify-self: center; }
+.post-content .paper-intro .cd-v { position: relative; }
+.post-content .paper-intro .cd-lab { position: absolute; left: 100%; margin-left: 0.35em; top: 0.1em; font-size: 0.87em; }
+.post-content .paper-intro .cd-pb { font-size: 0.85em; justify-self: start; align-self: start; color: var(--secondary); }
+.post-content .paper-intro .ss { display: inline-block; vertical-align: -0.5em; font-size: 68%; line-height: 1.02; margin: -0.6em 0 -0.4em 1px; }
+.post-content .paper-intro .ss > span { display: block; }
