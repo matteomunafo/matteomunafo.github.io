@@ -8,12 +8,12 @@ description: "Theses and written work."
 <article class="ed-row ed-entry">
 <div class="ed-side">
 <p class="ed-year">2026</p>
-<p class="ed-meta">Preprint<br>16 December 2026</p>
+<p class="ed-meta">Preprint<br>17 December 2026</p>
 <p class="ed-links ed-links-v"><a class="ed-go" href="/publications/tribes-universes-contractible.pdf">PDF</a></p>
 </div>
 <div class="ed-body">
 <h3 class="ed-title" id="tribes">Tribes with universes presenting an ∞&#8209;topos form a contractible space</h3>
-<p class="ed-abstract"><span class="ed-ab">Abstract</span> Fix a Grothendieck ∞&#8209;topos 𝒯<sub>∞</sub>. Let Tribes<sub>Π,Σ,id</sub>(𝒯<sub>∞</sub>) be the category of Π&#8209;tribes presenting 𝒯<sub>∞</sub>. Let Tribes<span class="ss"><span>Universes</span><span>Π,Σ,id</span></span>(𝒯<sub>∞</sub>) be the subcategory whose objects are tribes with enough strict univalent universes and whose morphisms preserve them. Then π<sub>∞</sub>Tribes<span class="ss"><span>Universes</span><span>Π,Σ,id</span></span>(𝒯<sub>∞</sub>) = Tribes<span class="ss"><span>Universes</span><span>Π,Σ,id</span></span>(𝒯<sub>∞</sub>)[DK<sup>−1</sup>] is a contractible space.</p>
+<p class="ed-abstract"><span class="ed-ab">Abstract</span> Fix a Grothendieck ∞&#8209;topos 𝒯<sub>∞</sub>. Let Tribes<sub>Π,Σ,id</sub>(𝒯<sub>∞</sub>) be the category of Π&#8209;tribes presenting 𝒯<sub>∞</sub>. Let Tribes<span class="ss"><span>U≥<i>k</i></span><span>Π,Σ,id</span></span>(𝒯<sub>∞</sub>) be the subcategory whose objects are tribes with enough strict univalent universes and whose morphisms preserve them. Then π<sub>∞</sub>Tribes<span class="ss"><span>U≥<i>k</i></span><span>Π,Σ,id</span></span>(𝒯<sub>∞</sub>) = Tribes<span class="ss"><span>U≥<i>k</i></span><span>Π,Σ,id</span></span>(𝒯<sub>∞</sub>)[DK<sup>−1</sup>] is a contractible space.</p>
 </div>
 </article>
 <h2 class="ed-section"><span>Theses</span></h2>

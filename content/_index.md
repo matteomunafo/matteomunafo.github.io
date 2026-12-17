@@ -15,7 +15,7 @@ description: "Matteo Francesco Munafò, mathematician: higher category theory an
 <section class="ed-feature">
 <h2 class="ed-section"><span>Current work</span></h2>
 <div class="ed-row">
-<div class="ed-side"><p class="ed-meta">Preprint<br>16 December 2026</p></div>
+<div class="ed-side"><p class="ed-meta">Preprint<br>17 December 2026</p></div>
 <div class="ed-body">
 <p class="ed-title">Tribes with universes presenting an ∞&#8209;topos form a contractible space</p>
 <p>Fix a Grothendieck ∞&#8209;topos. Among the Π&#8209;tribes presenting it, I consider those with enough strict univalent universes, together with the morphisms that preserve them, and show that this category of presentations, localized at its DK&#8209;equivalences, is a contractible space.</p>
