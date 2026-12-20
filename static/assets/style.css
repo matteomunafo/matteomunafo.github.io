@@ -231,7 +231,7 @@ main { display: block; }
 .stages li.is-on::before { color: var(--acc); }
 .stages li:focus-visible { outline-offset: 0; }
 @media (max-width: 960px) {
-  .figure { grid-template-columns: 1fr; }
+  .figure { grid-template-columns: minmax(0, 1fr); }
   .defbox { position: static; }
   .universe-canvas { height: 300px; }
   .horn-canvas, .synth-canvas { height: 300px; }
