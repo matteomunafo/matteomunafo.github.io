@@ -94,8 +94,8 @@
 </div>
 
 <div class="prose">
-<p>For an ∞&#8209;topos T<sub>∞</sub>, it is a well&#8209;known fact that there exists a model category <i>M</i> (which is, moreover, a type&#8209;theoretic model topos) such that its localization at weak equivalences is T<sub>∞</sub>. Therefore, we can study the internal logic of <i>M</i>, and we will say that <i>M</i> presents T<sub>∞</sub>. It is almost straightforward that it has all the structure necessary to encode all axioms of Homotopy Type Theory with the exception of the Univalence Axiom (and some higher inductive types).</p>
-<p>In 2019, Michael Shulman proved in <a href="https://arxiv.org/abs/1904.07004">[Shu19]</a> that type&#8209;theoretic model topoi satisfy the Axiom of Univalence and have strict univalent universes classifying fibrations that correspond to <i>λ</i>&#8209;small morphisms of T<sub>∞</sub> for every inaccessible cardinal <i>λ</i> greater than a fixed regular cardinal <i>k</i>. What remains unproven is whether these models are canonical and whether their internal logic is independent of the choice of the model. Our work aims to prove a result in this direction.</p>
+<p>For an ∞&#8209;topos T<sub>∞</sub>, it is a well&#8209;known fact that there exists a model category <i>M</i> (which is, moreover, a type&#8209;theoretic model topos) such that its localization at weak equivalences is T<sub>∞</sub>. Therefore, we can study the internal logic of <i>M</i>, and we will say that <i>M</i> presents T<sub>∞</sub>. It is almost straightforward that it has all the structure necessary to encode all the axioms of Homotopy Type Theory with the exception of the Univalence Axiom (and some higher inductive types).</p>
+<p>In 2019, Michael Shulman proved in <a href="https://arxiv.org/abs/1904.07004">[Shu19]</a> that type&#8209;theoretic model topoi satisfy the Axiom of Univalence and have strict univalent universes classifying fibrations that correspond to <i>λ</i>&#8209;small morphisms of T<sub>∞</sub> for every inaccessible cardinal <i>λ</i> greater than a fixed regular cardinal <i>k</i>. What remains unproven is whether these models are canonical and whether their internal logic is independent of the choice of model. Our work aims to prove a result in this direction.</p>
 </div>
 
 <div class="figure" aria-labelledby="uu">
@@ -115,20 +115,20 @@
 </div>
 
 <div class="prose">
-<p>Π&#8209;tribes are the best candidates among categories with enough structure to model all axioms of Homotopy Type Theory with the exception of Higher Inductive Types and the Univalence Axiom. Moreover, the subcategory of fibrant objects of a type&#8209;theoretic model topos is a Π&#8209;tribe. We will consider them as the main candidates for presentations of T<sub>∞</sub>.</p>
+<p>Π&#8209;tribes are the best candidates among categories with enough structure to model all the axioms of Homotopy Type Theory with the exception of Higher Inductive Types and the Univalence Axiom. Moreover, the subcategory of fibrant objects of a type&#8209;theoretic model topos is a Π&#8209;tribe. We will consider them as the main candidates for presentations of T<sub>∞</sub>.</p>
 <p>In 2026, El Mehdi Cherradi proved in <a href="https://arxiv.org/abs/2509.03371">[Che26]</a> the following theorem:</p>
-<div class="thm"><p><span class="thm-head">Theorem 1.1</span> (<a href="https://arxiv.org/abs/2509.03371">[Che26]</a>, Theorem 4.12). Let LCC denote the ∞&#8209;category of locally cartesian closed categories with finite limits. Let us consider the following functor:</p>
-<p class="dmath"><i>L</i>&#8239;: Tribes<sub>Π,Σ,id</sub> → LCC</p>
+<div class="thm"><p><span class="thm-head">Theorem 1.1</span> (<a href="https://arxiv.org/abs/2509.03371">[Che26]</a>, Theorem 4.12). Let LCCC denote the ∞&#8209;category of locally cartesian closed categories with finite limits. Consider the functor</p>
+<p class="dmath"><i>L</i>&#8239;: Tribes<sub>Π,Σ,id</sub> → LCCC</p>
 <p>that sends a Π&#8209;tribe to its localization at homotopy equivalences. We say that a morphism of tribes is a DK&#8209;equivalence if it is sent to an equivalence of ∞&#8209;categories by <i>L</i>. Then <i>L</i> induces an equivalence of ∞&#8209;categories</p>
-<p class="dmath">Tribes<sub>Π,Σ,id</sub>[W<sub>DK</sub><sup>−1</sup>] ≃ LCC.</p></div>
+<p class="dmath">Tribes<sub>Π,Σ,id</sub>[W<sub>DK</sub><sup>−1</sup>] ≃ LCCC.</p></div>
 <p>This theorem lets us introduce the main results of my most recent work. Let Tribes<sub>Π,Σ,id</sub>(T<sub>∞</sub>) be the following fibre:</p>
 <div class="cd" role="img" aria-label="Pullback square: the fibre of L over the point T∞">
 <span>Tribes<sub>Π,Σ,id</sub>(T<sub>∞</sub>)</span><span class="h">⟶</span><span>Tribes<sub>Π,Σ,id</sub></span>
 <span class="v">↓</span><span class="pb">⌟</span><span class="v">↓<span class="lab"><i>L</i></span></span>
-<span>{T<sub>∞</sub>}</span><span class="h">⟶</span><span>LCC</span>
+<span>{T<sub>∞</sub>}</span><span class="h">⟶</span><span>LCCC</span>
 </div>
 <p>and let Tribes<span class="ss"><span>U<sub>≥<i>k</i></sub></span><span>Π,Σ,id</span></span>(T<sub>∞</sub>) be its subcategory whose objects are tribes with strict univalent universes that classify <i>λ</i>&#8209;small fibrations for every inaccessible cardinal <i>λ</i> ≥ <i>k</i>, where <i>k</i> is a fixed regular cardinal. Let the morphisms of Tribes<span class="ss"><span>U<sub>≥<i>k</i></sub></span><span>Π,Σ,id</span></span>(T<sub>∞</sub>) be the morphisms of tribes that preserve the strict universes. The aim of my most recent work is to prove the following theorem:</p>
-<div class="thm"><p><span class="thm-head">Theorem 1.2</span> (Comparison of presentations, Theorem 5.4). Let T<sub>∞</sub> be a Grothendieck ∞&#8209;topos. The inclusion</p>
+<div class="thm"><p><span class="thm-head">Theorem 1.2</span> (Comparison of presentations, Theorem 5.3). Let T<sub>∞</sub> be a Grothendieck ∞&#8209;topos. The inclusion</p>
 <p class="dmath">Tribes<span class="ss"><span>U<sub>≥<i>k</i></sub></span><span>Π,Σ,id</span></span>(T<sub>∞</sub>) → Tribes<sub>Π,Σ,id</sub>(T<sub>∞</sub>)</p>
 <p>is a DK&#8209;equivalence.</p></div>
 <p>In particular, Tribes<sub>Π,Σ,id</sub>(T<sub>∞</sub>)[W<sub>DK</sub><sup>−1</sup>] ≃ ∗, so we also have Tribes<span class="ss"><span>U<sub>≥<i>k</i></sub></span><span>Π,Σ,id</span></span>(T<sub>∞</sub>)[W<sub>DK</sub><sup>−1</sup>] ≃ ∗.</p>
