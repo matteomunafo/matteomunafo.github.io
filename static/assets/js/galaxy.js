@@ -6,13 +6,15 @@
    · Tribes inside the inner region carry universes (gold), together with their whole span.
    · Tribes on the outer ring do not; their span reaches inwards, to R(T), which is gold.
    1. The disc. 2. The gold part: tribes with universes, again a disc. 3. The spans, already there,
-   are highlighted. 4. Along the spans the outer ring slides onto the gold disc (T, S(T) ↦ R(T)),
-   then the gold disc contracts to a point. */
+   are highlighted. 4. Along the spans the outer ring slides onto the gold disc (T, S(T) ↦ R(T)):
+   what is left are tribes with universes, joined by morphisms that need not preserve them (dashed).
+   5. Each such morphism is replaced by a span of morphisms that do preserve them (solid), then the
+   gold disc contracts to a point. */
 (function () {
   var sec = document.querySelector('.theorem'), c = document.querySelector('.galaxy');
   if (!sec || !c) return;
   var ctx = c.getContext('2d'), steps = sec.querySelectorAll('.step');
-  var W, H, D, cx, cy, A, B, phone, V = [], spans = [], E = [], F = [], col = {};
+  var W, H, D, cx, cy, A, B, phone, V = [], spans = [], E = [], F = [], RE = [], col = {};
   var mouse = { x: -1, y: -1, on: false }, running = false, raf = 0, p = 0, phase = 0, hot = null;
 
   function colors() { col.ink = SITE.css('--ink'); col.mute = SITE.css('--mute'); col.acc = SITE.css('--acc'); col.gold = SITE.css('--gold'); }
@@ -88,18 +90,24 @@
     V = got.V; spans = got.spans; E = got.E; F = got.F;
     V.forEach(function (v, i) { v.span = null; });
     spans.forEach(function (s, i) { V[s.T].span = V[s.S].span = V[s.R].span = i; });
+    /* the morphisms left once every tribe has slid onto its R(T): one per pair of distinct R's */
+    var seen = {}; RE = [];
+    E.forEach(function (e) {
+      var a = spans[V[e[0]].span].R, b = spans[V[e[1]].span].R, k = key(a, b);
+      if (a !== b && !seen[k]) { seen[k] = 1; RE.push([Math.min(a, b), Math.max(a, b)]); }
+    });
     colors();
   }
 
   /* the animation is a loop in time: it starts from the point T∞, the disc of tribes unfolds
      from it, and at the end the contracted disc becomes T∞ again */
-  var CYCLE = 24000, t0 = performance.now(), STARTS = [0, 0.24, 0.42, 0.62], STILL = [0.2, 0.38, 0.58, 0.77];
+  var CYCLE = 30000, t0 = performance.now(), STARTS = [0, 0.19, 0.34, 0.51, 0.7], STILL = [0.16, 0.31, 0.48, 0.66, 0.84];
   var nav = sec.querySelectorAll('.step-nav button');
   function progress(now) { return SITE.reduced ? p : ((now - t0) % CYCLE) / CYCLE; }
   function jump(i) { if (SITE.reduced) { p = STILL[i]; setPhase(); draw(performance.now()); } else t0 = performance.now() - STARTS[i] * CYCLE - 30; }
   Array.prototype.forEach.call(nav, function (b, i) { b.addEventListener('click', function () { jump(i); }); });
   function setPhase() {
-    phase = p < 0.24 ? 0 : p < 0.42 ? 1 : p < 0.62 ? 2 : 3;
+    phase = p < 0.19 ? 0 : p < 0.34 ? 1 : p < 0.51 ? 2 : p < 0.7 ? 3 : 4;
     for (var i = 0; i < steps.length; i++) steps[i].classList.toggle('is-on', i === phase);
     for (i = 0; i < nav.length; i++) { nav[i].classList.toggle('is-on', i === phase); nav[i].setAttribute('aria-pressed', i === phase ? 'true' : 'false'); }
   }
@@ -124,10 +132,11 @@
     if (!V.length) return;
     var t = SITE.reduced ? 0 : now / 1000;
     var pe = p;
-    var grow = smooth(0.012, 0.11, pe);                    // the disc unfolds from T∞
-    var sub = smooth(0.24, 0.28, pe), sp = smooth(0.42, 0.46, pe) * (1 - smooth(0.75, 0.79, pe));
-    var merge = smooth(0.63, 0.75, pe), fall = smooth(0.79, 0.86, pe), back = smooth(0.87, 0.93, pe), f = (1 - fall) * grow;
-    var dimNon = sub * (1 - smooth(0.42, 0.46, pe));      // step 2: tribes without universes recede
+    var grow = smooth(0.012, 0.09, pe);                    // the disc unfolds from T∞
+    var sub = smooth(0.19, 0.23, pe), sp = smooth(0.34, 0.38, pe) * (1 - smooth(0.62, 0.66, pe));
+    var merge = smooth(0.52, 0.62, pe), fall = smooth(0.87, 0.92, pe), back = smooth(0.93, 0.97, pe), f = (1 - fall) * grow;
+    var appr = smooth(0.71, 0.77, pe), strict = smooth(0.77, 0.81, pe);   // step 5: morphisms approximated by spans
+    var dimNon = sub * (1 - smooth(0.34, 0.38, pe));      // step 2: tribes without universes recede
     /* positions: T and S(T) slide onto R(T) along the span, then everything contracts */
     pos = V.map(function (v) {
       var s = spans[v.span], R = V[s.R], w = Math.cos(t * 0.5 + v.ph) * 1.2;
@@ -148,7 +157,22 @@
     /* morphisms */
     var legs = {};
     spans.forEach(function (s) { legs[key(s.S, s.T)] = 1; legs[key(s.S, s.R)] = 1; });
-    E.forEach(function (e) {
+    if (goldAll) RE.forEach(function (e) {
+      /* dashed: a morphism between tribes with universes that need not preserve them;
+         it becomes solid once it is replaced by a span of morphisms that do */
+      var a = pos[e[0]], b = pos[e[1]], dx = b[0] - a[0], dy = b[1] - a[1], d = Math.sqrt(dx * dx + dy * dy);
+      if (d < 4) return;
+      ctx.setLineDash([3, 3]);
+      line(a, b, col.gold, 0.55 * (1 - strict) * gone, 0.8);
+      ctx.setLineDash([]);
+      if (appr > 0.02) {
+        var o = Math.min(12, 0.2 * d) * appr, m = [(a[0] + b[0]) / 2 - dy / d * o, (a[1] + b[1]) / 2 + dx / d * o];
+        var al = appr * 0.75 * gone;
+        arrow(m, a, col.gold, al, 0.9); arrow(m, b, col.gold, al, 0.9);
+        dot(m, phone ? 2.2 : 2.6, col.gold, al);
+      }
+    });
+    else E.forEach(function (e) {
       if (legs[key(e[0], e[1])] && sp > 0.02) return;      // drawn below, as arrows
       var g = V[e[0]].gold && V[e[1]].gold;
       var gold = (g && sub > 0.5) || goldAll;
@@ -185,7 +209,7 @@
 
   /* hovering a tribe highlights its span; nothing is written */
   function pick() {
-    if (!mouse.on || phase === 3 || !pos.length) return null;
+    if (!mouse.on || phase >= 3 || !pos.length) return null;
     var best = phone ? 26 * 26 : 18 * 18, bi = null;
     pos.forEach(function (P, i) {
       if (phase === 1 && !V[i].gold) return;
