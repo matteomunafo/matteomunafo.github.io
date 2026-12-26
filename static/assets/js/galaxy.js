@@ -5,12 +5,15 @@
    tribes of the span are vertices of the disc from the very first step, and the two legs are edges.
    · Tribes inside the inner region carry universes (gold), together with their whole span.
    · Tribes on the outer ring do not; their span reaches inwards, to R(T), which is gold.
-   1. The disc. 2. The gold part: tribes with universes, again a disc. 3. The spans, already there,
+   1. The disc. 2. It is enlarged to the gold halo, the contractible category of all tribe
+   presentations; inside it the gold part, tribes with universes, again a disc, homotopic to the
+   halo. 3. The spans, already there,
    are highlighted. 4. Along the spans the outer ring slides onto the gold disc (T, S(T) ↦ R(T)):
    what is left are tribes with universes, joined by morphisms that need not preserve them (dashed).
    5. Each such morphism is replaced by a span of morphisms that do preserve them (solid). Then one
    tribe Y is singled out (accent): the tribes it maps to, its comma category, contract onto Y along
-   these spans (Quillen's Theorem A). Finally the gold disc contracts to a point. */
+   these spans (Quillen's Theorem A). The gold disc then expands back to the whole halo: the inclusion
+   is an equivalence. Finally the halo, contractible, contracts to a point. */
 (function () {
   var sec = document.querySelector('.theorem'), c = document.querySelector('.galaxy');
   if (!sec || !c) return;
@@ -107,7 +110,7 @@
 
   /* the animation is a loop in time: it starts from the point T∞, the disc of tribes unfolds
      from it, and at the end the contracted disc becomes T∞ again */
-  var CYCLE = 32000, t0 = performance.now(), STARTS = [0, 0.19, 0.34, 0.51, 0.7], STILL = [0.16, 0.31, 0.48, 0.66, 0.84];
+  var CYCLE = 32000, t0 = performance.now(), STARTS = [0, 0.19, 0.34, 0.51, 0.7], STILL = [0.16, 0.31, 0.48, 0.66, 0.9];
   var nav = sec.querySelectorAll('.step-nav button');
   function progress(now) { return SITE.reduced ? p : ((now - t0) % CYCLE) / CYCLE; }
   function jump(i) { if (SITE.reduced) { p = STILL[i]; setPhase(); draw(performance.now()); } else t0 = performance.now() - STARTS[i] * CYCLE - 30; }
@@ -140,21 +143,43 @@
     var pe = p;
     var grow = smooth(0.012, 0.09, pe);                    // the disc unfolds from T∞
     var sub = smooth(0.19, 0.23, pe), sp = smooth(0.34, 0.38, pe) * (1 - smooth(0.62, 0.66, pe));
-    var merge = smooth(0.52, 0.62, pe), fall = smooth(0.89, 0.935, pe), back = smooth(0.94, 0.98, pe), f = (1 - fall) * grow;
+    var merge = smooth(0.52, 0.62, pe), fall = smooth(0.905, 0.94, pe), back = smooth(0.945, 0.98, pe), f = (1 - fall) * grow;
     var appr = smooth(0.71, 0.76, pe), strict = smooth(0.76, 0.79, pe);   // step 5: morphisms approximated by spans
-    var qa = smooth(0.795, 0.815, pe), qc = smooth(0.825, 0.875, pe);      // step 5: the comma category of Y contracts onto Y
-    var dimNon = sub * (1 - smooth(0.34, 0.38, pe));      // step 2: tribes without universes recede
+    var qa = smooth(0.795, 0.815, pe), qc = smooth(0.825, 0.86, pe);       // step 5: the comma category of Y contracts onto Y
+    var ex = smooth(0.865, 0.895, pe);    // step 5: the gold disc of tribes with universes expands back to the whole halo
+    var dimNon = 0.5 * sub * (1 - smooth(0.34, 0.38, pe));   // step 2: tribes without universes recede a little
     /* positions: T and S(T) slide onto R(T) along the span, then everything contracts */
     pos = V.map(function (v) {
       var s = spans[v.span], R = V[s.R], w = Math.cos(t * 0.5 + v.ph) * 1.2;
-      var ux = lerp(v.ux, R.ux, merge), uy = lerp(v.uy, R.uy, merge);
-      if (qc > 0 && NB[s.R]) { ux = lerp(ux, V[Y].ux, qc); uy = lerp(uy, V[Y].uy, qc); }
+      var mg = merge * (1 - ex), q = qc * (1 - ex), ux = lerp(v.ux, R.ux, mg), uy = lerp(v.uy, R.uy, mg);
+      if (q > 0 && NB[s.R]) { ux = lerp(ux, V[Y].ux, q); uy = lerp(uy, V[Y].uy, q); }
       var x = cx + ux * A + w, y = cy + uy * B + w * 0.6;
       return [cx + (x - cx) * f, cy + (y - cy) * f];
     });
     ctx.setTransform(D, 0, 0, D, 0, 0); ctx.clearRect(0, 0, W, H);
     var gone = (fall > 0.97 ? 0 : 1) * smooth(0.012, 0.05, pe), goldAll = merge > 0.97;
 
+    /* step 2 on: the gold halo, the larger contractible category of all tribe presentations of T∞,
+       drawn as the convex hull of the tribes pushed outwards; it follows them as they slide in */
+    var halo = sub * gone * (1 - fall);
+    if (halo > 0.02) {
+      var P = pos.slice().sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }), lo = [], hi = [];
+      function cr(o, a, b) { return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }
+      P.forEach(function (q) { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); });
+      P.slice().reverse().forEach(function (q) { while (hi.length > 1 && cr(hi[hi.length - 2], hi[hi.length - 1], q) <= 0) hi.pop(); hi.push(q); });
+      var hull = lo.slice(0, -1).concat(hi.slice(0, -1)), n = hull.length, pad = (phone ? 11 : 16) * (0.6 + 0.4 * f);
+      ctx.beginPath();
+      for (var k = 0; k < n; k++) {
+        var a = hull[k], b = hull[(k + 1) % n], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+        var nx = dy / L, ny = -dx / L, a0 = Math.atan2(ny, nx);
+        var c = hull[(k + n - 1) % n], hx = a[0] - c[0], hy = a[1] - c[1], M = Math.hypot(hx, hy) || 1;
+        ctx.arc(a[0], a[1], pad, Math.atan2(-hx / M, hy / M), a0, false);
+        ctx.lineTo(b[0] + nx * pad, b[1] + ny * pad);
+      }
+      ctx.closePath();
+      ctx.globalAlpha = 0.08 * halo; ctx.fillStyle = col.gold; ctx.fill();
+      ctx.globalAlpha = 0.5 * halo; ctx.strokeStyle = col.gold; ctx.lineWidth = 1; ctx.stroke();
+    }
     /* 2-cells */
     F.forEach(function (tr) {
       var g = V[tr[0]].gold && V[tr[1]].gold && V[tr[2]].gold;
@@ -166,27 +191,28 @@
     /* morphisms */
     var legs = {};
     spans.forEach(function (s) { legs[key(s.S, s.T)] = 1; legs[key(s.S, s.R)] = 1; });
-    if (goldAll) RE.forEach(function (e) {
+    var g2 = gone * (1 - smooth(0, 0.3, ex));     // the dashed morphisms and their spans fade first
+    if (goldAll && ex < 0.98) RE.forEach(function (e) {
       /* dashed: a morphism between tribes with universes that need not preserve them;
          it becomes solid once it is replaced by a span of morphisms that do */
       var a = pos[e[0]], b = pos[e[1]], dx = b[0] - a[0], dy = b[1] - a[1], d = Math.sqrt(dx * dx + dy * dy);
       if (d < 4) return;
-      var star = qa > 0.5 && (e[0] === Y || e[1] === Y), cs = star ? col.acc : col.gold;
+      var star = qa > 0.5 && ex < 0.02 && (e[0] === Y || e[1] === Y), cs = star ? col.acc : col.gold;
       ctx.setLineDash([3, 3]);
-      line(a, b, col.gold, 0.55 * (1 - strict) * gone, 0.8);
+      line(a, b, col.gold, 0.55 * (1 - strict) * g2, 0.8);
       ctx.setLineDash([]);
       if (appr > 0.02) {
         var o = Math.min(12, 0.2 * d) * appr, m = [(a[0] + b[0]) / 2 - dy / d * o, (a[1] + b[1]) / 2 + dx / d * o];
-        var al = appr * 0.75 * gone;
-        arrow(m, a, cs, star ? 0.95 * gone : al, star ? 1.2 : 0.9); arrow(m, b, cs, star ? 0.95 * gone : al, star ? 1.2 : 0.9);
-        dot(m, phone ? 2.2 : 2.6, cs, star ? gone : al);
+        var al = appr * 0.75 * g2;
+        arrow(m, a, cs, star ? 0.95 * g2 : al, star ? 1.2 : 0.9); arrow(m, b, cs, star ? 0.95 * g2 : al, star ? 1.2 : 0.9);
+        dot(m, phone ? 2.2 : 2.6, cs, star ? g2 : al);
       }
     });
-    else E.forEach(function (e) {
+    if (!goldAll || ex > 0.02) E.forEach(function (e) {
       if (legs[key(e[0], e[1])] && sp > 0.02) return;      // drawn below, as arrows
       var g = V[e[0]].gold && V[e[1]].gold;
       var gold = (g && sub > 0.5) || goldAll;
-      var alpha = (gold ? 0.55 : 0.4 * (1 - 0.6 * dimNon)) * (1 - 0.55 * sp) * gone;
+      var alpha = (gold ? 0.55 : 0.4 * (1 - 0.6 * dimNon)) * (1 - 0.55 * sp) * gone * (goldAll ? smooth(0.4, 1, ex) : 1);
       line(pos[e[0]], pos[e[1]], gold ? col.gold : col.mute, alpha, 0.8);
     });
     /* the spans, highlighted (they were edges of the disc all along) */
@@ -198,12 +224,12 @@
     V.forEach(function (v, i) {
       var on = hot !== null && v.span === hot && phase < 3, gold = (v.gold && sub > 0.5) || goldAll;
       var a = (v.gold ? 1 : 1 - 0.55 * dimNon) * gone, r = (on ? 4.4 : 3.2) * (phone ? 0.9 : 1);
-      var Ri = spans[v.span].R, inStar = goldAll && qa > 0.5 && (Ri === Y || NB[Ri]);
+      var Ri = spans[v.span].R, inStar = goldAll && qa > 0.5 && ex < 0.02 && (Ri === Y || NB[Ri]);
       dot(pos[i], r, on || inStar ? col.acc : gold ? col.gold : col.ink, a);
     });
     /* Y, ringed while its comma category contracts onto it */
     if (Y >= 0 && goldAll && qa > 0.02 && fall < 0.5) {
-      ctx.globalAlpha = qa * (1 - smooth(0.88, 0.9, pe)); ctx.strokeStyle = col.acc; ctx.lineWidth = 1.2;
+      ctx.globalAlpha = qa * (1 - smooth(0, 0.3, ex)); ctx.strokeStyle = col.acc; ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.arc(pos[Y][0], pos[Y][1], 9, 0, 7); ctx.stroke();
     }
     /* the contracted disc is a point; it turns back into T∞, where the loop starts again */

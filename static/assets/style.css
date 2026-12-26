@@ -302,3 +302,4 @@ main { display: block; }
   .rv { opacity: 1; transform: none; }
 }
 .step .chain { margin-top: .7rem; line-height: 1.7; }
+.k-halo { width: 18px; height: 11px; border-radius: 6px; border: 1px solid var(--gold); background: color-mix(in srgb, var(--gold) 14%, transparent); }
