@@ -143,10 +143,10 @@
     var pe = p;
     var grow = smooth(0.012, 0.09, pe);                    // the disc unfolds from T∞
     var sub = smooth(0.19, 0.23, pe), sp = smooth(0.34, 0.38, pe) * (1 - smooth(0.62, 0.66, pe));
-    var merge = smooth(0.52, 0.62, pe), fall = smooth(0.905, 0.94, pe), back = smooth(0.945, 0.98, pe), f = (1 - fall) * grow;
-    var appr = smooth(0.71, 0.76, pe), strict = smooth(0.76, 0.79, pe);   // step 5: morphisms approximated by spans
-    var qa = smooth(0.795, 0.815, pe), qc = smooth(0.825, 0.86, pe);       // step 5: the comma category of Y contracts onto Y
-    var ex = smooth(0.865, 0.895, pe);    // step 5: the gold disc of tribes with universes expands back to the whole halo
+    var merge = smooth(0.52, 0.62, pe), fall = smooth(0.9, 0.935, pe), back = smooth(0.94, 0.975, pe), f = (1 - fall) * grow;
+    var appr = smooth(0.705, 0.735, pe), strict = smooth(0.735, 0.755, pe);   // step 5: morphisms approximated by spans
+    var qa = smooth(0.76, 0.775, pe), qc = smooth(0.795, 0.85, pe);       // step 5: the comma category of Y contracts onto Y
+    var ex = smooth(0.862, 0.89, pe);    // step 5: the gold disc of tribes with universes expands back to the whole halo
     var dimNon = 0.5 * sub * (1 - smooth(0.34, 0.38, pe));   // step 2: tribes without universes recede a little
     /* positions: T and S(T) slide onto R(T) along the span, then everything contracts */
     pos = V.map(function (v) {
@@ -227,10 +227,27 @@
       var Ri = spans[v.span].R, inStar = goldAll && qa > 0.5 && ex < 0.02 && (Ri === Y || NB[Ri]);
       dot(pos[i], r, on || inStar ? col.acc : gold ? col.gold : col.ink, a);
     });
-    /* Y, ringed while its comma category contracts onto it */
+    /* Y, ringed, and its comma category (Y ↓ i), shaded, which contracts onto it */
     if (Y >= 0 && goldAll && qa > 0.02 && fall < 0.5) {
-      ctx.globalAlpha = qa * (1 - smooth(0, 0.3, ex)); ctx.strokeStyle = col.acc; ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.arc(pos[Y][0], pos[Y][1], 9, 0, 7); ctx.stroke();
+      var yo = qa * (1 - smooth(0, 0.3, ex)), Yp = pos[Y];
+      var ring = Object.keys(NB).map(function (k) { return pos[+k]; }).sort(function (a, b) {
+        return Math.atan2(a[1] - Yp[1], a[0] - Yp[0]) - Math.atan2(b[1] - Yp[1], b[0] - Yp[0]); });
+      if (ring.length > 2) {
+        ctx.globalAlpha = 0.16 * yo; ctx.fillStyle = col.acc; ctx.beginPath();
+        ring.forEach(function (q, k) { k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.closePath(); ctx.fill();
+        ctx.globalAlpha = 0.6 * yo; ctx.strokeStyle = col.acc; ctx.lineWidth = 1; ctx.setLineDash([2, 3]); ctx.stroke(); ctx.setLineDash([]);
+      }
+      ctx.globalAlpha = yo; ctx.strokeStyle = col.acc; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(Yp[0], Yp[1], 9, 0, 7); ctx.stroke();
+      /* names, set like T∞: Y beside its ring; (Y ↓ i) above the shaded region while it is still there */
+      var fy = phone ? 15 : 18;
+      ctx.fillStyle = col.acc; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+      ctx.font = 'italic 400 ' + fy + 'px "STIX Two Text", serif'; ctx.fillText('Y', Yp[0] + 12, Yp[1] - 10);
+      var top = ring.reduce(function (m, q) { return q[1] < m[1] ? q : m; }, Yp), lc = yo * (1 - smooth(0.4, 0.9, qc));
+      if (lc > 0.02 && ring.length > 2) {
+        ctx.globalAlpha = lc; ctx.textAlign = 'center'; ctx.font = 'italic 400 ' + fy + 'px "STIX Two Text", serif';
+        ctx.fillText('(Y ↓ i)', top[0], top[1] - 12); ctx.textAlign = 'left';
+      }
     }
     /* the contracted disc is a point; it turns back into T∞, where the loop starts again */
     if (fall > 0.9) dot([cx, cy], 5, col.gold, smooth(0.9, 1, fall) * (1 - back));
